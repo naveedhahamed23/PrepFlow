@@ -47,7 +47,7 @@ function CategoryBar({ label, score }) {
   const getColors = (val) => {
     if (val >= 90) return "bg-emerald-500 border-emerald-500/30 text-emerald-400";
     if (val >= 80) return "bg-primary border-primary/30 text-primary";
-    if (val >= 70) return "bg-indigo-500 border-indigo-500/30 text-indigo-400";
+    if (val >= 70) return "bg-blue-500 border-blue-500/30 text-blue-400";
     return "bg-amber-500 border-amber-500/30 text-amber-400";
   };
   
@@ -55,7 +55,7 @@ function CategoryBar({ label, score }) {
   
   return (
     <div className="flex items-center gap-3">
-      <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border bg-bg-card ${colors.split(' ')[2] === 'text-emerald-400' || colors.split(' ')[2] === 'text-primary' ? 'border-indigo-500/30' : 'border-bg-border/60'}`}>
+      <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border bg-bg-card ${colors.split(' ')[2] === 'text-emerald-400' || colors.split(' ')[2] === 'text-primary' ? 'border-blue-500/30' : 'border-bg-border/60'}`}>
         <Check size={10} className={colors.split(' ')[2]} />
       </div>
       <div className="w-24 text-xs text-text-muted shrink-0">{label}</div>
@@ -80,7 +80,7 @@ export function ResumeAnalysis({ analysis }) {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
         <div>
           <h2 className="text-lg font-bold text-text">Resume Analysis</h2>
-          <p className="text-sm text-text-muted mt-1">Here's how your resume performs and where you can improve.</p>
+          <p className="text-sm text-text-muted mt-1">Here&apos;s how your resume performs and where you can improve.</p>
         </div>
         <Button size="sm" variant="secondary" icon={RefreshCw}>
           Re-analyze

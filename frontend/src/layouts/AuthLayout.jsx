@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import { Zap, ShieldCheck, TrendingUp, Users } from "lucide-react";
 
 const highlights = [
-  { icon: TrendingUp, text: "Track DSA, aptitude & core subjects in one dashboard" },
-  { icon: ShieldCheck, text: "AI-generated revision schedules that adapt to you" },
-  { icon: Users, text: "Join 42,000+ students prepping smarter, not longer" },
+  { icon: TrendingUp, text: "Track DSA and study activity in one workspace" },
+  { icon: ShieldCheck, text: "Plan study sessions around your goals" },
+  { icon: Users, text: "Keep aptitude practice and preparation notes together" },
 ];
 
 export default function AuthLayout({ children, title, subtitle }) {

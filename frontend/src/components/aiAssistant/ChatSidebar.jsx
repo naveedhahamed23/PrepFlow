@@ -51,7 +51,7 @@ export default function ChatSidebar({ className }) {
       <div className="p-3 border-b border-bg-border/60">
         <button
           onClick={newChat}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent py-2.5 text-sm font-semibold text-white shadow-glow hover:opacity-90 transition-opacity"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 py-2.5 text-sm font-semibold text-white shadow-glow hover:opacity-90 transition-opacity"
         >
           <Plus size={16} />
           New Chat
@@ -179,7 +179,7 @@ export default function ChatSidebar({ className }) {
             <p className="text-[10px] text-text-muted">Always here to help.</p>
           </div>
         </div>
-        <p className="text-[10px] text-text-muted/50 text-center mt-2 italic">"Ask. Learn. Improve."</p>
+        <p className="text-[10px] text-text-muted/50 text-center mt-2 italic">&quot;Ask. Learn. Improve.&quot;</p>
       </div>
     </div>
   );

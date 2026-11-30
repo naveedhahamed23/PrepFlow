@@ -102,8 +102,8 @@ export function CoverLetter({ resumeData, resumeId }) {
       <div className="space-y-4">
         <Card>
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shadow-[0_0_12px_rgba(99,102,241,0.15)]">
-              <Sparkles size={18} className="text-indigo-400" />
+            <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shadow-[0_0_12px_rgba(59,130,246,0.15)]">
+              <Sparkles size={18} className="text-blue-400" />
             </div>
             <div>
               <h2 className="text-sm font-bold text-text">AI Cover Letter</h2>
@@ -129,10 +129,10 @@ export function CoverLetter({ resumeData, resumeId }) {
             <ToneSelector value={form.tone} onChange={(v) => handleChange("tone", v)} />
 
             {resumeData?.personalInfo?.name && (
-              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-500/5 border border-emerald-500/15">
-                <User size={13} className="text-emerald-400 shrink-0" />
-                <span className="text-xs text-emerald-300/80">
-                  Writing for <span className="font-semibold text-emerald-400">{resumeData.personalInfo.name}</span>
+              <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-primary/5 border border-primary/15">
+                <User size={13} className="text-primary-light shrink-0" />
+                <span className="text-xs text-blue-200/80">
+                  Writing for <span className="font-semibold text-primary-light">{resumeData.personalInfo.name}</span>
                 </span>
               </div>
             )}
@@ -149,8 +149,8 @@ export function CoverLetter({ resumeData, resumeId }) {
         </Card>
 
         {/* Tips */}
-        <Card className="bg-indigo-950/20 border-indigo-500/15">
-          <h3 className="text-xs font-semibold text-indigo-300 mb-3 uppercase tracking-wider">Tips</h3>
+        <Card className="bg-blue-950/20 border-blue-500/15">
+          <h3 className="text-xs font-semibold text-blue-300 mb-3 uppercase tracking-wider">Tips</h3>
           <ul className="space-y-2">
             {[
               "Upload your resume first for best results.",
@@ -159,7 +159,7 @@ export function CoverLetter({ resumeData, resumeId }) {
               "Always personalize the generated letter.",
             ].map((tip, i) => (
               <li key={i} className="flex gap-2 text-xs text-text-muted">
-                <span className="text-indigo-400 shrink-0 mt-0.5">•</span>
+                <span className="text-blue-400 shrink-0 mt-0.5">•</span>
                 <span>{tip}</span>
               </li>
             ))}
@@ -199,12 +199,12 @@ export function CoverLetter({ resumeData, resumeId }) {
               exit={{ opacity: 0 }}
               className="flex-1 flex flex-col items-center justify-center text-center p-8"
             >
-              <div className="w-16 h-16 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-4">
-                <Sparkles size={28} className="text-indigo-400" />
+              <div className="w-16 h-16 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-4">
+                <Sparkles size={28} className="text-blue-400" />
               </div>
               <h3 className="text-text font-medium mb-2">No cover letter yet</h3>
               <p className="text-sm text-text-muted max-w-xs">
-                Fill in the job details and click "Generate" to create a personalized cover letter.
+                Fill in the job details and click &quot;Generate&quot; to create a personalized cover letter.
               </p>
             </motion.div>
           )}
@@ -218,9 +218,9 @@ export function CoverLetter({ resumeData, resumeId }) {
               className="flex-1 flex flex-col items-center justify-center gap-4"
             >
               <div className="relative">
-                <div className="w-14 h-14 rounded-full border-2 border-indigo-500/20 border-t-indigo-500 animate-spin" />
+                <div className="w-14 h-14 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <Sparkles size={18} className="text-indigo-400" />
+                  <Sparkles size={18} className="text-blue-400" />
                 </div>
               </div>
               <div className="text-center">

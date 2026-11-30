@@ -3,11 +3,8 @@ import axios from "axios";
 /**
  * Central Axios instance.
  *
- * Swap VITE_API_BASE_URL in your .env to point at the real Spring Boot
- * backend (e.g. http://localhost:8080/api) once it's ready. Every service
- * file in this folder is already written against this instance, so moving
- * off mock data only requires deleting the mock branch inside each service
- * function — the calling code (hooks/pages) never changes.
+ * Authentication requests use the same-origin /api proxy by default.
+ * Set VITE_API_BASE_URL only when the API is hosted on another origin.
  */
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || "/api",
@@ -17,8 +14,7 @@ const api = axios.create({
   },
 });
 
-// Attach JWT (or session token) automatically once the Spring Boot
-// auth endpoints are wired up.
+// Attach the JWT issued by the Spring Boot authentication endpoints.
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("prepflow_token");
   if (token) {
@@ -27,7 +23,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Centralized error handling / 401 redirect once real auth exists.
+// Clear invalid sessions when protected API requests return 401.
 api.interceptors.response.use(
   (response) => response,
   (error) => {

@@ -293,20 +293,15 @@ export default function ResumeBuilder() {
   const showPreview = ["build", "templates"].includes(activeTab);
 
 return (
-  <div className="flex flex-col h-[calc(100vh-theme(spacing.24))] min-w-0">
+  <div className="mx-auto flex min-h-[calc(100vh-7rem)] w-full max-w-[1440px] min-w-0 flex-col">
+    <header className="pf-page-header mb-6 shrink-0">
+      <div>
+        <p className="pf-eyebrow">Career workspace / Documents</p>
+        <h1 className="pf-page-title">Resume workspace</h1>
+        <p className="pf-page-lead">Create a resume, manage saved versions, and review analysis when available.</p>
+      </div>
+    </header>
 
-    {/* Header */}
-    <div className="mb-4 shrink-0">
-      <h1 className="text-2xl font-bold text-text">
-        Resume Builder
-      </h1>
-
-      <p className="mt-1 text-sm text-text-muted">
-        Create, optimize, and land your dream job with AI.
-      </p>
-    </div>
-
-    {/* Tabs */}
     <div className="shrink-0">
       <ResumeTabs
         activeTab={activeTab}
@@ -314,12 +309,11 @@ return (
       />
     </div>
 
-    {/* Main Content */}
-    <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide">
+    <div className="min-h-0 flex-1 overflow-y-auto scrollbar-hide">
 
       {showPreview ? (
         <div className="w-full max-w-[1180px] mx-auto pb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.65fr)_minmax(360px,0.9fr)] gap-8 items-start">
+          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(340px,0.8fr)]">
             <div className="w-full min-w-0">
               {renderTabContent()}
             </div>
@@ -340,7 +334,6 @@ return (
       )}
 
     </div>
-
   </div>
 );
 }

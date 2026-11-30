@@ -17,7 +17,7 @@ export default function StudyTipCard() {
             <Lightbulb size={16} />
           </div>
           <h3 className="text-xs font-bold text-white">Study Tip</h3>
-          <span className="rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] font-bold text-purple-300">
+          <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold text-primary-light">
             New
           </span>
         </div>

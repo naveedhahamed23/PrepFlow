@@ -1,10 +1,9 @@
-import { mockResponse } from "./api";
-import { aptitudeTopics, aptitudeAnalytics } from "../data/aptitude";
+import api from "./api";
 
 const aptitudeService = {
-  getTopics: async () => mockResponse(aptitudeTopics),
-  getAnalytics: async () => mockResponse(aptitudeAnalytics),
-  getSummary: async () => mockResponse({ totalTests: 24, averageScore: 78, percentile: 85 }),
+  getTopics: () => api.get("/aptitude/topics"),
+  getAnalytics: () => api.get("/aptitude/analytics"),
+  getSummary: () => api.get("/aptitude/summary"),
 };
 
 export default aptitudeService;

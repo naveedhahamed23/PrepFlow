@@ -1,0 +1,310 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/src/components/dsa/ViewProblemModal.jsx");const _jsxDEV = __vite__cjsImport3_react_jsxDevRuntime["jsxDEV"];import Modal from "/src/components/ui/Modal.jsx";
+import Button from "/src/components/ui/Button.jsx";
+import { ExternalLink, Bookmark, CheckCircle2, Circle, Calendar, Tag } from "/node_modules/.vite/deps/lucide-react.js?v=9739212c";
+var _jsxFileName = "N:/Projects/prepflow/frontend/src/components/dsa/ViewProblemModal.jsx";
+import __vite__cjsImport3_react_jsxDevRuntime from "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=772f4a85";
+export default function ViewProblemModal({ problem, open, onClose, onToggleSolve, onToggleBookmark }) {
+	if (!problem) return null;
+	const externalUrl = problem.url || `https://leetcode.com/problems/${problem.slug || problem.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
+	const isSolved = problem.status === "Solved";
+	return /* @__PURE__ */ _jsxDEV(Modal, {
+		open,
+		onClose,
+		title: problem.title,
+		size: "md",
+		children: /* @__PURE__ */ _jsxDEV("div", {
+			className: "space-y-4 text-xs text-white",
+			children: [
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#1E2D45] bg-[#070C16] p-3.5",
+					children: [/* @__PURE__ */ _jsxDEV("div", {
+						className: "flex items-center gap-2",
+						children: [
+							/* @__PURE__ */ _jsxDEV("span", {
+								className: "rounded-md border border-[#1E2D45] bg-[#0D1424] px-2.5 py-1 text-xs font-bold text-blue-400",
+								children: problem.topic
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 20,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("span", {
+								className: `rounded-full px-2.5 py-0.5 text-xs font-bold ${problem.difficulty === "Easy" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" : problem.difficulty === "Medium" ? "bg-amber-500/10 text-amber-400 border border-amber-500/20" : "bg-rose-500/10 text-rose-400 border border-rose-500/20"}`,
+								children: problem.difficulty
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 23,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("span", {
+								className: "text-text-muted font-medium",
+								children: problem.company
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 34,
+								columnNumber: 13
+							}, this)
+						]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 19,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV("a", {
+						href: externalUrl,
+						target: "_blank",
+						rel: "noopener noreferrer",
+						className: "flex items-center gap-1 text-xs font-semibold text-blue-400 hover:underline",
+						children: [/* @__PURE__ */ _jsxDEV("span", { children: "Solve on LeetCode" }, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 43,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ _jsxDEV(ExternalLink, { size: 14 }, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 44,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 37,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 18,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "grid grid-cols-2 gap-3 text-xs",
+					children: [/* @__PURE__ */ _jsxDEV("div", {
+						className: "rounded-xl border border-[#1E2D45] bg-[#070C16] p-3",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-text-muted font-medium block mb-1",
+							children: "Status"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 51,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ _jsxDEV("div", {
+							className: "flex items-center gap-2",
+							children: /* @__PURE__ */ _jsxDEV("button", {
+								onClick: () => onToggleSolve(problem.id),
+								className: `flex items-center gap-1.5 rounded-full px-2.5 py-1 font-bold ${isSolved ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30" : "bg-blue-500/10 text-blue-400 border border-blue-500/30"}`,
+								children: [isSolved ? /* @__PURE__ */ _jsxDEV(CheckCircle2, { size: 14 }, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 61,
+									columnNumber: 29
+								}, this) : /* @__PURE__ */ _jsxDEV(Circle, { size: 14 }, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 61,
+									columnNumber: 58
+								}, this), /* @__PURE__ */ _jsxDEV("span", { children: problem.status }, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 62,
+									columnNumber: 17
+								}, this)]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 53,
+								columnNumber: 15
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 52,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 50,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV("div", {
+						className: "rounded-xl border border-[#1E2D45] bg-[#070C16] p-3",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-text-muted font-medium block mb-1",
+							children: "Bookmark"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 68,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ _jsxDEV("button", {
+							onClick: () => onToggleBookmark(problem.id),
+							className: `flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-semibold ${problem.bookmarked ? "bg-amber-500/10 text-amber-400 border border-amber-500/30" : "bg-[#0D1424] text-text-muted border border-[#1E2D45]"}`,
+							children: [/* @__PURE__ */ _jsxDEV(Bookmark, {
+								size: 14,
+								className: problem.bookmarked ? "fill-amber-400" : ""
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 77,
+								columnNumber: 15
+							}, this), /* @__PURE__ */ _jsxDEV("span", { children: problem.bookmarked ? "Bookmarked" : "Add Bookmark" }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 78,
+								columnNumber: 15
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 69,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 67,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 49,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "rounded-xl border border-[#1E2D45] bg-[#070C16] p-3 space-y-1.5 text-xs",
+					children: [
+						/* @__PURE__ */ _jsxDEV("div", {
+							className: "flex justify-between",
+							children: [/* @__PURE__ */ _jsxDEV("span", {
+								className: "text-text-muted",
+								children: "Added On:"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 86,
+								columnNumber: 13
+							}, this), /* @__PURE__ */ _jsxDEV("span", {
+								className: "font-semibold",
+								children: problem.addedAt || "2026-09-10"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 87,
+								columnNumber: 13
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 85,
+							columnNumber: 11
+						}, this),
+						problem.solvedAt && /* @__PURE__ */ _jsxDEV("div", {
+							className: "flex justify-between",
+							children: [/* @__PURE__ */ _jsxDEV("span", {
+								className: "text-text-muted",
+								children: "Solved On:"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 91,
+								columnNumber: 15
+							}, this), /* @__PURE__ */ _jsxDEV("span", {
+								className: "font-semibold text-emerald-400",
+								children: problem.solvedAt
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 92,
+								columnNumber: 15
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 90,
+							columnNumber: 13
+						}, this),
+						problem.revisionDueAt && /* @__PURE__ */ _jsxDEV("div", {
+							className: "flex justify-between",
+							children: [/* @__PURE__ */ _jsxDEV("span", {
+								className: "text-text-muted",
+								children: "Revision Due Date:"
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 97,
+								columnNumber: 15
+							}, this), /* @__PURE__ */ _jsxDEV("span", {
+								className: "font-semibold text-amber-400",
+								children: problem.revisionDueAt
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 98,
+								columnNumber: 15
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 96,
+							columnNumber: 13
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 84,
+					columnNumber: 9
+				}, this),
+				problem.notes && /* @__PURE__ */ _jsxDEV("div", {
+					className: "rounded-xl border border-[#1E2D45] bg-[#070C16] p-3 space-y-1",
+					children: [/* @__PURE__ */ _jsxDEV("span", {
+						className: "font-bold text-blue-400",
+						children: "Notes & Key Learnings:"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 106,
+						columnNumber: 13
+					}, this), /* @__PURE__ */ _jsxDEV("p", {
+						className: "text-text-muted leading-relaxed",
+						children: problem.notes
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 107,
+						columnNumber: 13
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 105,
+					columnNumber: 11
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "mt-6 flex justify-end",
+					children: /* @__PURE__ */ _jsxDEV(Button, {
+						variant: "ghost",
+						onClick: onClose,
+						className: "text-text-muted",
+						children: "Close"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 112,
+						columnNumber: 11
+					}, this)
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 111,
+					columnNumber: 9
+				}, this)
+			]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 16,
+			columnNumber: 7
+		}, this)
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 15,
+		columnNumber: 5
+	}, this);
+}
+_c = ViewProblemModal;
+var _c;
+$RefreshReg$(_c, "ViewProblemModal");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/src/components/dsa/ViewProblemModal.jsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("N:/Projects/prepflow/frontend/src/components/dsa/ViewProblemModal.jsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("N:/Projects/prepflow/frontend/src/components/dsa/ViewProblemModal.jsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "N:/Projects/prepflow/frontend/src/components/dsa/ViewProblemModal.jsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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QUFVO2tCQUFrQjtPQUF3Qjs7OztpQkFDMUQsd0JBQUMsUUFBRDtRQUFNLFdBQVU7a0JBQWdDLFFBQVE7T0FBb0I7Ozs7ZUFDekU7Ozs7OztLQUVKOzs7Ozs7SUFHSixRQUFRLFNBQ1Asd0JBQUMsT0FBRDtLQUFLLFdBQVU7ZUFBZixDQUNFLHdCQUFDLFFBQUQ7TUFBTSxXQUFVO2dCQUEwQjtLQUE0Qjs7OztlQUN0RSx3QkFBQyxLQUFEO01BQUcsV0FBVTtnQkFBbUMsUUFBUTtLQUFTOzs7O2FBQzlEOzs7Ozs7SUFHUCx3QkFBQyxPQUFEO0tBQUssV0FBVTtlQUNiLHdCQUFDLFFBQUQ7TUFBUSxTQUFRO01BQVEsU0FBUztNQUFTLFdBQVU7Z0JBQWtCO0tBRTlEOzs7OztJQUNMOzs7OztHQUNGOzs7Ozs7Q0FDQTs7Ozs7QUFFWCIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJWaWV3UHJvYmxlbU1vZGFsLmpzeCJdLCJ2ZXJzaW9uIjozLCJzb3VyY2VzQ29udGVudCI6WyJpbXBvcnQgTW9kYWwgZnJvbSBcIi4uL3VpL01vZGFsXCI7XHJcbmltcG9ydCBCdXR0b24gZnJvbSBcIi4uL3VpL0J1dHRvblwiO1xyXG5pbXBvcnQgeyBFeHRlcm5hbExpbmssIEJvb2ttYXJrLCBDaGVja0NpcmNsZTIsIENpcmNsZSwgQ2FsZW5kYXIsIFRhZyB9IGZyb20gXCJsdWNpZGUtcmVhY3RcIjtcclxuXHJcbmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIFZpZXdQcm9ibGVtTW9kYWwoeyBwcm9ibGVtLCBvcGVuLCBvbkNsb3NlLCBvblRvZ2dsZVNvbHZlLCBvblRvZ2dsZUJvb2ttYXJrIH0pIHtcclxuICBpZiAoIXByb2JsZW0pIHJldHVybiBudWxsO1xyXG5cclxuICBjb25zdCBleHRlcm5hbFVybCA9XHJcbiAgICBwcm9ibGVtLnVybCB8fFxyXG4gICAgYGh0dHBzOi8vbGVldGNvZGUuY29tL3Byb2JsZW1zLyR7cHJvYmxlbS5zbHVnIHx8IHByb2JsZW0udGl0bGUudG9Mb3dlckNhc2UoKS5yZXBsYWNlKC9bXmEtejAtOV0rL2csIFwiLVwiKX0vYDtcclxuXHJcbiAgY29uc3QgaXNTb2x2ZWQgPSBwcm9ibGVtLnN0YXR1cyA9PT0gXCJTb2x2ZWRcIjtcclxuXHJcbiAgcmV0dXJuIChcclxuICAgIDxNb2RhbCBvcGVuPXtvcGVufSBvbkNsb3NlPXtvbkNsb3NlfSB0aXRsZT17cHJvYmxlbS50aXRsZX0gc2l6ZT1cIm1kXCI+XHJcbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwic3BhY2UteS00IHRleHQteHMgdGV4dC13aGl0ZVwiPlxyXG4gICAgICAgIHsvKiBIZWFkZXIgTWV0YWRhdGEgKi99XHJcbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGZsZXgtd3JhcCBpdGVtcy1jZW50ZXIganVzdGlmeS1iZXR3ZWVuIGdhcC0yIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1bIzFFMkQ0NV0gYmctWyMwNzBDMTZdIHAtMy41XCI+XHJcbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImZsZXggaXRlbXMtY2VudGVyIGdhcC0yXCI+XHJcbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInJvdW5kZWQtbWQgYm9yZGVyIGJvcmRlci1bIzFFMkQ0NV0gYmctWyMwRDE0MjRdIHB4LTIuNSBweS0xIHRleHQteHMgZm9udC1ib2xkIHRleHQtYmx1ZS00MDBcIj5cclxuICAgICAgICAgICAgICB7cHJvYmxlbS50b3BpY31cclxuICAgICAgICAgICAgPC9zcGFuPlxyXG4gICAgICAgICAgICA8c3BhblxyXG4gICAgICAgICAgICAgIGNsYXNzTmFtZT17YHJvdW5kZWQtZnVsbCBweC0yLjUgcHktMC41IHRleHQteHMgZm9udC1ib2xkICR7XHJcbiAgICAgICAgICAgICAgICBwcm9ibGVtLmRpZmZpY3VsdHkgPT09IFwiRWFzeVwiXHJcbiAgICAgICAgICAgICAgICAgID8gXCJiZy1lbWVyYWxkLTUwMC8xMCB0ZXh0LWVtZXJhbGQtNDAwIGJvcmRlciBib3JkZXItZW1lcmFsZC01MDAvMjBcIlxyXG4gICAgICAgICAgICAgICAgICA6IHByb2JsZW0uZGlmZmljdWx0eSA9PT0gXCJNZWRpdW1cIlxyXG4gICAgICAgICAgICAgICAgICA/IFwiYmctYW1iZXItNTAwLzEwIHRleHQtYW1iZXItNDAwIGJvcmRlciBib3JkZXItYW1iZXItNTAwLzIwXCJcclxuICAgICAgICAgICAgICAgICAgOiBcImJnLXJvc2UtNTAwLzEwIHRleHQtcm9zZS00MDAgYm9yZGVyIGJvcmRlci1yb3NlLTUwMC8yMFwiXHJcbiAgICAgICAgICAgICAgfWB9XHJcbiAgICAgICAgICAgID5cclxuICAgICAgICAgICAgICB7cHJvYmxlbS5kaWZmaWN1bHR5fVxyXG4gICAgICAgICAgICA8L3NwYW4+XHJcbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtdGV4dC1tdXRlZCBmb250LW1lZGl1bVwiPntwcm9ibGVtLmNvbXBhbnl9PC9zcGFuPlxyXG4gICAgICAgICAgPC9kaXY+XHJcblxyXG4gICAgICAgICAgPGFcclxuICAgICAgICAgICAgaHJlZj17ZXh0ZXJuYWxVcmx9XHJcbiAgICAgICAgICAgIHRhcmdldD1cIl9ibGFua1wiXHJcbiAgICAgICAgICAgIHJlbD1cIm5vb3BlbmVyIG5vcmVmZXJyZXJcIlxyXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMSB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdGV4dC1ibHVlLTQwMCBob3Zlcjp1bmRlcmxpbmVcIlxyXG4gICAgICAgICAgPlxyXG4gICAgICAgICAgICA8c3Bhbj5Tb2x2ZSBvbiBMZWV0Q29kZTwvc3Bhbj5cclxuICAgICAgICAgICAgPEV4dGVybmFsTGluayBzaXplPXsxNH0gLz5cclxuICAgICAgICAgIDwvYT5cclxuICAgICAgICA8L2Rpdj5cclxuXHJcbiAgICAgICAgey8qIERldGFpbHMgR3JpZCAqL31cclxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImdyaWQgZ3JpZC1jb2xzLTIgZ2FwLTMgdGV4dC14c1wiPlxyXG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJyb3VuZGVkLXhsIGJvcmRlciBib3JkZXItWyMxRTJENDVdIGJnLVsjMDcwQzE2XSBwLTNcIj5cclxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC10ZXh0LW11dGVkIGZvbnQtbWVkaXVtIGJsb2NrIG1iLTFcIj5TdGF0dXM8L3NwYW4+XHJcbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTJcIj5cclxuICAgICAgICAgICAgICA8YnV0dG9uXHJcbiAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKSA9PiBvblRvZ2dsZVNvbHZlKHByb2JsZW0uaWQpfVxyXG4gICAgICAgICAgICAgICAgY2xhc3NOYW1lPXtgZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTEuNSByb3VuZGVkLWZ1bGwgcHgtMi41IHB5LTEgZm9udC1ib2xkICR7XHJcbiAgICAgICAgICAgICAgICAgIGlzU29sdmVkXHJcbiAgICAgICAgICAgICAgICAgICAgPyBcImJnLWVtZXJhbGQtNTAwLzEwIHRleHQtZW1lcmFsZC00MDAgYm9yZGVyIGJvcmRlci1lbWVyYWxkLTUwMC8zMFwiXHJcbiAgICAgICAgICAgICAgICAgICAgOiBcImJnLWJsdWUtNTAwLzEwIHRleHQtYmx1ZS00MDAgYm9yZGVyIGJvcmRlci1ibHVlLTUwMC8zMFwiXHJcbiAgICAgICAgICAgICAgICB9YH1cclxuICAgICAgICAgICAgICA+XHJcbiAgICAgICAgICAgICAgICB7aXNTb2x2ZWQgPyA8Q2hlY2tDaXJjbGUyIHNpemU9ezE0fSAvPiA6IDxDaXJjbGUgc2l6ZT17MTR9IC8+fVxyXG4gICAgICAgICAgICAgICAgPHNwYW4+e3Byb2JsZW0uc3RhdHVzfTwvc3Bhbj5cclxuICAgICAgICAgICAgICA8L2J1dHRvbj5cclxuICAgICAgICAgICAgPC9kaXY+XHJcbiAgICAgICAgICA8L2Rpdj5cclxuXHJcbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1bIzFFMkQ0NV0gYmctWyMwNzBDMTZdIHAtM1wiPlxyXG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0ZXh0LXRleHQtbXV0ZWQgZm9udC1tZWRpdW0gYmxvY2sgbWItMVwiPkJvb2ttYXJrPC9zcGFuPlxyXG4gICAgICAgICAgICA8YnV0dG9uXHJcbiAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4gb25Ub2dnbGVCb29rbWFyayhwcm9ibGVtLmlkKX1cclxuICAgICAgICAgICAgICBjbGFzc05hbWU9e2BmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMS41IHJvdW5kZWQtbGcgcHgtMi41IHB5LTEgZm9udC1zZW1pYm9sZCAke1xyXG4gICAgICAgICAgICAgICAgcHJvYmxlbS5ib29rbWFya2VkXHJcbiAgICAgICAgICAgICAgICAgID8gXCJiZy1hbWJlci01MDAvMTAgdGV4dC1hbWJlci00MDAgYm9yZGVyIGJvcmRlci1hbWJlci01MDAvMzBcIlxyXG4gICAgICAgICAgICAgICAgICA6IFwiYmctWyMwRDE0MjRdIHRleHQtdGV4dC1tdXRlZCBib3JkZXIgYm9yZGVyLVsjMUUyRDQ1XVwiXHJcbiAgICAgICAgICAgICAgfWB9XHJcbiAgICAgICAgICAgID5cclxuICAgICAgICAgICAgICA8Qm9va21hcmsgc2l6ZT17MTR9IGNsYXNzTmFtZT17cHJvYmxlbS5ib29rbWFya2VkID8gXCJmaWxsLWFtYmVyLTQwMFwiIDogXCJcIn0gLz5cclxuICAgICAgICAgICAgICA8c3Bhbj57cHJvYmxlbS5ib29rbWFya2VkID8gXCJCb29rbWFya2VkXCIgOiBcIkFkZCBCb29rbWFya1wifTwvc3Bhbj5cclxuICAgICAgICAgICAgPC9idXR0b24+XHJcbiAgICAgICAgICA8L2Rpdj5cclxuICAgICAgICA8L2Rpdj5cclxuXHJcbiAgICAgICAgey8qIERhdGVzICovfVxyXG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicm91bmRlZC14bCBib3JkZXIgYm9yZGVyLVsjMUUyRDQ1XSBiZy1bIzA3MEMxNl0gcC0zIHNwYWNlLXktMS41IHRleHQteHNcIj5cclxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiZmxleCBqdXN0aWZ5LWJldHdlZW5cIj5cclxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC10ZXh0LW11dGVkXCI+QWRkZWQgT246PC9zcGFuPlxyXG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJmb250LXNlbWlib2xkXCI+e3Byb2JsZW0uYWRkZWRBdCB8fCBcIjIwMjYtMDktMTBcIn08L3NwYW4+XHJcbiAgICAgICAgICA8L2Rpdj5cclxuICAgICAgICAgIHtwcm9ibGVtLnNvbHZlZEF0ICYmIChcclxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGp1c3RpZnktYmV0d2VlblwiPlxyXG4gICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtdGV4dC1tdXRlZFwiPlNvbHZlZCBPbjo8L3NwYW4+XHJcbiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiZm9udC1zZW1pYm9sZCB0ZXh0LWVtZXJhbGQtNDAwXCI+e3Byb2JsZW0uc29sdmVkQXR9PC9zcGFuPlxyXG4gICAgICAgICAgICA8L2Rpdj5cclxuICAgICAgICAgICl9XHJcbiAgICAgICAgICB7cHJvYmxlbS5yZXZpc2lvbkR1ZUF0ICYmIChcclxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJmbGV4IGp1c3RpZnktYmV0d2VlblwiPlxyXG4gICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtdGV4dC1tdXRlZFwiPlJldmlzaW9uIER1ZSBEYXRlOjwvc3Bhbj5cclxuICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJmb250LXNlbWlib2xkIHRleHQtYW1iZXItNDAwXCI+e3Byb2JsZW0ucmV2aXNpb25EdWVBdH08L3NwYW4+XHJcbiAgICAgICAgICAgIDwvZGl2PlxyXG4gICAgICAgICAgKX1cclxuICAgICAgICA8L2Rpdj5cclxuXHJcbiAgICAgICAgey8qIE5vdGVzICovfVxyXG4gICAgICAgIHtwcm9ibGVtLm5vdGVzICYmIChcclxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicm91bmRlZC14bCBib3JkZXIgYm9yZGVyLVsjMUUyRDQ1XSBiZy1bIzA3MEMxNl0gcC0zIHNwYWNlLXktMVwiPlxyXG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJmb250LWJvbGQgdGV4dC1ibHVlLTQwMFwiPk5vdGVzICYgS2V5IExlYXJuaW5nczo8L3NwYW4+XHJcbiAgICAgICAgICAgIDxwIGNsYXNzTmFtZT1cInRleHQtdGV4dC1tdXRlZCBsZWFkaW5nLXJlbGF4ZWRcIj57cHJvYmxlbS5ub3Rlc308L3A+XHJcbiAgICAgICAgICA8L2Rpdj5cclxuICAgICAgICApfVxyXG5cclxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm10LTYgZmxleCBqdXN0aWZ5LWVuZFwiPlxyXG4gICAgICAgICAgPEJ1dHRvbiB2YXJpYW50PVwiZ2hvc3RcIiBvbkNsaWNrPXtvbkNsb3NlfSBjbGFzc05hbWU9XCJ0ZXh0LXRleHQtbXV0ZWRcIj5cclxuICAgICAgICAgICAgQ2xvc2VcclxuICAgICAgICAgIDwvQnV0dG9uPlxyXG4gICAgICAgIDwvZGl2PlxyXG4gICAgICA8L2Rpdj5cclxuICAgIDwvTW9kYWw+XHJcbiAgKTtcclxufVxyXG4iXX0=

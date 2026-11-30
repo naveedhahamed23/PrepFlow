@@ -1,0 +1,1432 @@
+{
+ "start": "2026-11-29T07:36:32.841Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-11-29T07:55:33.327Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 58,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:08:28.104Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:12:47.633Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:13:51.087Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 51,
+   "round": 2,
+   "reused": true,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-11-29T08:27:19.198Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 33,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://127.0.0.1:5173/",
+  "root": null,
+  "kind": "software",
+  "category": "student placement preparation workspace",
+  "primary": "Start Preparing Free",
+  "rounds": 3,
+  "start": "2026-11-29T07:36:32.841Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "a321066bff8ff62f:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "a321066bff8ff62f",
+ "page": "http://127.0.0.1:5173/",
+ "found": {
+  "fails": [
+   {
+    "check": "no-visual",
+    "where": "section#features \"Eight ways to prepare. One workspace.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#features \"Eight ways to prepare. One workspace.\""
+    ]
+   },
+   {
+    "check": "no-visual",
+    "where": "section#workspaces \"A connected learning workspace.\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#workspaces \"A connected learning workspace.\""
+    ]
+   },
+   {
+    "check": "copy-fact",
+    "where": "main > section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold \"Placement prep, finally organized.\"",
+    "msg": "the first screen holds no number, price, date, place, platform or genre",
+    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-fact"
+    ],
+    "wheres": [
+     "main > section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold \"Placement prep, finally organized.\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid.gap-8 > div.divide-y.divide-bg-border > div.grid.gap-2:nth-of-type(1) > h3.text-sm.font-semibold \"DSA tracker\"",
+    "msg": "\"DSA tracker\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Frequently asked\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.grid.gap-8 > div.divide-y.divide-bg-border > div.grid.gap-2:nth-of-type(1) > h3.text-sm.font-semibold \"DSA tracker\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "section#features > div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) \"DSA Tracker Track problems by topic and \"",
+    "msg": "left edge at 164px, 12px off the page margin at 176px (7 elements); 1 more in this section off the grid too (article.min-w-0.border:nth-of-type(4) at 164px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "section#features > div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) \"DSA Tracker Track problems by topic and \""
+    ]
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) > p.mt-2.leading-5 \"Track problems by topic and difficulty, \"",
+    "msg": "body text in #94a3b8 on #141b2a reads 6.71:1 (needs 7:1); 4 like it, like \"Review trends based on\", \"Work through question \", \"Sign in with a connect\"",
+    "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-contrast"
+    ],
+    "wheres": [
+     "div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) > p.mt-2.leading-5 \"Track problems by topic and difficulty, \""
+    ]
+   },
+   {
+    "check": "section-tile",
+    "where": "section#features \"Eight ways to prepare. One workspace.\"",
+    "msg": "the section is 986px tall (1.10 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 1975px) shows 86px of it and 427px of the next section, its heading \"A connected learning workspace\" on screen",
+    "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-tile"
+    ],
+    "wheres": [
+     "section#features \"Eight ways to prepare. One workspace.\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(1) > button.mt-8.w-full \"Start Free\"",
+    "msg": "Tab stop 10, button \"Start Free\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(1) > button.mt-8.w-full \"Start Free\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(2) > button.mt-8.w-full \"Start Pro Trial\"",
+    "msg": "Tab stop 11, button \"Start Pro Trial\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(2) > button.mt-8.w-full \"Start Pro Trial\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(3) > button.mt-8.w-full \"Contact Sales\"",
+    "msg": "Tab stop 12, button \"Contact Sales\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(3) > button.mt-8.w-full \"Contact Sales\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.mx-auto.max-w-3xl > div.mt-12.space-y-3:nth-of-type(2) > div.overflow-hidden.rounded-2xl:nth-of-type(1) > button.flex.w-full \"How is my progress saved?\"",
+    "msg": "Tab stop 13, button \"How is my progress saved?\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.mx-auto.max-w-3xl > div.mt-12.space-y-3:nth-of-type(2) > div.overflow-hidden.rounded-2xl:nth-of-type(1) > button.flex.w-full \"How is my progress saved?\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\"",
+    "msg": "the hero ends at 1075px on a 900px screen, 175px below the fold: it ends at the fold, 1px either way (SR-1)",
+    "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\"",
+    "msg": "the section is 402px tall (0.4 screens), 498px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\"",
+     "div#root > div.min-h-screen.bg-bg > main > section.py-24:nth-of-type(6) \"Your next placement cycle deserves a pla\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#workspaces \"One preparation workspaceA connected lea\"",
+    "msg": "the section is 427px tall (0.5 screens), 473px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#workspaces \"One preparation workspaceA connected lea\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#faq \"QuestionsFrequently askedHow is my progr\"",
+    "msg": "the section starts at 3318px, 282px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+    "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "section#faq \"QuestionsFrequently askedHow is my progr\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "section#faq \"QuestionsFrequently askedHow is my progr\"",
+    "msg": "the screen at scroll 3600px (stride 4) shows 410px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "section#faq \"QuestionsFrequently askedHow is my progr\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div.mx-auto.max-w-6xl > div.grid.gap-8 > div.max-w-md > h2.text-3xl.font-semibold \"A connected learning workspace.\"",
+    "msg": "the screen at scroll 2061px (the top of section 3) shows 363px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div.mx-auto.max-w-6xl > div.grid.gap-8 > div.max-w-md > h2.text-3xl.font-semibold \"A connected learning workspace.\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\"",
+    "msg": "the screen at scroll 4074px (the top of section 6) shows 355px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 2700px, scroll 1800px, scroll 3318px) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\""
+    ]
+   },
+   {
+    "check": "one-heading",
+    "where": "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > h2.mt-3.text-3xl \"Start free, upgrade when ready\"",
+    "msg": "headings of two sections show whole on one screen at 7 of 83 scroll positions (8.4%; at scroll 1800, 1850, 1900, 1950px), here with \"A connected learning workspace.\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-heading"
+    ],
+    "wheres": [
+     "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > h2.mt-3.text-3xl \"Start free, upgrade when ready\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#faq \"QuestionsFrequently askedHow is my progr\"",
+    "msg": "the content of section 5 runs 336px from the left and 336px from the right (read from its outermost blocks: no .wrap): the page's container starts at 144px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#faq \"QuestionsFrequently askedHow is my progr\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\"",
+    "msg": "the content of section 1 runs 208px from the left and 208px from the right (read from its outermost blocks: no .wrap): the page's container starts at 144px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 6 more like it: \"Your next placement cycl\", \"PrepFlowFeaturesPricingW\", \"One preparation workspac\") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"PrepFlowFeaturesPricingWorkspacesFAQLog \"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"PrepFlowFeaturesPricingWorkspacesFAQLog \""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.min-h-screen.bg-bg > main > section.relative.overflow-hidden > div.grid-bg.pointer-events-none",
+    "msg": "a box runs 0-1440px, outside the container lines of section 1 at 208-1232px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.min-h-screen.bg-bg > main > section.relative.overflow-hidden > div.grid-bg.pointer-events-none"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > p.text-sm.font-semibold \"Simple pricing\"",
+    "msg": "1 text block starts on a left line at x 672, 528px from the container's left: text starts on the container's left, or on one split line (x 634, 732, 830) (and 15 more like it: x 645, x 494, x 460) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > p.text-sm.font-semibold \"Simple pricing\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#faq > div.mx-auto.max-w-3xl > div.text-center > p.text-sm.font-semibold \"Questions\"",
+    "msg": "\"Questions\" is set centred across 704px, over half the 768px container: text that wide is set left (and 8 more like it: \"Frequently asked\", \"Your next placement cycl\", \"Simple pricing\") (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#faq > div.mx-auto.max-w-3xl > div.text-center > p.text-sm.font-semibold \"Questions\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold > span.text-gradient-blue \"finally organized.\"",
+    "msg": "a box over half the container wide runs 425-1015px, not on the container's lines at 208-1232px (and 9 more like it: div.min-h-screen.bg-bg > main > section.relative.overflow-hidden > div.grid-bg.pointer-events-none, \"PrepFlow / WorkspaceYour\", \"How is my progress saved\") (SR-6)",
+    "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold > span.text-gradient-blue \"finally organized.\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.relative.mx-auto > div.glass-strong.shadow-card > div.rounded-xl.bg-bg-card > div.grid.grid-cols-1 \"DSA trackerProblems, topics, and revisio\"",
+    "msg": "a row of 2 items: its first item starts at 313px, the container's left line at 208px; its last item ends at 1127px, the container's right line at 1232px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.relative.mx-auto > div.glass-strong.shadow-card > div.rounded-xl.bg-bg-card > div.grid.grid-cols-1 \"DSA trackerProblems, topics, and revisio\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#pricing > div.mx-auto.max-w-6xl > div.mt-16.grid \"StarterFor students just getting started\"",
+    "msg": "a row of 3 items: its first item starts at 176px, the container's left line at 144px; its last item ends at 1264px, the container's right line at 1296px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#pricing > div.mx-auto.max-w-6xl > div.mt-16.grid \"StarterFor students just getting started\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.min-h-screen.bg-bg > footer.border-t.border-bg-border > div.mx-auto.max-w-6xl > div.grid.grid-cols-2 \"PrepFlowThe AI-powered placement prep pl\"",
+    "msg": "a row of 4 items: its first item starts at 176px, the container's left line at 144px; its last item ends at 1264px, the container's right line at 1296px (2px either way) (and 2 more like it: \"© 2026 PrepFlow. Built f\", \"DSA TrackerTrack problem\") (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.min-h-screen.bg-bg > footer.border-t.border-bg-border > div.mx-auto.max-w-6xl > div.grid.grid-cols-2 \"PrepFlowThe AI-powered placement prep pl\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#workspaces > div.mx-auto.max-w-6xl > div.grid.gap-8 \"One preparation workspaceA connected lea\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 650, on none of the split lines 634 (k=5), 732 (k=6), 830 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#workspaces > div.mx-auto.max-w-6xl > div.grid.gap-8 \"One preparation workspaceA connected lea\""
+    ]
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.mt-16.grid > div.relative.rounded-2xl:nth-of-type(2) > div.mt-5.flex > span.text-4xl.font-extrabold \"₹299\"",
+    "msg": "the figure \"₹299\" is set at 36px, larger than the section headings (h2 30px)",
+    "fix": "set figures at the h2 size or under: a stat reads as data, not as the heading",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "heading-scale"
+    ],
+    "wheres": [
+     "div.mt-16.grid > div.relative.rounded-2xl:nth-of-type(2) > div.mt-5.flex > span.text-4xl.font-extrabold \"₹299\""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "div.min-h-screen.bg-bg > header.fixed.top-0 > div.mx-auto.flex > a.flex.items-center \"PrepFlow\"",
+    "msg": "the nav is lopsided: its first item starts 8px inside the content's edge (176px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#faq \"Frequently asked\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Start Preparing Free\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "body-size",
+    "where": "div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) > p.mt-2.leading-5 \"Track problems by topic and difficulty, \"",
+    "msg": "4 of 6 paragraphs of running text are set under 16px (14px)",
+    "fix": "set running text at 16px or more",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-family",
+    "where": "div#root > div.min-h-screen.bg-bg > header.fixed.top-0",
+    "msg": "the nav changes form as the page scrolls: its fill changes from none to #080b12",
+    "fix": "keep one nav on every screen: the same bar, fill, links and type",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.fixed.top-0 > div.mx-auto.flex > nav.hidden.items-center > a.text-sm.font-medium:nth-of-type(1) \"Features\"",
+    "msg": "\"Features\" opens a section headed \"Eight ways to prepare. One workspace.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.fixed.top-0 > div.mx-auto.flex > nav.hidden.items-center > a.text-sm.font-medium:nth-of-type(2) \"Pricing\"",
+    "msg": "\"Pricing\" opens a section headed \"Start free, upgrade when ready\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.fixed.top-0 > div.mx-auto.flex > nav.hidden.items-center > a.text-sm.font-medium:nth-of-type(4) \"FAQ\"",
+    "msg": "\"FAQ\" opens a section headed \"Frequently asked\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#features \"Eight ways to prepare. One workspace.\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Eight ways to prepare. O\" 108); 63 words a screen across the page (397 words in 6.3 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "div#root > div.min-h-screen.bg-bg > header.fixed.top-0",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "one-screen",
+    "where": "section#workspaces \"A connected learning workspace.\"",
+    "msg": "1 section is shorter than the screen, so the next one's heading or picture shows with it: \"A connected learning workspace.\" is 427px of the 836px under the nav, and \"Start free, upgrade when ready\" shows below it",
+    "fix": "give each section the screen (min-height: 100svh less the nav, its content centred), or join two short ones into one",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Placement prep, finally organized.\"",
+    "msg": "40% of the section is empty: 64px above its first content, 32px of empty rows between its content, 29% beside content that covers under half the container, in its 859px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-order",
+    "where": "div.mx-auto.max-w-6xl > div.grid.grid-cols-2:nth-of-type(1) > div:nth-of-type(2) > h4.text-sm.font-semibold \"Product\"",
+    "msg": "\"Product\" is an h4 after an h2: a level is skipped (in the header or footer)",
+    "fix": "step down one level at a time (h1, h2, h3): change the tag, not the look; a footer's column heads are h3",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "div.min-h-screen.bg-bg:nth-of-type(1) > header.fixed.top-0 > div.mx-auto.flex > a.flex.items-center \"PrepFlow\"",
+    "msg": "the first Tab stop is \"PrepFlow\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:title, og:description, og:image, twitter:card, theme-color: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#workspaces \"One preparation workspaceA connected lea\"",
+    "msg": "the content fills 50.1% of the section's height (214 of 427px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "div#root > div.min-h-screen.bg-bg > main > section.py-24:nth-of-type(6) \"Your next placement cycle deserves a pla\"",
+    "msg": "the content fills 53.1% of the section's height (290 of 546px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.min-h-screen.bg-bg > header.fixed.top-0 > div.mx-auto.flex > a.flex.items-center \"PrepFlow\"",
+    "msg": "a 122x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.min-h-screen.bg-bg > header.fixed.top-0 > div.mx-auto.flex > button.p-2.text-text",
+    "msg": "a 38x38px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.mx-auto.max-w-6xl > div.grid.grid-cols-2 > div:nth-of-type(1) > a.flex.items-center \"PrepFlow\"",
+    "msg": "a 155x32px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div:nth-of-type(2) > ul.mt-4.space-y-3 > li:nth-of-type(1) > a.text-sm.text-text-muted \"Features\"",
+    "msg": "a 57x17px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "section.py-24:nth-of-type(6) > div.mx-auto.max-w-5xl > div.relative.overflow-hidden > button.relative.mt-8 \"Create Free Account\"",
+    "msg": "on the phone 5 buttons run the full width of their column, but  \"Create Free Account\" is 219px of 270px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#features \"Eight ways to prepare. One workspace.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) > h3.mt-3.font-semibold \"DSA Tracker\"",
+    "msg": "h3 headings in 2 sizes, 14px (\"DSA tracker\") to 18px (x1.29)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "heading-scale",
+    "where": "div.mt-16.grid > div.relative.rounded-2xl:nth-of-type(1) > div.mt-5.flex > span.text-4xl.font-extrabold \"Free\"",
+    "msg": "2 lines of plain text set larger than the section headings (36px against h2 30px)",
+    "fix": "size headings by level: the h1 largest, one size per level, each level below the one above",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "section.relative.overflow-hidden > div.relative.mx-auto > div.mt-10.flex > a.flex.w-full \"Explore the workspaces\"",
+    "msg": "the hero's button \"Explore the workspaces\" is cut by the bottom of the first screen (35px of its 50px below the fold)",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-footer-signoff",
+    "msg": "a sign-off line in the footer",
+    "fix": "the footer holds facts: the brand, the year, Privacy, Terms, the credits line (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x1: \"Made with care, one r...\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 134,
+   "layout": 16
+  }
+ },
+ "open": [
+  {
+   "check": "no-visual",
+   "where": "section#features \"Eight ways to prepare. One workspace.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#features \"Eight ways to prepare. One workspace.\""
+   ]
+  },
+  {
+   "check": "no-visual",
+   "where": "section#workspaces \"A connected learning workspace.\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#workspaces \"A connected learning workspace.\""
+   ]
+  },
+  {
+   "check": "copy-fact",
+   "where": "main > section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold \"Placement prep, finally organized.\"",
+   "msg": "the first screen holds no number, price, date, place, platform or genre",
+   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-fact"
+   ],
+   "wheres": [
+    "main > section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold \"Placement prep, finally organized.\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "div.grid.gap-8 > div.divide-y.divide-bg-border > div.grid.gap-2:nth-of-type(1) > h3.text-sm.font-semibold \"DSA tracker\"",
+   "msg": "\"DSA tracker\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Frequently asked\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.grid.gap-8 > div.divide-y.divide-bg-border > div.grid.gap-2:nth-of-type(1) > h3.text-sm.font-semibold \"DSA tracker\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "section#features > div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) \"DSA Tracker Track problems by topic and \"",
+   "msg": "left edge at 164px, 12px off the page margin at 176px (7 elements); 1 more in this section off the grid too (article.min-w-0.border:nth-of-type(4) at 164px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "section#features > div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) \"DSA Tracker Track problems by topic and \""
+   ]
+  },
+  {
+   "check": "text-contrast",
+   "where": "div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) > p.mt-2.leading-5 \"Track problems by topic and difficulty, \"",
+   "msg": "body text in #94a3b8 on #141b2a reads 6.71:1 (needs 7:1); 4 like it, like \"Review trends based on\", \"Work through question \", \"Sign in with a connect\"",
+   "fix": "body text in the ink at 7:1 or more; grey (4.5:1 or more) only for captions and labels",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-contrast"
+   ],
+   "wheres": [
+    "div.mx-auto.w-full > div.mt-10.grid > article.min-w-0.border:nth-of-type(1) > p.mt-2.leading-5 \"Track problems by topic and difficulty, \""
+   ]
+  },
+  {
+   "check": "section-tile",
+   "where": "section#features \"Eight ways to prepare. One workspace.\"",
+   "msg": "the section is 986px tall (1.10 screens at 1440x900), not one screen or two: the screen one screen on from its top (scroll 1975px) shows 86px of it and 427px of the next section, its heading \"A connected learning workspace\" on screen",
+   "fix": "set every section after the hero to one screen or two (height: calc(var(--h,1) * 100vh)) and fit its content above --padb",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-tile"
+   ],
+   "wheres": [
+    "section#features \"Eight ways to prepare. One workspace.\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(1) > button.mt-8.w-full \"Start Free\"",
+   "msg": "Tab stop 10, button \"Start Free\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(1) > button.mt-8.w-full \"Start Free\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(2) > button.mt-8.w-full \"Start Pro Trial\"",
+   "msg": "Tab stop 11, button \"Start Pro Trial\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(2) > button.mt-8.w-full \"Start Pro Trial\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(3) > button.mt-8.w-full \"Contact Sales\"",
+   "msg": "Tab stop 12, button \"Contact Sales\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.mx-auto.max-w-6xl > div.mt-16.grid:nth-of-type(2) > div.relative.rounded-2xl:nth-of-type(3) > button.mt-8.w-full \"Contact Sales\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.mx-auto.max-w-3xl > div.mt-12.space-y-3:nth-of-type(2) > div.overflow-hidden.rounded-2xl:nth-of-type(1) > button.flex.w-full \"How is my progress saved?\"",
+   "msg": "Tab stop 13, button \"How is my progress saved?\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.mx-auto.max-w-3xl > div.mt-12.space-y-3:nth-of-type(2) > div.overflow-hidden.rounded-2xl:nth-of-type(1) > button.flex.w-full \"How is my progress saved?\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\"",
+   "msg": "the hero ends at 1075px on a 900px screen, 175px below the fold: it ends at the fold, 1px either way (SR-1)",
+   "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\"",
+   "msg": "the section is 402px tall (0.4 screens), 498px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\"",
+    "div#root > div.min-h-screen.bg-bg > main > section.py-24:nth-of-type(6) \"Your next placement cycle deserves a pla\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#workspaces \"One preparation workspaceA connected lea\"",
+   "msg": "the section is 427px tall (0.5 screens), 473px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#workspaces \"One preparation workspaceA connected lea\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#faq \"QuestionsFrequently askedHow is my progr\"",
+   "msg": "the section starts at 3318px, 282px above the screen grid (4 x 900px): sections start on whole screens (SR-2)",
+   "fix": "make every section above it exactly one or two screens tall, so this one starts on a whole screen",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "section#faq \"QuestionsFrequently askedHow is my progr\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "section#faq \"QuestionsFrequently askedHow is my progr\"",
+   "msg": "the screen at scroll 3600px (stride 4) shows 410px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "section#faq \"QuestionsFrequently askedHow is my progr\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div.mx-auto.max-w-6xl > div.grid.gap-8 > div.max-w-md > h2.text-3xl.font-semibold \"A connected learning workspace.\"",
+   "msg": "the screen at scroll 2061px (the top of section 3) shows 363px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div.mx-auto.max-w-6xl > div.grid.gap-8 > div.max-w-md > h2.text-3xl.font-semibold \"A connected learning workspace.\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\"",
+   "msg": "the screen at scroll 4074px (the top of section 6) shows 355px of section 7 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (and 5 more like it: scroll 2700px, scroll 1800px, scroll 3318px) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "div#root > div.min-h-screen.bg-bg > footer.border-t.border-bg-border \"PrepFlowThe AI-powered placement prep pl\""
+   ]
+  },
+  {
+   "check": "one-heading",
+   "where": "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > h2.mt-3.text-3xl \"Start free, upgrade when ready\"",
+   "msg": "headings of two sections show whole on one screen at 7 of 83 scroll positions (8.4%; at scroll 1800, 1850, 1900, 1950px), here with \"A connected learning workspace.\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > h2.mt-3.text-3xl \"Start free, upgrade when ready\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#faq \"QuestionsFrequently askedHow is my progr\"",
+   "msg": "the content of section 5 runs 336px from the left and 336px from the right (read from its outermost blocks: no .wrap): the page's container starts at 144px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#faq \"QuestionsFrequently askedHow is my progr\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\"",
+   "msg": "the content of section 1 runs 208px from the left and 208px from the right (read from its outermost blocks: no .wrap): the page's container starts at 144px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 6 more like it: \"Your next placement cycl\", \"PrepFlowFeaturesPricingW\", \"One preparation workspac\") (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root > div.min-h-screen.bg-bg > main > section.relative.overflow-hidden \"Eight workspaces for placement preparati\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root \"PrepFlowFeaturesPricingWorkspacesFAQLog \"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"PrepFlowFeaturesPricingWorkspacesFAQLog \""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.min-h-screen.bg-bg > main > section.relative.overflow-hidden > div.grid-bg.pointer-events-none",
+   "msg": "a box runs 0-1440px, outside the container lines of section 1 at 208-1232px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.min-h-screen.bg-bg > main > section.relative.overflow-hidden > div.grid-bg.pointer-events-none"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > p.text-sm.font-semibold \"Simple pricing\"",
+   "msg": "1 text block starts on a left line at x 672, 528px from the container's left: text starts on the container's left, or on one split line (x 634, 732, 830) (and 15 more like it: x 645, x 494, x 460) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#pricing > div.mx-auto.max-w-6xl > div.mx-auto.max-w-2xl > p.text-sm.font-semibold \"Simple pricing\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#faq > div.mx-auto.max-w-3xl > div.text-center > p.text-sm.font-semibold \"Questions\"",
+   "msg": "\"Questions\" is set centred across 704px, over half the 768px container: text that wide is set left (and 8 more like it: \"Frequently asked\", \"Your next placement cycl\", \"Simple pricing\") (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#faq > div.mx-auto.max-w-3xl > div.text-center > p.text-sm.font-semibold \"Questions\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold > span.text-gradient-blue \"finally organized.\"",
+   "msg": "a box over half the container wide runs 425-1015px, not on the container's lines at 208-1232px (and 9 more like it: div.min-h-screen.bg-bg > main > section.relative.overflow-hidden > div.grid-bg.pointer-events-none, \"PrepFlow / WorkspaceYour\", \"How is my progress saved\") (SR-6)",
+   "fix": "run the picture or box from the container's left line to its right line, or put it in a row or a split",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.relative.overflow-hidden > div.relative.mx-auto > h1.text-4xl.font-extrabold > span.text-gradient-blue \"finally organized.\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.relative.mx-auto > div.glass-strong.shadow-card > div.rounded-xl.bg-bg-card > div.grid.grid-cols-1 \"DSA trackerProblems, topics, and revisio\"",
+   "msg": "a row of 2 items: its first item starts at 313px, the container's left line at 208px; its last item ends at 1127px, the container's right line at 1232px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.relative.mx-auto > div.glass-strong.shadow-card > div.rounded-xl.bg-bg-card > div.grid.grid-cols-1 \"DSA trackerProblems, topics, and revisio\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#pricing > div.mx-auto.max-w-6xl > div.mt-16.grid \"StarterFor students just getting started\"",
+   "msg": "a row of 3 items: its first item starts at 176px, the container's left line at 144px; its last item ends at 1264px, the container's right line at 1296px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#pricing > div.mx-auto.max-w-6xl > div.mt-16.grid \"StarterFor students just getting started\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.min-h-screen.bg-bg > footer.border-t.border-bg-border > div.mx-auto.max-w-6xl > div.grid.grid-cols-2 \"PrepFlowThe AI-powered placement prep pl\"",
+   "msg": "a row of 4 items: its first item starts at 176px, the container's left line at 144px; its last item ends at 1264px, the container's right line at 1296px (2px either way) (and 2 more like it: \"© 2026 PrepFlow. Built f\", \"DSA TrackerTrack problem\") (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.min-h-screen.bg-bg > footer.border-t.border-bg-border > div.mx-auto.max-w-6xl > div.grid.grid-cols-2 \"PrepFlowThe AI-powered placement prep pl\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#workspaces > div.mx-auto.max-w-6xl > div.grid.gap-8 \"One preparation workspaceA connected lea\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 650, on none of the split lines 634 (k=5), 732 (k=6), 830 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#workspaces > div.mx-auto.max-w-6xl > div.grid.gap-8 \"One preparation workspaceA connected lea\""
+   ]
+  },
+  {
+   "check": "heading-scale",
+   "where": "div.mt-16.grid > div.relative.rounded-2xl:nth-of-type(2) > div.mt-5.flex > span.text-4xl.font-extrabold \"₹299\"",
+   "msg": "the figure \"₹299\" is set at 36px, larger than the section headings (h2 30px)",
+   "fix": "set figures at the h2 size or under: a stat reads as data, not as the heading",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "heading-scale"
+   ],
+   "wheres": [
+    "div.mt-16.grid > div.relative.rounded-2xl:nth-of-type(2) > div.mt-5.flex > span.text-4xl.font-extrabold \"₹299\""
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 27,
+ "at": "2026-11-29T08:27:19.199Z",
+ "openTold": true
+}

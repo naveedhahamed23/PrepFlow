@@ -5,7 +5,7 @@ export default function UpgradeCard() {
   const navigate = useNavigate();
 
   return (
-    <div className="rounded-xl border border-primary/20 bg-gradient-to-br from-primary/10 via-accent/5 to-purple-500/10 p-4">
+    <div className="rounded-xl border border-primary/20 bg-gradient-to-br from-primary/10 via-accent/5 to-blue-500/10 p-4">
       <div className="flex items-start gap-3 mb-3">
         <div className="w-8 h-8 rounded-full bg-warning/20 flex items-center justify-center shrink-0">
           <Crown size={15} className="text-warning" />
@@ -21,7 +21,7 @@ export default function UpgradeCard() {
 
       <button
         onClick={() => navigate("/app/settings")}
-        className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-primary to-accent py-2 text-[12px] font-semibold text-white hover:opacity-90 transition-opacity"
+        className="w-full flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-700 to-blue-600 py-2 text-[12px] font-semibold text-white hover:opacity-90 transition-opacity"
       >
         Learn More <ArrowRight size={13} />
       </button>

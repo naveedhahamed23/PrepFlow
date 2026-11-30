@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Target, Play, Pause, RotateCcw, X, CheckCircle2 } from "lucide-react";
+import { Target, Play, Pause, RotateCcw, CheckCircle2 } from "lucide-react";
 import Modal from "../ui/Modal";
 import Button from "../ui/Button";
 import { cn } from "../../utils/cn";
@@ -56,7 +56,7 @@ export default function FocusModeCard({ onFocusSessionComplete }) {
     <>
       <div className="rounded-xl border border-[#1E2D45] bg-[#0D1424] p-5 shadow-sm">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary-light">
             <Target size={18} />
           </div>
           <h3 className="text-base font-bold text-white">Focus Mode</h3>
@@ -113,7 +113,7 @@ export default function FocusModeCard({ onFocusSessionComplete }) {
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
               />
               <path
-                className="text-purple-500 transition-all duration-1000 ease-linear"
+                className="text-primary transition-all duration-1000 ease-linear"
                 strokeDasharray={`${progressPct}, 100`}
                 strokeWidth="2.5"
                 strokeLinecap="round"
@@ -126,7 +126,7 @@ export default function FocusModeCard({ onFocusSessionComplete }) {
               <span className="text-4xl font-black tracking-tight text-white font-mono">
                 {formatTime(timeLeft)}
               </span>
-              <span className="mt-1 text-xs text-purple-300 font-semibold">
+              <span className="mt-1 text-xs text-primary-light font-semibold">
                 {isCompleted
                   ? "Session Completed!"
                   : isRunning
@@ -168,7 +168,7 @@ export default function FocusModeCard({ onFocusSessionComplete }) {
             ) : (
               <Button
                 onClick={() => setTimerModalOpen(false)}
-                className="bg-emerald-600 text-black font-bold px-6"
+                className="bg-primary-dark hover:bg-blue-700 text-white font-bold px-6"
               >
                 <CheckCircle2 size={16} className="mr-1.5 inline" /> Done
               </Button>

@@ -4,12 +4,12 @@ import { Plus } from "lucide-react";
 
 const faqs = [
   {
-    q: "Is PrepFlow free to use?",
-    a: "Yes. The Starter plan is free forever and covers DSA tracking, aptitude sets, and a weekly planner. Pro unlocks unlimited tracking, AI assistance, and mock interviews.",
+    q: "How is my progress saved?",
+    a: "Sign in with a connected PrepFlow backend to save account-based activity. If the backend is unavailable, sign-in and saved progress cannot be used.",
   },
   {
-    q: "Do I need to connect a backend to try it?",
-    a: "No — the product works fully on realistic mock data out of the box so you can explore every screen immediately.",
+    q: "Where should I start?",
+    a: "Choose the workspace that matches your next task: practice problems, plan study time, or review progress.",
   },
   {
     q: "Can I track company-specific problem sets?",
@@ -20,8 +20,8 @@ const faqs = [
     a: "PrepFlow uses spaced repetition principles — problems you mark as solved get automatically queued for revision at increasing intervals.",
   },
   {
-    q: "Can placement cells use this for an entire batch?",
-    a: "Yes, the Campus plan is built for TnP cells to track batch-wide readiness with aggregated dashboards.",
+    q: "Does PrepFlow offer institution-wide accounts?",
+    a: "Institution-wide accounts are not available yet. PrepFlow currently focuses on individual student workspaces.",
   },
 ];
 

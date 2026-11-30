@@ -30,23 +30,24 @@ export default function ExtensionConnect() {
                     );
                 }
 
-                if (!window.chrome?.runtime?.sendMessage) {
+                const chromeRuntime = globalThis.chrome?.runtime;
+                if (!chromeRuntime?.sendMessage) {
                     throw new Error(
                         "Chrome extension messaging is unavailable."
                     );
                 }
 
-                chrome.runtime.sendMessage(
+                chromeRuntime.sendMessage(
                     EXTENSION_ID,
                     {
                         type: "PREPFLOW_CONNECT",
                         token
                     },
                     (response) => {
-                        if (chrome.runtime.lastError) {
+                        if (chromeRuntime.lastError) {
                             setStatus("error");
                             setMessage(
-                                chrome.runtime.lastError.message ||
+                                chromeRuntime.lastError.message ||
                                 "Could not connect to the extension."
                             );
                             return;

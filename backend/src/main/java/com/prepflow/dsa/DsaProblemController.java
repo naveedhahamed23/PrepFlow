@@ -25,6 +25,7 @@ import com.prepflow.user.UserRepository;
 import com.prepflow.activity.Activity;
 import com.prepflow.activity.ActivityRepository;
 import com.prepflow.activity.ActivityType;
+import com.prepflow.progression.XpService;
 
 @RestController
 @RequestMapping("/api/dsa")
@@ -34,17 +35,20 @@ public class DsaProblemController {
     private final UserRepository users;
     private final DsaCatalogProblemRepository catalogProblems;
     private final ActivityRepository activities;
+    private final XpService xpService;
 
    public DsaProblemController(
         DsaProblemRepository problems,
         UserRepository users,
         DsaCatalogProblemRepository catalogProblems,
-        ActivityRepository activities) {
+        ActivityRepository activities,
+        XpService xpService) {
 
     this.problems = problems;
     this.users = users;
     this.catalogProblems = catalogProblems;
     this.activities = activities;
+    this.xpService = xpService;
 }
 
     @GetMapping("/problems")
@@ -93,7 +97,7 @@ public class DsaProblemController {
 
         apply(problem, request);
         DsaProblem saved = problems.save(problem);
-        if ("Solved".equals(saved.getStatus())) recordSolvedActivity(userId, saved.getTitle());
+        if ("Solved".equals(saved.getStatus())) recordSolvedActivity(userId, saved);
         return ProblemResponse.from(saved);
     }
 
@@ -109,7 +113,7 @@ public class DsaProblemController {
         boolean newlySolved = !"Solved".equals(problem.getStatus()) && "Solved".equals(request.status());
         apply(problem, request);
         DsaProblem saved = problems.save(problem);
-        if (newlySolved) recordSolvedActivity(userId, saved.getTitle());
+        if (newlySolved) recordSolvedActivity(userId, saved);
         return ProblemResponse.from(saved);
     }
 
@@ -347,7 +351,7 @@ public ProblemResponse extensionSolved(
     problem.setSolvedOn(request.solvedOn() == null ? LocalDate.now() : request.solvedOn());
 
     DsaProblem saved = problems.save(problem);
-    if (newlySolved) recordSolvedActivity(userId, saved.getTitle());
+    if (newlySolved) recordSolvedActivity(userId, saved);
     return ProblemResponse.from(saved);
 }
 @PostMapping("/sync-catalog")
@@ -390,12 +394,13 @@ public List<ProblemResponse> syncWithCatalog(
             .toList();
 }
 
-    private void recordSolvedActivity(String userId, String title) {
+    private void recordSolvedActivity(String userId, DsaProblem problem) {
         Activity activity = new Activity();
         activity.setUser(users.getReferenceById(userId));
         activity.setType(ActivityType.DSA_SOLVED);
-        activity.setMetadata(title);
+        activity.setMetadata(problem.getTitle());
         activities.save(activity);
+        xpService.awardDsaSolve(userId, problem.getId());
     }
 
 private String extractLeetCodeSlug(String url) {

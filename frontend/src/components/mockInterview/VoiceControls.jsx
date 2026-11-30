@@ -50,7 +50,7 @@ export default function VoiceControls({
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="text-text-muted italic text-center max-w-xl truncate text-lg"
             >
-              "{interimTranscript}"
+              &ldquo;{interimTranscript}&rdquo;
             </motion.p>
           ) : isListening ? (
             <motion.p 
@@ -62,7 +62,7 @@ export default function VoiceControls({
           ) : isProcessing ? (
              <motion.p 
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="text-purple-400/70 text-center animate-pulse"
+              className="text-blue-400/70 text-center animate-pulse"
             >
               Processing response...
             </motion.p>

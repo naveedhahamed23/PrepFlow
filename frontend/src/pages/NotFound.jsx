@@ -15,7 +15,7 @@ export default function NotFound() {
       <p className="mt-4 text-lg text-text">This page wandered off the revision schedule.</p>
       <Link
         to="/"
-        className="mt-8 flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-white shadow-glow"
+        className="mt-8 flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-glow"
       >
         <Home size={16} /> Back to Home
       </Link>

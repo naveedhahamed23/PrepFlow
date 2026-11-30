@@ -5,9 +5,9 @@ const templates = [
   { id: "modern", name: "Modern", type: "blue" },
   { id: "minimal", name: "Minimal", type: "gray" },
   { id: "professional", name: "Professional", type: "dark" },
-  { id: "creative", name: "Creative", type: "purple" },
-  { id: "tech", name: "Tech", type: "cyan" },
-  { id: "elegant", name: "Elegant", type: "emerald" },
+  { id: "creative", name: "Creative", type: "blue" },
+  { id: "tech", name: "Tech", type: "sky" },
+  { id: "elegant", name: "Elegant", type: "blue" },
 ];
 
 export function TemplateSelector({ selectedTemplate, setSelectedTemplate }) {

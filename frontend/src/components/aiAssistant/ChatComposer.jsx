@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  Paperclip, Mic, MicOff, Send, Code2, Image, FileText, ExternalLink, X, ChevronDown
+  Paperclip, Mic, MicOff, Send, Code2, Image, FileText, ExternalLink, X
 } from "lucide-react";
 import { useAIAssistant } from "../../context/AIAssistantContext";
 import { cn } from "../../utils/cn";
@@ -54,7 +54,7 @@ function CodeReviewPanel({ onSubmit, onClose }) {
         <button
           onClick={handleSubmit}
           disabled={!code.trim()}
-          className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-primary to-accent text-xs font-semibold text-white disabled:opacity-40"
+          className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-blue-700 to-blue-600 text-xs font-semibold text-white disabled:opacity-40"
         >
           Review Code
         </button>
@@ -171,9 +171,9 @@ export default function ChatComposer() {
   };
 
   const actionButtons = [
-    { icon: Code2, label: "Code", action: () => setCodeMode(true), color: "text-cyan-400" },
+    { icon: Code2, label: "Code", action: () => setCodeMode(true), color: "text-blue-400" },
     { icon: Image, label: "Image", action: null }, // handled by ImageAttachmentButton
-    { icon: FileText, label: "Resume", action: () => sendMessage("I'd like you to analyze my resume."), color: "text-green-400" },
+    { icon: FileText, label: "Resume", action: () => sendMessage("I'd like you to analyze my resume."), color: "text-primary-light" },
     { icon: ExternalLink, label: "LeetCode Problem", action: () => sendMessage("I want to discuss a LeetCode problem. Please help me understand the approach."), color: "text-orange-400" },
   ];
 
@@ -247,7 +247,7 @@ export default function ChatComposer() {
           type="button"
           onClick={handleSend}
           disabled={!text.trim() || isTyping}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-primary to-accent text-white shadow-glow disabled:opacity-40 hover:opacity-90 transition-opacity"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 text-white shadow-glow disabled:opacity-40 hover:opacity-90 transition-opacity"
         >
           <Send size={16} />
         </button>

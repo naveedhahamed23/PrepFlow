@@ -1,49 +1,59 @@
-import api, { mockResponse } from "./api";
-import { todayTasks, upcomingTasks, weeklyPlanner, monthlyGoals } from "../data/planner";
+import api from "./api";
+import leaderboardService from "./leaderboardService";
 
-const USE_MOCK = false;
+const DURATION_LABELS = new Map([
+  [15, "15m"],
+  [30, "30m"],
+  [45, "45m"],
+  [60, "1h"],
+  [90, "1h 30m"],
+  [120, "2h"],
+  [180, "3h"],
+]);
+
+const durationMinutes = (value) => {
+  if (typeof value === "number") return value;
+  const match = /(?:(\d+)h)?\s*(?:(\d+)m)?/.exec(value || "");
+  return (Number(match?.[1] || 0) * 60) + Number(match?.[2] || 0) || 60;
+};
+
+const fromApi = (task) => ({
+  ...task,
+  date: task.dueDate,
+  completed: task.completed,
+  duration: DURATION_LABELS.get(task.duration) || (task.duration ? `${task.duration}m` : "1h"),
+});
+
+const toApi = (task) => ({
+  title: task.title,
+  description: task.description || "",
+  category: task.category,
+  priority: task.priority,
+  duration: durationMinutes(task.duration),
+  completed: task.completed,
+  dueDate: task.date,
+});
 
 const plannerService = {
-  /** GET /api/planner/today */
-  getTodayTasks: async () => {
-    if (USE_MOCK) return mockResponse(todayTasks);
-    return api.get("/planner/today");
+  async getTasks() {
+    const { data } = await api.get("/planner/tasks");
+    return data.map(fromApi);
   },
 
-  /** GET /api/planner/upcoming */
-  getUpcomingTasks: async () => {
-    if (USE_MOCK) return mockResponse(upcomingTasks);
-    return api.get("/planner/upcoming");
+  async createTask(task) {
+    const { data } = await api.post("/planner/tasks", toApi(task));
+    if (data.completed) leaderboardService.notifyActivityChanged();
+    return fromApi(data);
   },
 
-  /** GET /api/planner/weekly */
-  getWeeklyPlanner: async () => {
-    if (USE_MOCK) return mockResponse(weeklyPlanner);
-    return api.get("/planner/weekly");
+  async updateTask(id, updates) {
+    const { data } = await api.put(`/planner/tasks/${id}`, toApi(updates));
+    if (data.completed && updates.completed === true) leaderboardService.notifyActivityChanged();
+    return fromApi(data);
   },
 
-  /** GET /api/planner/goals */
-  getMonthlyGoals: async () => {
-    if (USE_MOCK) return mockResponse(monthlyGoals);
-    return api.get("/planner/goals");
-  },
-
-  /** POST /api/planner/tasks */
-  createTask: async (task) => {
-    if (USE_MOCK) return mockResponse({ id: `t_${Date.now()}`, done: false, ...task }, 300);
-    return api.post("/planner/tasks", task);
-  },
-
-  /** PUT /api/planner/tasks/:id */
-  updateTask: async (id, updates) => {
-    if (USE_MOCK) return mockResponse({ id, ...updates }, 200);
-    return api.put(`/planner/tasks/${id}`, updates);
-  },
-
-  /** DELETE /api/planner/tasks/:id */
-  deleteTask: async (id) => {
-    if (USE_MOCK) return mockResponse({ id }, 200);
-    return api.delete(`/planner/tasks/${id}`);
+  async deleteTask(id) {
+    await api.delete(`/planner/tasks/${id}`);
   },
 };
 

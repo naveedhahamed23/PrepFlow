@@ -6,9 +6,9 @@ const USE_MOCK = false;
 
 const userService = {
   /** GET /api/users/me */
-  getProfile: async () => {
+  getProfile: async (signal) => {
     if (USE_MOCK) return mockResponse(mockUser);
-    return api.get("/users/me");
+    return api.get("/users/me", { signal });
   },
 
   /** PUT /api/users/me */

@@ -26,9 +26,9 @@ export default function WeeklyChart({ data }) {
               <stop offset="100%" stopColor="#3B82F6" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#27272A" vertical={false} />
-          <XAxis dataKey="label" stroke="#71809c" fontSize={10} tickLine={false} axisLine={false} />
-          <YAxis stroke="#71809c" fontSize={10} tickLine={false} axisLine={false} />
+          <CartesianGrid strokeDasharray="3 3" stroke="#263247" vertical={false} />
+          <XAxis dataKey="label" stroke="#64748B" fontSize={10} tickLine={false} axisLine={false} />
+          <YAxis stroke="#64748B" fontSize={10} tickLine={false} axisLine={false} />
           <Tooltip content={<CustomTooltip />} />
           <Area type="monotone" dataKey="value" stroke="#3B82F6" strokeWidth={2.5} fill="url(#colorSolved)" />
         </AreaChart>

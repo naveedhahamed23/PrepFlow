@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BookOpen, Code2, FileText, Calendar, ChevronRight, ExternalLink } from "lucide-react";
+import { BookOpen, Code2, FileText, Calendar } from "lucide-react";
 import { useAIAssistant } from "../../context/AIAssistantContext";
 import { cn } from "../../utils/cn";
 
@@ -16,24 +16,24 @@ const QUICK_ACTIONS = [
     id: "code",
     label: "Review My Code",
     icon: Code2,
-    color: "text-cyan-400",
-    bg: "bg-cyan-500/10 border-cyan-500/20",
+    color: "text-blue-400",
+    bg: "bg-blue-500/10 border-blue-500/20",
     prompt: "__CODE_MODE__",
   },
   {
     id: "resume",
     label: "Analyze My Resume",
     icon: FileText,
-    color: "text-green-400",
-    bg: "bg-green-500/10 border-green-500/20",
+    color: "text-primary-light",
+    bg: "bg-primary/10 border-primary/20",
     prompt: "Please analyze my resume for placement season. I'll share my resume details.",
   },
   {
     id: "study",
     label: "Generate Study Plan",
     icon: Calendar,
-    color: "text-purple-400",
-    bg: "bg-purple-500/10 border-purple-500/20",
+    color: "text-primary-light",
+    bg: "bg-primary/10 border-primary/20",
     prompt: "Generate a personalized study plan for placement preparation. I'm targeting product companies.",
   },
 ];

@@ -12,9 +12,9 @@ export default function TimelineSchedule({
   // Filter tasks for selected date
   const filteredTasks = tasks.filter((t) => t.date === selectedDate);
 
-  // Sort tasks by startTime
+  // Group high-priority tasks first while preserving a stable title order.
   const sortedTasks = [...filteredTasks].sort((a, b) =>
-    a.startTime.localeCompare(b.startTime)
+    Number(b.priority === "High") - Number(a.priority === "High") || a.title.localeCompare(b.title)
   );
 
   return (
@@ -44,7 +44,7 @@ export default function TimelineSchedule({
             <div key={task.id} className="flex gap-3 sm:gap-4 items-start min-w-0">
               {/* Time Label */}
               <div className="w-12 sm:w-14 shrink-0 pt-3 text-xs font-semibold text-text-muted">
-                {task.startTime}
+                {task.priority}
               </div>
 
               {/* Task Content Card */}

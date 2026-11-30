@@ -9,6 +9,8 @@ import ChatComposer from "./ChatComposer";
 import EmptyState from "./EmptyState";
 import { cn } from "../../utils/cn";
 
+const EMPTY_MESSAGES = [];
+
 function formatTime(iso) {
   try {
     return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -17,8 +19,8 @@ function formatTime(iso) {
 
 function AIAvatar() {
   return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent shadow-glow">
-      <Bot size={14} className="text-white" />
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary-light">
+      <Bot size={14} />
     </div>
   );
 }
@@ -26,7 +28,7 @@ function AIAvatar() {
 function UserAvatar({ name }) {
   const initials = name?.split(" ").map(n => n[0]).join("").toUpperCase().slice(0, 2) || "U";
   return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-600 to-slate-700 text-xs font-bold text-white">
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-bg-border bg-bg-hover text-xs font-bold text-text">
       {initials}
     </div>
   );
@@ -38,7 +40,7 @@ export default function ChatWorkspace() {
   const scrollRef = useRef(null);
   const [autoScroll, setAutoScroll] = useState(true);
 
-  const messages = activeConversation?.messages || [];
+  const messages = activeConversation?.messages ?? EMPTY_MESSAGES;
 
   // Auto-scroll when new messages arrive, but only if user is near bottom
   useEffect(() => {
@@ -81,10 +83,10 @@ export default function ChatWorkspace() {
 
                   <div className={cn("flex flex-col gap-1 max-w-[80%] min-w-0", msg.role === "user" && "items-end")}>
                     <div className={cn(
-                      "rounded-2xl px-4 py-3 min-w-0",
+                      "px-4 py-3 min-w-0",
                       msg.role === "assistant"
-                        ? "bg-[#0d1a2e] border border-bg-border/60 text-text"
-                        : "bg-gradient-to-r from-primary to-accent text-white"
+                        ? "rounded-md border border-bg-border bg-bg text-text"
+                        : "rounded-md bg-primary text-bg"
                     )}>
                       {msg.role === "assistant"
                         ? <MarkdownMessage content={msg.content} />

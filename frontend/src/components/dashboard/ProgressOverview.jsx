@@ -29,7 +29,7 @@ export default function ProgressOverview({ data }) {
             <PieChart>
               <Pie data={donutData} innerRadius={22} outerRadius={28} startAngle={90} endAngle={-270} dataKey="value" stroke="none">
                 <Cell fill="#06B6D4" />
-                <Cell fill="#1E2D45" />
+                <Cell fill="#263247" />
               </Pie>
             </PieChart>
           </ResponsiveContainer>

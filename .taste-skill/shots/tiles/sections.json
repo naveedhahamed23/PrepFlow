@@ -1,0 +1,274 @@
+{
+ "url": "http://127.0.0.1:5173/",
+ "views": {
+  "desktop": {
+   "width": 1440,
+   "height": 900,
+   "navH": 0,
+   "scrollHeight": 4920,
+   "screens": 5.47,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "relative overflow-hidden pt-40 pb-24 sm:pt-48 sm:pb-32",
+     "top": 0,
+     "h": 1075,
+     "hScreens": 1.19,
+     "offGrid": 175,
+     "tiles": [
+      {
+       "file": "desktop-sec-01-a.jpg",
+       "scrollY": 0
+      },
+      {
+       "file": "desktop-sec-01-b.jpg",
+       "scrollY": 175
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "features",
+     "cls": "scroll-mt-20 py-16",
+     "top": 1075,
+     "h": 884,
+     "hScreens": 0.98,
+     "offGrid": 884,
+     "tiles": [
+      {
+       "file": "desktop-sec-02-a.jpg",
+       "scrollY": 1075
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "workspaces",
+     "cls": "border-y border-bg-border bg-bg-card/30 py-20 sm:py-24",
+     "top": 1959,
+     "h": 427,
+     "hScreens": 0.47,
+     "offGrid": 427,
+     "tiles": [
+      {
+       "file": "desktop-sec-03-a.jpg",
+       "scrollY": 1959
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "pricing",
+     "cls": "py-24 sm:py-32",
+     "top": 2386,
+     "h": 830,
+     "hScreens": 0.92,
+     "offGrid": 830,
+     "tiles": [
+      {
+       "file": "desktop-sec-04-a.jpg",
+       "scrollY": 2386
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "faq",
+     "cls": "py-24 sm:py-32",
+     "top": 3216,
+     "h": 756,
+     "hScreens": 0.84,
+     "offGrid": 756,
+     "tiles": [
+      {
+       "file": "desktop-sec-05-a.jpg",
+       "scrollY": 3216
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "",
+     "cls": "py-24 sm:py-32",
+     "top": 3972,
+     "h": 546,
+     "hScreens": 0.61,
+     "offGrid": 546,
+     "tiles": [
+      {
+       "file": "desktop-sec-06-a.jpg",
+       "scrollY": 3972
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "footer",
+     "id": "",
+     "cls": "border-t border-bg-border bg-bg-card/30",
+     "top": 4518,
+     "h": 402,
+     "hScreens": 0.45,
+     "offGrid": 402,
+     "tiles": [
+      {
+       "file": "desktop-sec-07-a.jpg",
+       "scrollY": 4020,
+       "cutTop": 498,
+       "height": 402
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  },
+  "mobile": {
+   "width": 390,
+   "height": 844,
+   "navH": 0,
+   "scrollHeight": 7456,
+   "screens": 8.83,
+   "sections": [
+    {
+     "n": 1,
+     "tag": "section",
+     "id": "",
+     "cls": "relative overflow-hidden pt-40 pb-24 sm:pt-48 sm:pb-32",
+     "top": 0,
+     "h": 1198,
+     "hScreens": 1.42,
+     "offGrid": 354,
+     "tiles": [
+      {
+       "file": "mobile-sec-01-a.jpg",
+       "scrollY": 0
+      },
+      {
+       "file": "mobile-sec-01-b.jpg",
+       "scrollY": 354
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "tag": "section",
+     "id": "features",
+     "cls": "scroll-mt-20 py-16",
+     "top": 1198,
+     "h": 1856,
+     "hScreens": 2.2,
+     "offGrid": 168,
+     "tiles": [
+      {
+       "file": "mobile-sec-02-a.jpg",
+       "scrollY": 1198
+      },
+      {
+       "file": "mobile-sec-02-b.jpg",
+       "scrollY": 2042
+      },
+      {
+       "file": "mobile-sec-02-c.jpg",
+       "scrollY": 2210
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "tag": "section",
+     "id": "workspaces",
+     "cls": "border-y border-bg-border bg-bg-card/30 py-20 sm:py-24",
+     "top": 3054,
+     "h": 775,
+     "hScreens": 0.92,
+     "offGrid": 775,
+     "tiles": [
+      {
+       "file": "mobile-sec-03-a.jpg",
+       "scrollY": 3054
+      }
+     ]
+    },
+    {
+     "n": 4,
+     "tag": "section",
+     "id": "pricing",
+     "cls": "py-24 sm:py-32",
+     "top": 3829,
+     "h": 1662,
+     "hScreens": 1.97,
+     "offGrid": 818,
+     "tiles": [
+      {
+       "file": "mobile-sec-04-a.jpg",
+       "scrollY": 3829
+      },
+      {
+       "file": "mobile-sec-04-b.jpg",
+       "scrollY": 4647
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "tag": "section",
+     "id": "faq",
+     "cls": "py-24 sm:py-32",
+     "top": 5491,
+     "h": 773,
+     "hScreens": 0.92,
+     "offGrid": 773,
+     "tiles": [
+      {
+       "file": "mobile-sec-05-a.jpg",
+       "scrollY": 5491
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "tag": "section",
+     "id": "",
+     "cls": "py-24 sm:py-32",
+     "top": 6264,
+     "h": 550,
+     "hScreens": 0.65,
+     "offGrid": 550,
+     "tiles": [
+      {
+       "file": "mobile-sec-06-a.jpg",
+       "scrollY": 6264
+      }
+     ]
+    },
+    {
+     "n": 7,
+     "tag": "footer",
+     "id": "",
+     "cls": "border-t border-bg-border bg-bg-card/30",
+     "top": 6814,
+     "h": 642,
+     "hScreens": 0.76,
+     "offGrid": 642,
+     "tiles": [
+      {
+       "file": "mobile-sec-07-a.jpg",
+       "scrollY": 6612,
+       "cutTop": 202,
+       "height": 642
+      }
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "at": "2026-11-29T08:31:43.414Z"
+}

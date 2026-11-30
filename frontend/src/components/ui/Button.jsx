@@ -1,13 +1,11 @@
-import { motion } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { cn } from "../../utils/cn";
 
 const variants = {
-  primary:
-    "bg-gradient-to-r from-primary to-accent text-white shadow-glow hover:brightness-110",
+  primary: "bg-primary-dark text-white hover:bg-blue-700",
   secondary: "bg-bg-card border border-bg-border text-text hover:bg-bg-hover",
   ghost: "bg-transparent text-text-muted hover:text-text hover:bg-white/5",
-  outline: "bg-transparent border border-primary/50 text-primary hover:bg-primary/10",
+  outline: "bg-transparent border border-primary/50 text-primary-light hover:bg-primary/10",
   danger: "bg-danger/10 border border-danger/30 text-danger hover:bg-danger/20",
 };
 
@@ -30,12 +28,10 @@ export default function Button({
   ...props
 }) {
   return (
-    <motion.button
-      whileHover={{ scale: disabled || loading ? 1 : 1.02 }}
-      whileTap={{ scale: disabled || loading ? 1 : 0.97 }}
+    <button
       disabled={disabled || loading}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed",
+        "inline-flex min-h-10 items-center justify-center gap-2 rounded-md font-medium transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50",
         variants[variant],
         sizes[size],
         className
@@ -46,6 +42,6 @@ export default function Button({
       {!loading && Icon && iconPosition === "left" && <Icon size={16} />}
       {children}
       {!loading && Icon && iconPosition === "right" && <Icon size={16} />}
-    </motion.button>
+    </button>
   );
 }

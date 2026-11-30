@@ -37,7 +37,7 @@ export default function ResumeTabs({ activeTab, setActiveTab }) {
             <tab.icon size={16} className={isActive ? "text-primary" : "text-text-muted"} />
             <span className="relative z-10">{tab.label}</span>
             {tab.badge && (
-              <span className="relative z-10 ml-1 rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] font-bold text-indigo-400 border border-indigo-500/30">
+              <span className="relative z-10 ml-1 rounded-full bg-blue-500/20 px-2 py-0.5 text-[10px] font-bold text-blue-400 border border-blue-500/30">
                 {tab.badge}
               </span>
             )}

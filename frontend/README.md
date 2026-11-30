@@ -1,76 +1,55 @@
 # PrepFlow
 
-An AI-powered placement preparation platform — DSA tracking, aptitude practice,
-resume ATS scoring, mock interviews, an AI assistant, a study planner, analytics,
-and a leaderboard. Fully frontend, running on mock data, architected to plug
-into a Spring Boot REST API later with minimal changes.
+PrepFlow is a React, Vite, Tailwind, and Spring Boot student preparation platform. The frontend uses the Spring API for authentication and for the modules that have backend endpoints; some other modules remain prototypes and may not persist data.
 
-## Tech Stack
+## Run locally
 
-React 19 · Vite · Tailwind CSS · React Router · Framer Motion · Recharts ·
-Lucide Icons · Axios · React Hook Form
+Start PostgreSQL, then provide backend configuration in the shell that will run Spring Boot:
 
-## Getting Started
+| Variable | Purpose |
+| --- | --- |
+| `DB_URL` | PostgreSQL JDBC URL, for example `jdbc:postgresql://localhost:5432/prepflow` |
+| `DB_USERNAME` | Local PostgreSQL username |
+| `DB_PASSWORD` | Local PostgreSQL password |
+| `JWT_SECRET` | Private signing secret of at least 32 characters |
+
+These variables are required. Keep their values in local environment variables or a local, Git-ignored `.env` file, then export/source them into the process that starts Spring Boot; Spring Boot does not load dotenv files automatically. Do not put database credentials or the JWT secret in frontend variables.
+
+From PowerShell, set the variables in the backend launch shell (use your own local values), then start the server:
+
+```powershell
+$env:DB_URL = "jdbc:postgresql://localhost:5432/prepflow"
+$env:DB_USERNAME = "<your-local-database-user>"
+$env:DB_PASSWORD = "<your-local-database-password>"
+$env:JWT_SECRET = "<private-random-secret-at-least-32-characters>"
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+The backend listens on port `8081` by default. From `frontend`, run:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5173. Log in / register with **any** email and a
-6+ character password — auth is fully mocked, no real backend required.
+Vite proxies `/api` requests to `http://localhost:8081`. Set `VITE_API_BASE_URL` only when the API is hosted at another origin.
 
-## Project Structure
+## Authentication
 
-```
+Registration and login use `POST /api/auth/register` and `POST /api/auth/login`. Registration stores the user through the JPA repository and hashes the password with BCrypt. Successful authentication returns a JWT and a user profile; the frontend stores these locally and attaches the JWT as a bearer token. Spring Security validates it on protected API requests. The frontend route guard improves navigation but is not a substitute for backend authorization.
+
+The backend returns specific validation and authentication messages for the login and registration forms. Password recovery and social sign-in are not wired to backend endpoints.
+
+## Project structure
+
+```text
 src/
-  components/   Reusable UI (ui/), layout (sidebar, topbar, footer),
-                and page-specific pieces (dashboard/, dsa/, ai/, landing/, charts/)
-  pages/        One file per route (Dashboard, DSATracker, Aptitude, ...)
-  layouts/      PublicLayout, AuthLayout, AppLayout (sidebar + topbar shell)
-  context/      AuthContext, ToastContext, CommandPaletteContext
-  hooks/        useFetch, useDebounce, useMediaQuery
-  services/     Axios-based API layer (see below)
-  data/         Realistic mock JSON used by the services
-  utils/        Formatting & className helpers
+  components/   Shared UI, navigation, and module-specific components
+  pages/        Public, authentication, and protected routes
+  layouts/      Public, authentication, and app shells
+  context/      Authentication, toast, and command-palette state
+  hooks/        Fetching and UI hooks
+  services/     Axios client and API service modules
+  data/         Static question banks and prototype content
 ```
-
-## Connecting to a Real Spring Boot Backend
-
-Every service file in `src/services/` is already written against a single
-shared Axios instance (`src/services/api.js`) with the exact response shape
-(`{ data, status }`) a real Axios call returns. Right now each function has:
-
-```js
-const USE_MOCK = true;
-
-getProblems: async (filters) => {
-  if (USE_MOCK) return mockResponse(dsaProblems);
-  return api.get("/dsa/problems", { params: filters });
-}
-```
-
-To go live against Spring Boot:
-
-1. Copy `.env.example` to `.env` and set `VITE_API_BASE_URL` to your backend,
-   e.g. `http://localhost:8080/api`.
-2. In each service file, flip `USE_MOCK` to `false` (or delete the mock
-   branch entirely) — the real `api.get/post/put/delete` calls underneath
-   are already wired to the correct REST-style endpoint paths, documented
-   as a comment above each function.
-3. `src/services/api.js` already attaches a `Bearer` token from
-   `localStorage` on every request and clears it on a `401`, so once your
-   Spring Security config issues JWTs on `/auth/login`, nothing else in the
-   app needs to change.
-
-No page or component talks to Axios directly — they only ever call service
-functions, so this swap never touches UI code.
-
-## Notes
-
-- Auth (`ProtectedRoute`) is a **frontend-only** guard based on a token in
-  `localStorage`; it does not verify anything server-side until you wire up
-  real auth.
-- All charts, tables, and stats currently render seeded mock data from
-  `src/data/`.
-- `Ctrl/Cmd + K` opens the command palette from anywhere inside `/app/*`.

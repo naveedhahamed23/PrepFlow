@@ -1,0 +1,11 @@
+{
+ "page": null,
+ "url": "http://127.0.0.1:5173/",
+ "root": null,
+ "kind": "software",
+ "category": "student placement preparation workspace",
+ "primary": "Start Preparing Free",
+ "rounds": 3,
+ "start": "2026-11-29T07:36:32.841Z",
+ "by": "gate.mjs --start"
+}

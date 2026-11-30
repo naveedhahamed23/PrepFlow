@@ -1,13 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
-import { Mail, Lock, User } from "lucide-react";
+import { CheckCircle2, CircleAlert, LoaderCircle, Mail, Lock, User } from "lucide-react";
 import AuthLayout from "../../layouts/AuthLayout";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
-import SocialLoginButtons from "../../components/auth/SocialLoginButtons";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
+import leaderboardService from "../../services/leaderboardService";
 
 export default function Register() {
   const {
@@ -17,14 +17,46 @@ export default function Register() {
     formState: { errors },
   } = useForm();
   const [loading, setLoading] = useState(false);
+  const [usernameCheck, setUsernameCheck] = useState({ state: "idle", message: "" });
   const { register: registerUser } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
+  const username = watch("username", "");
+
+  useEffect(() => {
+    const candidate = (username || "").trim();
+    if (!candidate) {
+      setUsernameCheck({ state: "idle", message: "" });
+      return undefined;
+    }
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(candidate)) {
+      setUsernameCheck({ state: "invalid", message: "Use 3–20 letters, numbers, or underscores." });
+      return undefined;
+    }
+
+    let active = true;
+    setUsernameCheck({ state: "checking", message: "Checking availability…" });
+    const timer = window.setTimeout(async () => {
+      try {
+        const result = await leaderboardService.checkUsername(candidate);
+        if (active) setUsernameCheck(result.available
+          ? { state: "available", message: "Username available" }
+          : { state: "taken", message: "Username already taken" });
+      } catch {
+        if (active) setUsernameCheck({ state: "error", message: "Could not check availability. Try again." });
+      }
+    }, 350);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [username]);
 
   const onSubmit = async (formData) => {
     setLoading(true);
     try {
-      await registerUser(formData);
+      await registerUser({ ...formData, username: formData.username.trim().toLowerCase() });
       toast.success("Account created. Let's get you set up!");
       navigate("/app/dashboard");
     } catch (err) {
@@ -44,6 +76,25 @@ export default function Register() {
           error={errors.name?.message}
           {...register("name", { required: "Name is required" })}
         />
+        <div>
+          <Input
+            label="Username"
+            icon={User}
+            placeholder="aarav_sharma"
+            autoComplete="username"
+            error={errors.username?.message}
+            {...register("username", {
+              required: "Username is required",
+              pattern: { value: /^[A-Za-z0-9_]{3,20}$/, message: "Use 3–20 letters, numbers, or underscores." },
+            })}
+          />
+          {usernameCheck.message && !errors.username && (
+            <p className={`mt-1.5 flex items-center gap-1.5 text-xs ${usernameCheck.state === "available" ? "text-emerald-400" : usernameCheck.state === "checking" ? "text-text-muted" : "text-danger"}`} aria-live="polite">
+              {usernameCheck.state === "available" ? <CheckCircle2 size={13} /> : usernameCheck.state === "checking" ? <LoaderCircle className="animate-spin" size={13} /> : <CircleAlert size={13} />}
+              {usernameCheck.message}
+            </p>
+          )}
+        </div>
         <Input
           label="Email"
           type="email"
@@ -51,6 +102,13 @@ export default function Register() {
           placeholder="you@college.edu"
           error={errors.email?.message}
           {...register("email", { required: "Email is required" })}
+        />
+        <Input
+          label="College (optional)"
+          icon={User}
+          placeholder="Your college or university"
+          maxLength={120}
+          {...register("college")}
         />
         <Input
           label="Password"
@@ -77,18 +135,10 @@ export default function Register() {
           I agree to the Terms of Service and Privacy Policy.
         </label>
 
-        <Button type="submit" className="w-full" loading={loading}>
+        <Button type="submit" className="w-full" loading={loading} disabled={loading || usernameCheck.state !== "available"}>
           Create account
         </Button>
       </form>
-
-      <div className="my-6 flex items-center gap-3">
-        <div className="h-px flex-1 bg-bg-border" />
-        <span className="text-xs text-text-muted">or continue with</span>
-        <div className="h-px flex-1 bg-bg-border" />
-      </div>
-
-      <SocialLoginButtons />
 
       <p className="mt-8 text-center text-sm text-text-muted">
         Already have an account?{" "}

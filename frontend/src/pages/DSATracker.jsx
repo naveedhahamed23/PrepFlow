@@ -174,7 +174,7 @@ export default function DSATracker() {
   };
 
   return (
-    <div className="w-full min-w-0 px-2 sm:px-4 py-4 space-y-6">
+    <div className="pf-page">
       {/* 1. Header with Breadcrumbs, Tabs, Motivational Banner & Add Problem CTA */}
       <DSAHeader
         activeTab={activeTab}

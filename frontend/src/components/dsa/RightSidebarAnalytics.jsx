@@ -3,11 +3,11 @@ import { motion } from "framer-motion";
 
 const TOPIC_DONUT_COLORS = [
   "#3B82F6",
-  "#10B981",
-  "#06B6D4",
-  "#F59E0B",
-  "#EF4444",
-  "#A855F7",
+  "#60A5FA",
+  "#2563EB",
+  "#93C5FD",
+  "#1D4ED8",
+  "#BFDBFE",
   "#64748B",
 ];
 
@@ -251,7 +251,7 @@ export default function RightSidebarAnalytics({ stats }) {
                 Google: "bg-rose-500",
                 Amazon: "bg-amber-500",
                 Microsoft: "bg-blue-500",
-                Meta: "bg-purple-500",
+                Meta: "bg-blue-500",
                 Others: "bg-[#162238]",
               };
 

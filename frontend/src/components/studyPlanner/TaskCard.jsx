@@ -96,7 +96,7 @@ export default function TaskCard({
             "flex h-6 w-6 items-center justify-center rounded-full transition-all",
             task.completed
               ? "bg-emerald-500 text-black font-bold shadow-md shadow-emerald-500/20"
-              : "border border-text-muted/40 hover:border-emerald-400 hover:bg-emerald-500/10 text-transparent"
+              : "border border-text-muted/40 hover:border-blue-400 hover:bg-blue-500/10 text-transparent"
           )}
           title={task.completed ? "Mark incomplete" : "Mark complete"}
         >

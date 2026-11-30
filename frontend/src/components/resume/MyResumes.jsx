@@ -14,12 +14,12 @@ const statusConfig = {
 };
 
 const templateColors = {
-  modern: "from-blue-600 to-indigo-700",
+  modern: "from-blue-600 to-blue-700",
   minimal: "from-slate-500 to-slate-700",
   professional: "from-slate-700 to-slate-900",
-  creative: "from-purple-600 to-pink-700",
-  tech: "from-cyan-600 to-teal-700",
-  elegant: "from-emerald-600 to-green-700",
+  creative: "from-blue-600 to-blue-800",
+  tech: "from-sky-600 to-blue-700",
+  elegant: "from-blue-700 to-blue-600",
 };
 
 function ResumeCard({ resume, onEdit, onPreview, onDelete, onDuplicate }) {

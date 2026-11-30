@@ -61,16 +61,16 @@ export default function ActivityBarChart({ data }) {
       <div className="flex-1 mt-3 min-h-[180px]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 5, right: 0, left: -28, bottom: 0 }} barGap={1} barCategoryGap={12}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1E2D45" vertical={false} />
-            <XAxis dataKey="label" stroke="#4A6080" fontSize={10} tickLine={false} axisLine={false} />
-            <YAxis stroke="#4A6080" fontSize={10} tickLine={false} axisLine={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#263247" vertical={false} />
+            <XAxis dataKey="label" stroke="#64748B" fontSize={10} tickLine={false} axisLine={false} />
+            <YAxis stroke="#64748B" fontSize={10} tickLine={false} axisLine={false} />
             <Tooltip content={<CustomTooltip />} cursor={{ fill: "rgba(37,99,235,0.08)", rx: 4 }} />
             <Legend content={renderLegend} verticalAlign="bottom" height={28} />
             <Bar dataKey="dsa" name="DSA" fill="#3B82F6" radius={[2, 2, 0, 0]} />
-            <Bar dataKey="aptitude" name="Aptitude" fill="#F59E0B" radius={[2, 2, 0, 0]} />
-            <Bar dataKey="interview" name="Interview" fill="#EC4899" radius={[2, 2, 0, 0]} />
-            <Bar dataKey="study" name="Study" fill="#10B981" radius={[2, 2, 0, 0]} />
-            <Bar dataKey="others" name="Others" fill="#8B5CF6" radius={[2, 2, 0, 0]} />
+            <Bar dataKey="aptitude" name="Aptitude" fill="#60A5FA" radius={[2, 2, 0, 0]} />
+            <Bar dataKey="interview" name="Interview" fill="#2563EB" radius={[2, 2, 0, 0]} />
+            <Bar dataKey="study" name="Study" fill="#93C5FD" radius={[2, 2, 0, 0]} />
+            <Bar dataKey="others" name="Others" fill="#1D4ED8" radius={[2, 2, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

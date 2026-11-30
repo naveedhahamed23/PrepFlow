@@ -8,16 +8,38 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let active = true;
     const token = localStorage.getItem("prepflow_token");
-    const cachedUser = localStorage.getItem("prepflow_user");
-    if (token && cachedUser) {
-      setUser(JSON.parse(cachedUser));
-    }
-    setLoading(false);
-
-    const handleUnauthorized = () => setUser(null);
+    const handleUnauthorized = () => {
+      if (active) {
+        setUser(null);
+        setLoading(false);
+      }
+    };
     window.addEventListener("prepflow:unauthorized", handleUnauthorized);
-    return () => window.removeEventListener("prepflow:unauthorized", handleUnauthorized);
+
+    if (!token) {
+      localStorage.removeItem("prepflow_user");
+      setLoading(false);
+    } else {
+      authService.getCurrentUser()
+        .then(({ data }) => {
+          if (!active) return;
+          localStorage.setItem("prepflow_user", JSON.stringify(data));
+          setUser(data);
+        })
+        .catch(() => {
+          if (active) setUser(null);
+        })
+        .finally(() => {
+          if (active) setLoading(false);
+        });
+    }
+
+    return () => {
+      active = false;
+      window.removeEventListener("prepflow:unauthorized", handleUnauthorized);
+    };
   }, []);
 
   const login = useCallback(async (credentials) => {
@@ -42,6 +64,10 @@ export function AuthProvider({ children }) {
     localStorage.removeItem("prepflow_user");
     setUser(null);
   }, []);
+  const updateUser = useCallback((updatedUser) => {
+    localStorage.setItem("prepflow_user", JSON.stringify(updatedUser));
+    setUser(updatedUser);
+  }, []);
   const connectExtension = useCallback(async () => {
     const token = localStorage.getItem("prepflow_token");
 
@@ -49,12 +75,13 @@ export function AuthProvider({ children }) {
         throw new Error("You must be logged in to connect the extension.");
     }
 
-    if (!window.chrome?.runtime?.sendMessage) {
+    const chromeRuntime = globalThis.chrome?.runtime;
+    if (!chromeRuntime?.sendMessage) {
         throw new Error("Chrome extension messaging is unavailable.");
     }
 
     return new Promise((resolve, reject) => {
-        chrome.runtime.sendMessage(
+        chromeRuntime.sendMessage(
             "mimopmmkbmcjdpobamkkbbpbgcapnegf",
             {
                 type: "PREPFLOW_CONNECT",
@@ -62,10 +89,10 @@ export function AuthProvider({ children }) {
             },
             (response) => {
 
-                if (chrome.runtime.lastError) {
+                if (chromeRuntime.lastError) {
                     reject(
                         new Error(
-                            chrome.runtime.lastError.message ||
+                            chromeRuntime.lastError.message ||
                             "Could not connect to PrepFlow extension."
                         )
                     );
@@ -95,6 +122,7 @@ export function AuthProvider({ children }) {
     login,
     register,
     logout,
+    updateUser,
     connectExtension
   };
 

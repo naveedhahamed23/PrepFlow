@@ -1,241 +1,151 @@
-import { useState, useEffect } from "react";
-import studyPlannerService from "../services/studyPlannerService";
+import { useCallback, useEffect, useState } from "react";
 import PlannerHeader from "../components/studyPlanner/PlannerHeader";
 import TopStats from "../components/studyPlanner/TopStats";
 import ViewAndDateBar from "../components/studyPlanner/ViewAndDateBar";
 import TimelineSchedule from "../components/studyPlanner/TimelineSchedule";
 import AddTaskModal from "../components/studyPlanner/AddTaskModal";
-import AIPlanGeneratorCard from "../components/studyPlanner/AIPlanGeneratorCard";
-import TodaysGoalsCard from "../components/studyPlanner/TodaysGoalsCard";
 import FocusModeCard from "../components/studyPlanner/FocusModeCard";
 import MiniCalendar from "../components/studyPlanner/MiniCalendar";
 import UpcomingDeadlinesCard from "../components/studyPlanner/UpcomingDeadlinesCard";
 import StudyTipCard from "../components/studyPlanner/StudyTipCard";
 import WeekView from "../components/studyPlanner/WeekView";
 import MonthView from "../components/studyPlanner/MonthView";
+import plannerService from "../services/plannerService";
+
+const localDate = (date = new Date()) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 
 export default function StudyPlanner() {
-  // Global State
-  const [selectedDate, setSelectedDate] = useState("2026-09-11");
-  const [viewMode, setViewMode] = useState("today"); // "today" | "week" | "month"
-
-  // Data State
+  const [selectedDate, setSelectedDate] = useState(() => localDate());
+  const [viewMode, setViewMode] = useState("today");
   const [tasks, setTasks] = useState([]);
-  const [goals, setGoals] = useState([]);
-  const [deadlines, setDeadlines] = useState([]);
-
-  // Modal State
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
   const [addTaskModalOpen, setAddTaskModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
 
-  // Load initial data from service
-  useEffect(() => {
-    setTasks(studyPlannerService.getTasks());
-    setGoals(studyPlannerService.getGoals());
-    setDeadlines(studyPlannerService.getDeadlines());
+  const loadTasks = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      setTasks(await plannerService.getTasks());
+      return true;
+    } catch {
+      setError("We couldn’t load your study tasks. Please try again.");
+      return false;
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  // Task Handlers
-  const handleSaveTask = (taskData) => {
-    if (taskData.id) {
-      // Edit existing task
-      const updated = studyPlannerService.updateTask(taskData.id, taskData);
-      setTasks(updated);
-    } else {
-      // Add new task
-      const { tasks: updated } = studyPlannerService.addTask(taskData);
-      setTasks(updated);
+  useEffect(() => { loadTasks(); }, [loadTasks]);
+
+  const saveTask = async (taskData) => {
+    setSaving(true);
+    setError("");
+    try {
+      if (taskData.id) await plannerService.updateTask(taskData.id, taskData);
+      else await plannerService.createTask(taskData);
+      if (!(await loadTasks())) return false;
+      setAddTaskModalOpen(false);
+      setEditingTask(null);
+      return true;
+    } catch {
+      setError("We couldn’t save this task. Please check your connection and try again.");
+      return false;
+    } finally {
+      setSaving(false);
     }
   };
 
-  const handleToggleTaskComplete = (taskId) => {
-    const updated = studyPlannerService.toggleTaskComplete(taskId);
-    setTasks(updated);
-  };
-
-  const handleDeleteTask = (taskId) => {
-    if (window.confirm("Are you sure you want to delete this task?")) {
-      const updated = studyPlannerService.deleteTask(taskId);
-      setTasks(updated);
+  const toggleTaskComplete = async (task) => {
+    setError("");
+    try {
+      await plannerService.updateTask(task.id, { ...task, completed: !task.completed });
+      await loadTasks();
+    } catch {
+      setError("We couldn’t update this task. Please try again.");
     }
   };
 
-  const handleEditTask = (task) => {
-    setEditingTask(task);
-    setAddTaskModalOpen(true);
-  };
-
-  const handleOpenNewTaskModal = () => {
-    setEditingTask(null);
-    setAddTaskModalOpen(true);
-  };
-
-  // Goals Handlers
-  const handleToggleGoalComplete = (goalId) => {
-    const updated = studyPlannerService.toggleGoalComplete(goalId);
-    setGoals(updated);
-  };
-
-  const handleAddGoal = (goalData) => {
-    const { goals: updated } = studyPlannerService.addGoal(goalData);
-    setGoals(updated);
-  };
-
-  const handleUpdateGoal = (goalId, updates) => {
-    const updated = studyPlannerService.updateGoal(goalId, updates);
-    setGoals(updated);
-  };
-
-  const handleDeleteGoal = (goalId) => {
-    const updated = studyPlannerService.deleteGoal(goalId);
-    setGoals(updated);
-  };
-
-  // Deadlines Handlers
-  const handleAddDeadline = (deadlineData) => {
-    const { deadlines: updated } = studyPlannerService.addDeadline(deadlineData);
-    setDeadlines(updated);
-  };
-
-  const handleToggleDeadlineComplete = (deadlineId) => {
-    const updated = studyPlannerService.toggleDeadlineComplete(deadlineId);
-    setDeadlines(updated);
-  };
-
-  const handleDeleteDeadline = (deadlineId) => {
-    const updated = studyPlannerService.deleteDeadline(deadlineId);
-    setDeadlines(updated);
-  };
-
-  // AI Plan Generator Handler
-  const handleApplyGeneratedPlan = (generatedPlan) => {
-    if (!generatedPlan || !generatedPlan.tasks) return;
-
-    // Save generated tasks and goals to current state & persistence
-    const existingTasks = studyPlannerService.getTasks();
-    const updatedTasks = [...generatedPlan.tasks, ...existingTasks];
-    studyPlannerService.saveTasks(updatedTasks);
-    setTasks(updatedTasks);
-
-    if (generatedPlan.goals && generatedPlan.goals.length > 0) {
-      const existingGoals = studyPlannerService.getGoals();
-      const updatedGoals = [...generatedPlan.goals, ...existingGoals];
-      studyPlannerService.saveGoals(updatedGoals);
-      setGoals(updatedGoals);
+  const deleteTask = async (taskId) => {
+    if (!window.confirm("Are you sure you want to delete this task?")) return;
+    setError("");
+    try {
+      await plannerService.deleteTask(taskId);
+      await loadTasks();
+    } catch {
+      setError("We couldn’t delete this task. Please try again.");
     }
   };
 
-  // Focus Session Complete Handler
-  const handleFocusSessionComplete = (minutes) => {
-    // Add completed minutes to study goal progress
-    const updatedGoals = goals.map((g) => {
-      if (g.category === "Study") {
-        const addedHours = Number((minutes / 60).toFixed(2));
-        const nextCurrent = Number((g.current + addedHours).toFixed(2));
-        return {
-          ...g,
-          current: nextCurrent,
-          completed: nextCurrent >= g.target,
-        };
-      }
-      return g;
-    });
-    studyPlannerService.saveGoals(updatedGoals);
-    setGoals(updatedGoals);
-  };
+  const openNewTask = () => { setEditingTask(null); setAddTaskModalOpen(true); };
+  const upcomingTasks = tasks.filter((task) => task.date && task.date > localDate() && !task.completed)
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   return (
-    <div className="w-full min-w-0 px-2 sm:px-4 py-4 space-y-6">
-      {/* 1. Top Header with Breadcrumbs & Motivational Banner */}
+    <div className="pf-page">
       <PlannerHeader />
-
-      {/* 2. Top Summary Statistics Cards */}
-      <TopStats tasks={tasks} goals={goals} streakDays={12} />
-
-      {/* 3. View Switcher (Today/Week/Month) & Date Navigation Controls */}
+      {error && (
+        <div role="alert" className="flex items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">
+          <span>{error}</span>
+          <button onClick={loadTasks} className="font-semibold underline">Try again</button>
+        </div>
+      )}
+      <TopStats tasks={tasks} selectedDate={selectedDate} />
       <ViewAndDateBar
         viewMode={viewMode}
         setViewMode={setViewMode}
         selectedDate={selectedDate}
         setSelectedDate={setSelectedDate}
-        onOpenAddTask={handleOpenNewTaskModal}
+        onOpenAddTask={openNewTask}
       />
 
-      {/* 4. Main Workspace Layout */}
-      {viewMode === "week" ? (
-        <WeekView
-          tasks={tasks}
-          onOpenAddTask={handleOpenNewTaskModal}
-          onSelectDate={setSelectedDate}
-        />
+      {loading ? (
+        <div className="rounded-xl border border-[#1E2D45] bg-[#0D1424] p-10 text-center text-sm text-text-muted">Loading your study tasks…</div>
+      ) : viewMode === "week" ? (
+        <WeekView tasks={tasks} selectedDate={selectedDate} onOpenAddTask={openNewTask} onSelectDate={setSelectedDate} />
       ) : viewMode === "month" ? (
-        <MonthView
-          selectedDate={selectedDate}
-          onSelectDate={setSelectedDate}
-          tasks={tasks}
-        />
+        <MonthView selectedDate={selectedDate} onSelectDate={setSelectedDate} tasks={tasks} />
       ) : (
-        /* Today's View: 3 Columns matching reference screenshot */
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 min-w-0">
-          {/* Column 1: Today's Schedule (lg:col-span-5) */}
           <div className="lg:col-span-5 space-y-4 min-w-0">
             <div className="rounded-xl border border-[#1E2D45] bg-[#0D1424] p-5 shadow-sm">
-              <h3 className="mb-4 text-base font-bold text-white">Today&apos;s Schedule</h3>
+              <h3 className="mb-4 text-base font-bold text-white">Schedule</h3>
               <TimelineSchedule
                 tasks={tasks}
                 selectedDate={selectedDate}
-                onToggleComplete={handleToggleTaskComplete}
-                onEditTask={handleEditTask}
-                onDeleteTask={handleDeleteTask}
-                onOpenAddTask={handleOpenNewTaskModal}
+                onToggleComplete={(id) => {
+                  const task = tasks.find((item) => item.id === id);
+                  if (task) toggleTaskComplete(task);
+                }}
+                onEditTask={(task) => { setEditingTask(task); setAddTaskModalOpen(true); }}
+                onDeleteTask={deleteTask}
+                onOpenAddTask={openNewTask}
               />
             </div>
           </div>
-
-          {/* Column 2: AI Study Plan Generator + Today's Goals + Focus Mode (lg:col-span-4) */}
           <div className="lg:col-span-4 space-y-6 min-w-0">
-            <AIPlanGeneratorCard
-              onApplyGeneratedPlan={handleApplyGeneratedPlan}
-            />
-
-            <TodaysGoalsCard
-              goals={goals}
-              onToggleGoalComplete={handleToggleGoalComplete}
-              onAddGoal={handleAddGoal}
-              onUpdateGoal={handleUpdateGoal}
-              onDeleteGoal={handleDeleteGoal}
-            />
-
-            <FocusModeCard
-              onFocusSessionComplete={handleFocusSessionComplete}
-            />
+            <FocusModeCard />
+            <UpcomingDeadlinesCard deadlines={upcomingTasks} />
           </div>
-
-          {/* Column 3: Calendar + Deadlines + Study Tip (lg:col-span-3) */}
           <div className="lg:col-span-3 space-y-6 min-w-0">
-            <MiniCalendar
-              selectedDate={selectedDate}
-              onSelectDate={setSelectedDate}
-              tasks={tasks}
-            />
-
-            <UpcomingDeadlinesCard
-              deadlines={deadlines}
-              onAddDeadline={handleAddDeadline}
-              onToggleDeadlineComplete={handleToggleDeadlineComplete}
-              onDeleteDeadline={handleDeleteDeadline}
-            />
-
+            <MiniCalendar selectedDate={selectedDate} onSelectDate={setSelectedDate} tasks={tasks} />
             <StudyTipCard />
           </div>
         </div>
       )}
 
-      {/* Add / Edit Task Modal */}
       <AddTaskModal
         open={addTaskModalOpen}
-        onClose={() => setAddTaskModalOpen(false)}
-        onSaveTask={handleSaveTask}
+        onClose={() => { setAddTaskModalOpen(false); setEditingTask(null); }}
+        onSaveTask={saveTask}
+        saving={saving}
         editingTask={editingTask}
         initialDate={selectedDate}
       />

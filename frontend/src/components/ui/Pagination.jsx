@@ -24,7 +24,7 @@ export default function Pagination({ page, totalPages, onChange }) {
             onClick={() => onChange(p)}
             className={cn(
               "h-8 w-8 rounded-lg text-sm font-medium",
-              p === page ? "bg-primary text-white" : "text-text-muted hover:bg-bg-hover"
+              p === page ? "bg-primary-dark text-white" : "text-text-muted hover:bg-bg-hover"
             )}
           >
             {p}

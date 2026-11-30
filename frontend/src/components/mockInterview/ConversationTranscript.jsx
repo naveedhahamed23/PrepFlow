@@ -52,7 +52,7 @@ export default function ConversationTranscript({ conversation }) {
                   "p-4 rounded-2xl max-w-[85%] text-[15px] leading-relaxed shadow-sm",
                   isAI 
                     ? "bg-bg-card border border-primary/20 text-text rounded-tl-sm" 
-                    : "bg-primary text-white rounded-tr-sm"
+                    : "bg-primary-dark text-white rounded-tr-sm"
                 )}
               >
                 {msg.text}

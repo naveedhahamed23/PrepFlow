@@ -1,5 +1,4 @@
 import { Building2, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
 
 export default function CompaniesView({ companyDistribution = [], onSelectCompany }) {
   return (
@@ -20,20 +19,20 @@ export default function CompaniesView({ companyDistribution = [], onSelectCompan
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary-light">
                   <Building2 size={18} />
                 </div>
-                <h3 className="font-bold text-white text-sm group-hover:text-purple-400 transition-colors">
+                <h3 className="font-bold text-white text-sm group-hover:text-primary-light transition-colors">
                   {item.company}
                 </h3>
               </div>
 
-              <span className="text-xs font-bold text-purple-400">
+              <span className="text-xs font-bold text-primary-light">
                 {item.count} Solved
               </span>
             </div>
 
-            <div className="mt-4 flex items-center justify-end text-xs font-semibold text-purple-400">
+            <div className="mt-4 flex items-center justify-end text-xs font-semibold text-primary-light">
               <span>View Company Questions</span>
               <ArrowRight size={13} className="ml-1 transition-transform group-hover:translate-x-0.5" />
             </div>

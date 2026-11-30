@@ -20,15 +20,15 @@ export default function AIInterviewer({ state = "idle", message = "" }) {
       transition: { duration: 4, repeat: Infinity, ease: "easeInOut" }
     },
     thinking: {
-      color: "bg-purple-500/30",
-      ringColor: "border-purple-500/40",
+      color: "bg-blue-500/30",
+      ringColor: "border-blue-500/40",
       label: "Thinking...",
       animation: { scale: [1, 1.1, 1], opacity: [0.6, 0.9, 0.6] },
       transition: { duration: 2, repeat: Infinity, ease: "easeInOut" }
     },
     processing: {
-      color: "bg-purple-500/30",
-      ringColor: "border-purple-500/40",
+      color: "bg-blue-500/30",
+      ringColor: "border-blue-500/40",
       label: "Processing...",
       animation: { scale: [1, 1.1, 1], opacity: [0.6, 0.9, 0.6] },
       transition: { duration: 2, repeat: Infinity, ease: "easeInOut" }
@@ -44,8 +44,8 @@ export default function AIInterviewer({ state = "idle", message = "" }) {
       transition: { duration: 1.5, repeat: Infinity, ease: "easeInOut" }
     },
     listening: {
-      color: "bg-cyan-500/30",
-      ringColor: "border-cyan-500/50",
+      color: "bg-sky-500/30",
+      ringColor: "border-sky-500/50",
       label: "Listening...",
       animation: { scale: [1.1, 1.15, 1.1], opacity: [0.8, 1, 0.8] },
       transition: { duration: 3, repeat: Infinity, ease: "easeInOut" }
@@ -101,10 +101,10 @@ export default function AIInterviewer({ state = "idle", message = "" }) {
 
       {/* State Label */}
       <div className="flex items-center gap-2 text-sm font-medium tracking-widest uppercase text-primary">
-        <span className={cn("w-2 h-2 rounded-full animate-pulse", 
-          state === "listening" ? "bg-cyan-500" : 
-          state === "speaking" ? "bg-primary" : 
-          state === "thinking" || state === "processing" ? "bg-purple-500" : "bg-text-muted"
+        <span className={cn("w-2 h-2 rounded-full animate-pulse",
+          state === "listening" ? "bg-sky-500" :
+          state === "speaking" ? "bg-primary" :
+          state === "thinking" || state === "processing" ? "bg-blue-500" : "bg-text-muted"
         )} />
         {config.label}
       </div>
@@ -120,7 +120,7 @@ export default function AIInterviewer({ state = "idle", message = "" }) {
               exit={{ opacity: 0, y: -10 }}
               className="text-xl md:text-2xl text-center font-medium text-text max-w-xl leading-relaxed"
             >
-              "{message}"
+              &ldquo;{message}&rdquo;
             </motion.p>
           )}
         </AnimatePresence>

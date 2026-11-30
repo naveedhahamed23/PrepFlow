@@ -97,8 +97,8 @@ function toViewModel(data) {
 }
 
 const dashboardService = {
-  getDashboard: async () => {
-    const { data } = await api.get("/dashboard");
+  getDashboard: async (signal) => {
+    const { data } = await api.get("/dashboard", { signal });
     return { data: toViewModel(data) };
   },
 };

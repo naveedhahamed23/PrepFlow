@@ -1,4 +1,9 @@
 import api from "./api";
+import leaderboardService from "./leaderboardService";
+
+function refreshLeaderboardForSolvedStatus(status) {
+  if (status === "Solved") leaderboardService.notifyActivityChanged();
+}
 
 function mapProblem(problem) {
   return {
@@ -77,6 +82,7 @@ const dsaService = {
 
   addProblem: async (problemData) => {
     const { data } = await api.post("/dsa/problems", buildProblemPayload(problemData));
+    refreshLeaderboardForSolvedStatus(data.status);
     return { problems: [mapProblem(data)], newProblem: mapProblem(data) };
   },
 
@@ -105,6 +111,7 @@ const dsaService = {
       if (value !== undefined) payload[key] = value;
     }
     const { data } = await api.put(`/dsa/problems/${id}`, payload);
+    refreshLeaderboardForSolvedStatus(payload.status);
     return mapProblem(data);
   },
 

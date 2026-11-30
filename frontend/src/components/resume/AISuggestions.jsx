@@ -9,31 +9,10 @@ const iconMap = {
   Wrench: Wrench
 };
 
-const colorMap = {
-  purple: {
-    bg: "bg-purple-500/10",
-    border: "border-purple-500/20",
-    text: "text-purple-400",
-    buttonVariant: "primary"
-  },
-  blue: {
-    bg: "bg-blue-500/10",
-    border: "border-blue-500/20",
-    text: "text-blue-400",
-    buttonVariant: "primary" // They all use primary blue buttons in reference
-  },
-  orange: {
-    bg: "bg-orange-500/10",
-    border: "border-orange-500/20",
-    text: "text-orange-400",
-    buttonVariant: "primary"
-  },
-  pink: {
-    bg: "bg-pink-500/10",
-    border: "border-pink-500/20",
-    text: "text-pink-400",
-    buttonVariant: "primary"
-  }
+const suggestionStyle = {
+  bg: "bg-blue-500/10",
+  border: "border-blue-500/20",
+  text: "text-blue-400",
 };
 
 export function AISuggestions({ suggestions, onApplySuggestion }) {
@@ -60,7 +39,7 @@ export function AISuggestions({ suggestions, onApplySuggestion }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {suggestions.map((item) => {
           const Icon = iconMap[item.icon] || Sparkles;
-          const style = colorMap[item.color] || colorMap.blue;
+          const style = suggestionStyle;
 
           return (
             <div key={item.id} className="flex flex-col h-full rounded-xl border border-bg-border/60 p-4 bg-bg-card/50">

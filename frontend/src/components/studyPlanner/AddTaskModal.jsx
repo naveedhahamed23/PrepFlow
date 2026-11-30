@@ -7,13 +7,13 @@ export default function AddTaskModal({
   open,
   onClose,
   onSaveTask,
+  saving = false,
   editingTask = null,
-  initialDate = "2026-09-11",
+  initialDate = new Date().toLocaleDateString("en-CA"),
 }) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [date, setDate] = useState(initialDate);
-  const [startTime, setStartTime] = useState("09:00");
   const [duration, setDuration] = useState("1h");
   const [category, setCategory] = useState("DSA");
   const [priority, setPriority] = useState("Medium");
@@ -23,7 +23,6 @@ export default function AddTaskModal({
       setTitle(editingTask.title || "");
       setDescription(editingTask.description || "");
       setDate(editingTask.date || initialDate);
-      setStartTime(editingTask.startTime || "09:00");
       setDuration(editingTask.duration || "1h");
       setCategory(editingTask.category || "DSA");
       setPriority(editingTask.priority || "Medium");
@@ -31,28 +30,26 @@ export default function AddTaskModal({
       setTitle("");
       setDescription("");
       setDate(initialDate);
-      setStartTime("09:00");
       setDuration("1h");
       setCategory("DSA");
       setPriority("Medium");
     }
   }, [editingTask, initialDate, open]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim()) return;
 
-    onSaveTask({
+    const saved = await onSaveTask({
       id: editingTask?.id,
       title: title.trim(),
       description: description.trim(),
       date,
-      startTime,
       duration,
       category,
       priority,
     });
-    onClose();
+    if (saved) onClose();
   };
 
   return (
@@ -102,19 +99,6 @@ export default function AddTaskModal({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-xl border border-[#1E2D45] bg-[#070C16] px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="mb-1 block font-semibold text-text-muted">
-              Start Time
-            </label>
-            <input
-              type="text"
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
-              placeholder="09:00"
               className="w-full rounded-xl border border-[#1E2D45] bg-[#070C16] px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
             />
           </div>
@@ -186,9 +170,10 @@ export default function AddTaskModal({
           </Button>
           <Button
             type="submit"
+            disabled={saving}
             className="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5"
           >
-            {editingTask ? "Update Task" : "Save Task"}
+            {saving ? "Saving…" : editingTask ? "Update Task" : "Save Task"}
           </Button>
         </div>
       </form>

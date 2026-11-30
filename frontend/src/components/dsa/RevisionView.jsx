@@ -62,7 +62,7 @@ export default function RevisionView({ problems = [], onMarkRevised, onViewProbl
 
                 <Button
                   onClick={() => onMarkRevised(item.id)}
-                  className="bg-emerald-600 hover:bg-emerald-500 text-black font-bold text-xs px-3 py-1.5 rounded-lg"
+                  className="bg-primary-dark hover:bg-blue-700 text-white font-bold text-xs px-3 py-1.5 rounded-lg"
                 >
                   <RotateCcw size={13} className="mr-1 inline" />
                   Mark Revised

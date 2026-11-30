@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Check } from "lucide-react";
 import { cn } from "../../utils/cn";
@@ -43,29 +42,26 @@ export default function Pricing() {
   const navigate = useNavigate();
   return (
     <section id="pricing" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold text-primary">Simple pricing</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-text sm:text-4xl">Start free, upgrade when ready</h2>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {plans.map((plan, i) => (
-            <motion.div
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {plans.map((plan) => (
+            <div
               key={plan.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
               className={cn(
                 "relative rounded-2xl border p-7",
+                plan.name === "Campus" && "md:col-span-2 xl:col-span-1",
                 plan.highlighted
                   ? "border-primary/40 bg-gradient-to-b from-primary/10 to-transparent shadow-glow"
                   : "border-bg-border bg-bg-card"
               )}
             >
               {plan.highlighted && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-primary to-accent px-3 py-1 text-xs font-semibold text-white">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-700 to-blue-600 px-3 py-1 text-xs font-semibold text-white">
                   Most Popular
                 </span>
               )}
@@ -88,13 +84,13 @@ export default function Pricing() {
                 className={cn(
                   "mt-8 w-full rounded-xl py-3 text-sm font-semibold transition-transform hover:scale-[1.02]",
                   plan.highlighted
-                    ? "bg-gradient-to-r from-primary to-accent text-white shadow-glow"
+                    ? "bg-gradient-to-r from-blue-700 to-blue-600 text-white shadow-glow"
                     : "border border-bg-border text-text hover:bg-bg-hover"
                 )}
               >
                 {plan.cta}
               </button>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

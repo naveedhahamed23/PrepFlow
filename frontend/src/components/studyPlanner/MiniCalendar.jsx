@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "../../utils/cn";
 
@@ -10,8 +10,14 @@ export default function MiniCalendar({
   tasks = [],
 }) {
   // Parse month and year from selectedDate or local state
-  const [currentYear, setCurrentYear] = useState(2026);
-  const [currentMonth, setCurrentMonth] = useState(8); // 0-indexed (8 = September)
+  const [currentYear, setCurrentYear] = useState(() => new Date(`${selectedDate}T00:00:00`).getFullYear());
+  const [currentMonth, setCurrentMonth] = useState(() => new Date(`${selectedDate}T00:00:00`).getMonth());
+
+  useEffect(() => {
+    const date = new Date(`${selectedDate}T00:00:00`);
+    setCurrentYear(date.getFullYear());
+    setCurrentMonth(date.getMonth());
+  }, [selectedDate]);
 
   const monthName = new Date(currentYear, currentMonth, 1).toLocaleDateString(
     "en-US",
@@ -128,16 +134,16 @@ export default function MiniCalendar({
               {categories.length > 0 && (
                 <div className="absolute bottom-1 flex gap-0.5">
                   {categories.includes("DSA") && (
-                    <span className="h-1 w-1 rounded-full bg-emerald-400" />
+                    <span className="h-1 w-1 rounded-full bg-blue-400" />
                   )}
                   {categories.includes("Aptitude") && (
                     <span className="h-1 w-1 rounded-full bg-blue-400" />
                   )}
                   {categories.includes("Interview") && (
-                    <span className="h-1 w-1 rounded-full bg-orange-400" />
+                    <span className="h-1 w-1 rounded-full bg-blue-600" />
                   )}
                   {categories.some((c) => !["DSA", "Aptitude", "Interview"].includes(c)) && (
-                    <span className="h-1 w-1 rounded-full bg-purple-400" />
+                    <span className="h-1 w-1 rounded-full bg-blue-800" />
                   )}
                 </div>
               )}
@@ -149,7 +155,7 @@ export default function MiniCalendar({
       {/* Legend matching reference screenshot */}
       <div className="mt-3 flex items-center justify-between border-t border-[#1E2D45]/60 pt-2 text-[10px] text-text-muted">
         <div className="flex items-center gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
           <span>DSA</span>
         </div>
         <div className="flex items-center gap-1">
@@ -157,11 +163,11 @@ export default function MiniCalendar({
           <span>Aptitude</span>
         </div>
         <div className="flex items-center gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
           <span>Interview</span>
         </div>
         <div className="flex items-center gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-blue-800" />
           <span>Other</span>
         </div>
       </div>

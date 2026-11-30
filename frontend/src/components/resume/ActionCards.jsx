@@ -106,7 +106,7 @@ export function ActionCards({
         className="
           w-full min-w-0 h-[125px]
           rounded-2xl
-          border border-emerald-500/20
+          border border-blue-500/20
           bg-gradient-to-br from-[#0d1a31] to-[#0a1222]
           p-4
           shadow-lg shadow-black/10
@@ -119,13 +119,13 @@ export function ActionCards({
               flex h-10 w-10 shrink-0
               items-center justify-center
               rounded-xl
-              border border-emerald-500/25
-              bg-emerald-500/10
+              border border-blue-500/25
+              bg-blue-500/10
             "
           >
             <FileText
               size={20}
-              className="text-emerald-400"
+              className="text-blue-400"
             />
           </div>
 
@@ -180,8 +180,8 @@ export function ActionCards({
           w-full min-w-0 h-[145px]
           overflow-hidden
           rounded-2xl
-          border border-purple-500/25
-          bg-gradient-to-br from-[#11102d] via-[#12112f] to-[#0b1021]
+          border border-blue-500/25
+          bg-gradient-to-br from-[#111a2b] via-[#101827] to-[#0b1021]
           p-4
           shadow-lg shadow-black/10
         "
@@ -197,7 +197,7 @@ export function ActionCards({
             h-40
             w-40
             rounded-full
-            bg-purple-500/10
+            bg-blue-500/10
             blur-3xl
           "
         />
@@ -211,13 +211,13 @@ export function ActionCards({
                 flex h-10 w-10 shrink-0
                 items-center justify-center
                 rounded-xl
-                border border-purple-500/25
-                bg-purple-500/10
+                border border-blue-500/25
+                bg-blue-500/10
               "
             >
               <Sparkles
                 size={20}
-                className="text-purple-400"
+                className="text-blue-400"
               />
             </div>
 
@@ -232,7 +232,7 @@ export function ActionCards({
                 <div className="flex items-start gap-2 text-sm text-text-muted">
                   <Check
                     size={15}
-                    className="mt-0.5 shrink-0 text-purple-400"
+                    className="mt-0.5 shrink-0 text-blue-400"
                   />
                   <span>ATS score and detailed analysis</span>
                 </div>
@@ -240,7 +240,7 @@ export function ActionCards({
                 <div className="flex items-start gap-2 text-sm text-text-muted">
                   <Check
                     size={15}
-                    className="mt-0.5 shrink-0 text-purple-400"
+                    className="mt-0.5 shrink-0 text-blue-400"
                   />
                   <span>Smart suggestions and improvements</span>
                 </div>
@@ -248,7 +248,7 @@ export function ActionCards({
                 <div className="flex items-start gap-2 text-sm text-text-muted">
                   <Check
                     size={15}
-                    className="mt-0.5 shrink-0 text-purple-400"
+                    className="mt-0.5 shrink-0 text-blue-400"
                   />
                   <span>Professional templates</span>
                 </div>
@@ -256,7 +256,7 @@ export function ActionCards({
                 <div className="flex items-start gap-2 text-sm text-text-muted">
                   <Check
                     size={15}
-                    className="mt-0.5 shrink-0 text-purple-400"
+                    className="mt-0.5 shrink-0 text-blue-400"
                   />
                   <span>Tailored for your target roles</span>
                 </div>

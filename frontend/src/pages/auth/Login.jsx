@@ -5,7 +5,6 @@ import { Mail, Lock } from "lucide-react";
 import AuthLayout from "../../layouts/AuthLayout";
 import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
-import SocialLoginButtons from "../../components/auth/SocialLoginButtons";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 
@@ -28,7 +27,14 @@ export default function Login() {
       toast.success("Welcome back!");
       navigate(location.state?.from?.pathname || "/app/dashboard");
     } catch (err) {
-      toast.error(err?.response?.data?.message || "Login failed. Try again.");
+      const status = err?.response?.status;
+      const message = [502, 503, 504].includes(status)
+        ? "Can't reach the PrepFlow API. Check that the backend is running on port 8081 and try again."
+        : err?.response?.data?.message ||
+          (err?.request
+            ? "Couldn't connect to the PrepFlow API. Check your connection and try again."
+            : "Login failed. Please try again.");
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -59,9 +65,7 @@ export default function Login() {
             <input type="checkbox" className="rounded border-bg-border accent-primary" />
             Remember me
           </label>
-          <Link to="/forgot-password" className="text-sm font-medium text-primary hover:underline">
-            Forgot password?
-          </Link>
+          <span className="text-xs text-text-subtle">Password reset is not configured.</span>
         </div>
 
         <Button type="submit" className="w-full" loading={loading}>
@@ -69,16 +73,8 @@ export default function Login() {
         </Button>
       </form>
 
-      <div className="my-6 flex items-center gap-3">
-        <div className="h-px flex-1 bg-bg-border" />
-        <span className="text-xs text-text-muted">or continue with</span>
-        <div className="h-px flex-1 bg-bg-border" />
-      </div>
-
-      <SocialLoginButtons />
-
       <p className="mt-8 text-center text-sm text-text-muted">
-        Don't have an account?{" "}
+        Don&apos;t have an account?{" "}
         <Link to="/register" className="font-medium text-primary hover:underline">
           Sign up free
         </Link>

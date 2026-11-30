@@ -34,7 +34,7 @@ export const initialResumeState = {
       description: "Use numbers to showcase impact (e.g. \"Improved performance by 30%\").",
       action: "Generate with AI",
       icon: "Sparkles",
-      color: "purple"
+      color: "blue"
     },
     {
       id: 2,

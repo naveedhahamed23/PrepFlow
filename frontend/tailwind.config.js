@@ -13,42 +13,40 @@ export default {
           light: "#60A5FA",
           dark: "#2563EB",
         },
-        secondary: "#06B6D4",  // cyan
-        accent: "#2563EB",
-        // Deep navy-based background palette (replacing zinc-gray)
+        secondary: "#60A5FA",
+        accent: "#3B82F6",
         bg: {
-          DEFAULT: "#080C14",      // near-black navy
-          card: "#0D1424",         // deep navy card surface
-          "card-2": "#101828",     // slightly lighter navy card
-          hover: "#141E30",        // hover state navy
-          border: "#1E2D45",       // blue-tinted border
+          DEFAULT: "#080B12",
+          card: "#141B2A",
+          "card-2": "#101522",
+          hover: "#192337",
+          border: "#263247",
         },
         text: {
-          DEFAULT: "#F0F4FF",      // slightly blue-white
-          muted: "#7B91B0",        // blue-gray muted
-          subtle: "#4A6080",       // very muted
+          DEFAULT: "#F8FAFC",
+          muted: "#94A3B8",
+          subtle: "#64748B",
         },
         success: "#22C55E",
         warning: "#F59E0B",
         danger: "#EF4444",
-        // Semantic category colors matching reference
-        dsa: "#3B82F6",       // blue
-        aptitude: "#F59E0B",  // orange/amber
-        interview: "#EC4899", // pink
-        resume: "#10B981",    // emerald green
-        studytime: "#8B5CF6", // purple
+        dsa: "#3B82F6",
+        aptitude: "#60A5FA",
+        interview: "#2563EB",
+        resume: "#93C5FD",
+        studytime: "#1D4ED8",
       },
       boxShadow: {
-        glow: "0 0 40px -10px rgba(59, 130, 246, 0.45)",
-        "glow-sm": "0 0 20px -5px rgba(59, 130, 246, 0.3)",
-        card: "0 4px 24px -4px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.04)",
-        "card-blue": "0 4px 24px -4px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(59,130,246,0.1)",
-        "card-hover": "0 8px 32px -4px rgba(59, 130, 246, 0.25)",
+        glow: "0 0 24px -14px rgba(59, 130, 246, 0.42)",
+        "glow-sm": "0 0 14px -8px rgba(96, 165, 250, 0.28)",
+        card: "0 8px 24px -16px rgba(0, 0, 0, 0.7)",
+        "card-blue": "0 8px 24px -16px rgba(0, 0, 0, 0.7)",
+        "card-hover": "0 10px 24px -16px rgba(0, 0, 0, 0.7)",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "grid-pattern":
-          "linear-gradient(to right, rgba(30,45,69,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(30,45,69,0.5) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)",
       },
       animation: {
         float: "float 6s ease-in-out infinite",

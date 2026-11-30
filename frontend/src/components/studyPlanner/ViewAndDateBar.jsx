@@ -2,6 +2,8 @@ import { ChevronLeft, ChevronRight, Plus, Calendar as CalendarIcon, Clock, Layou
 import Button from "../ui/Button";
 import { cn } from "../../utils/cn";
 
+const localDate = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
 export default function ViewAndDateBar({
   viewMode,
   setViewMode,
@@ -22,17 +24,17 @@ export default function ViewAndDateBar({
   const handlePrevDay = () => {
     const d = new Date(selectedDate + "T00:00:00");
     d.setDate(d.getDate() - 1);
-    setSelectedDate(d.toISOString().split("T")[0]);
+    setSelectedDate(localDate(d));
   };
 
   const handleNextDay = () => {
     const d = new Date(selectedDate + "T00:00:00");
     d.setDate(d.getDate() + 1);
-    setSelectedDate(d.toISOString().split("T")[0]);
+    setSelectedDate(localDate(d));
   };
 
   const handleTodayClick = () => {
-    setSelectedDate("2026-09-11");
+    setSelectedDate(localDate(new Date()));
   };
 
   return (
@@ -86,7 +88,7 @@ export default function ViewAndDateBar({
           <ChevronRight size={16} />
         </button>
 
-        {selectedDate !== "2026-09-11" && (
+        {selectedDate !== localDate(new Date()) && (
           <button
             onClick={handleTodayClick}
             className="ml-1 rounded-md border border-blue-500/30 bg-blue-500/10 px-2.5 py-1 text-xs font-semibold text-blue-400 hover:bg-blue-500/20"

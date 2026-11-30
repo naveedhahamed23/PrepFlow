@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 
 export default function Hero() {
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ export default function Hero() {
           className="glass mx-auto mb-8 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-primary"
         >
           <Sparkles size={13} />
-          AI-powered revision scheduling, now live
+          Eight workspaces for placement preparation
         </motion.div>
 
         <motion.h1
@@ -47,8 +47,8 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="mx-auto mt-6 max-w-2xl text-lg text-text-muted"
         >
-          PrepFlow tracks your DSA, aptitude, core subjects, and mock interviews in one place —
-          then tells you exactly what to revise today. No more scattered spreadsheets.
+          Keep DSA practice, aptitude topics, study plans, and account progress together instead of
+          splitting your preparation across spreadsheets.
         </motion.p>
 
         <motion.div
@@ -61,17 +61,16 @@ export default function Hero() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => navigate("/register")}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-accent px-7 py-3.5 text-sm font-semibold text-white shadow-glow sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-glow sm:w-auto"
           >
             Start Preparing Free <ArrowRight size={16} />
           </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-bg-border px-7 py-3.5 text-sm font-semibold text-text hover:bg-bg-card sm:w-auto"
+          <a
+            href="#features"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-bg-border px-7 py-3.5 text-sm font-semibold text-text transition-colors hover:bg-bg-card sm:w-auto"
           >
-            <PlayCircle size={17} /> Watch Demo
-          </motion.button>
+            Explore the workspaces <ArrowRight size={16} />
+          </a>
         </motion.div>
 
         <motion.div
@@ -80,17 +79,27 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.4 }}
           className="glass-strong shadow-card relative mx-auto mt-20 max-w-4xl rounded-2xl border border-bg-border p-2"
         >
-          <div className="rounded-xl bg-bg-card p-6 sm:p-10">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="rounded-xl bg-bg-card p-5 sm:p-8">
+            <div className="flex items-center justify-between border-b border-bg-border pb-4">
+              <div>
+                <p className="text-xs text-text-muted">PrepFlow / Workspace</p>
+                <p className="mt-1 text-sm font-semibold text-text">Your preparation, in context</p>
+              </div>
+              <span className="rounded-md border border-bg-border px-2.5 py-1 text-xs text-text-muted">Workspaces</span>
+            </div>
+            <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
               {[
-                { label: "Problems Solved", value: "284" },
-                { label: "Study Streak", value: "23 days" },
-                { label: "Mock Score Avg", value: "82%" },
-                { label: "XP Earned", value: "8,420" },
-              ].map((stat) => (
-                <div key={stat.label} className="text-left">
-                  <p className="text-2xl font-bold text-text sm:text-3xl">{stat.value}</p>
-                  <p className="mt-1 text-xs text-text-muted">{stat.label}</p>
+                { label: "DSA tracker", detail: "Problems, topics, and revision" },
+                { label: "Study planner", detail: "Tasks and weekly plans" },
+                { label: "Aptitude", detail: "Topics and saved progress" },
+                { label: "Analytics", detail: "Trends from your activity" },
+              ].map((workspace) => (
+                <div key={workspace.label} className="flex items-center justify-between gap-4 border border-bg-border px-4 py-3 text-left">
+                  <div>
+                    <p className="text-sm font-medium text-text">{workspace.label}</p>
+                    <p className="mt-1 text-xs text-text-muted">{workspace.detail}</p>
+                  </div>
+                  <ArrowRight size={15} className="shrink-0 text-primary-light" aria-hidden="true" />
                 </div>
               ))}
             </div>
