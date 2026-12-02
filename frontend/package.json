@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest run src/components/mockInterview src/components/studyPlanner src/pages/Analytics.test.jsx src/pages/Leaderboard.test.jsx src/services/voiceService.test.js src/services/interviewService.test.js"
   },
   "dependencies": {
     "axios": "^1.7.7",
@@ -23,6 +24,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.13.0",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^5.0.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.13.0",
@@ -30,8 +33,10 @@
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.14",
     "globals": "^15.11.0",
+    "jsdom": "^29.1.1",
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.14",
-    "vite": "^8.2.1"
+    "vite": "^8.2.1",
+    "vitest": "^5.1.2"
   }
 }

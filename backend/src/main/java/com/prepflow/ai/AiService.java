@@ -45,7 +45,7 @@ public class AiService {
      * @return the AI's response
      */
     public AiChatResponse chat(AiChatRequest request, String userId) {
-        log.debug("Processing AI chat request for user={}", userId);
+        log.info("AI Assistant service entered.");
 
         // Build system instruction = base PrepFlow prompt + optional user context
         String userContext = contextBuilder.buildContext(userId);
@@ -54,7 +54,9 @@ public class AiService {
                 : PrepFlowSystemPrompt.SYSTEM_INSTRUCTION + "\n\n" + userContext;
 
         // Delegate to Gemini
+        log.info("AI Assistant invoking Gemini service.");
         String responseText = geminiAiService.generate(fullSystemInstruction, request.getMessage());
+        log.info("AI Assistant received Gemini response.");
 
         return new AiChatResponse(responseText);
     }

@@ -1,9 +1,12 @@
 package com.prepflow.aptitude;
 
+import com.prepflow.common.ResourceNotFoundException;
 import com.prepflow.user.UserRepository;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,11 +21,64 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/aptitude")
 public class AptitudeController {
     private final AptitudeTopicRepository topics;
+    private final AptitudeCategoryRepository categories;
+    private final AptitudeCatalogTopicRepository catalogTopics;
     private final UserRepository users;
+    private final AptitudeTestAttemptRepository attempts;
+    private final AptitudePracticeService practice;
 
-    public AptitudeController(AptitudeTopicRepository topics, UserRepository users) {
+    public AptitudeController(
+            AptitudeTopicRepository topics,
+            AptitudeCategoryRepository categories,
+            AptitudeCatalogTopicRepository catalogTopics,
+            UserRepository users,
+            AptitudeTestAttemptRepository attempts,
+            AptitudePracticeService practice
+    ) {
         this.topics = topics;
+        this.categories = categories;
+        this.catalogTopics = catalogTopics;
         this.users = users;
+        this.attempts = attempts;
+        this.practice = practice;
+    }
+
+    @GetMapping("/categories")
+    public List<AptitudeCategoryResponse> categories(@AuthenticationPrincipal String userId) {
+        practice.refreshExpiredAttempts(userId);
+        return categories.findAllByOrderBySortOrderAsc().stream()
+                .map(category -> AptitudeCategoryResponse.from(
+                        category,
+                        catalogTopics.countByCategory_Id(category.getId()),
+                        attempts.countDistinctTopicsForCategory(
+                                userId, category.getId(),
+                                List.of(AptitudeAttemptStatus.SUBMITTED, AptitudeAttemptStatus.EXPIRED))
+                ))
+                .toList();
+    }
+
+    @GetMapping("/categories/{categoryId}/topics")
+    @Transactional(readOnly = true)
+    public List<AptitudeCatalogTopicResponse> catalogTopics(
+            @AuthenticationPrincipal String userId,
+            @PathVariable UUID categoryId
+    ) {
+        String id = categoryId.toString();
+        if (!categories.existsById(id)) {
+            throw new ResourceNotFoundException("Aptitude category not found.");
+        }
+        return catalogTopics.findAllByCategory_IdOrderBySortOrderAsc(id).stream()
+                .map(topic -> practice.overview(topic.getId(), userId).topic())
+                .toList();
+    }
+
+    @GetMapping("/topics/{topicId}")
+    @Transactional(readOnly = true)
+    public AptitudeCatalogTopicResponse catalogTopic(
+            @AuthenticationPrincipal String userId,
+            @PathVariable UUID topicId
+    ) {
+        return practice.overview(topicId.toString(), userId).topic();
     }
 
     @GetMapping("/topics")
@@ -30,22 +86,15 @@ public class AptitudeController {
         return topics.findAllByUser_IdOrderByNameAsc(userId).stream().map(TopicResponse::from).toList();
     }
 
-    @GetMapping("/analytics")
-    public List<AnalyticsPoint> analytics(@AuthenticationPrincipal String userId) {
-        return topics.findAllByUser_IdOrderByNameAsc(userId).stream()
-                .collect(java.util.stream.Collectors.groupingBy(AptitudeTopic::getCategory))
-                .entrySet().stream()
-                .map(entry -> new AnalyticsPoint(entry.getKey(), average(entry.getValue())))
-                .sorted(java.util.Comparator.comparing(AnalyticsPoint::topic))
-                .toList();
-    }
-
     @GetMapping("/summary")
     public SummaryResponse summary(@AuthenticationPrincipal String userId) {
-        List<AptitudeTopic> userTopics = topics.findAllByUser_IdOrderByNameAsc(userId);
-        int attempted = userTopics.stream().mapToInt(AptitudeTopic::getCompleted).sum();
-        int averageAccuracy = userTopics.isEmpty() ? 0 : average(userTopics);
-        return new SummaryResponse(attempted, averageAccuracy, 0, 0);
+        AptitudePracticeService.Summary summary = practice.summary(userId);
+        return new SummaryResponse(
+                summary.questionsAttempted(),
+                summary.averageAccuracy(),
+                summary.testsCompleted(),
+                summary.studyMinutes()
+        );
     }
 
     @PostMapping("/topics")
@@ -84,16 +133,16 @@ public class AptitudeController {
         if (request.icon() != null) topic.setIcon(request.icon());
     }
 
-    private int average(List<AptitudeTopic> values) {
-        return (int) Math.round(values.stream().mapToInt(AptitudeTopic::getAccuracy).average().orElse(0));
-    }
-
     public record TopicRequest(String name, String category, String difficulty, Integer completed, Integer total, Integer accuracy, String icon) {}
     public record TopicResponse(String id, String name, String category, String difficulty, int completed, int total, int accuracy, String icon) {
         static TopicResponse from(AptitudeTopic topic) {
             return new TopicResponse(topic.getId(), topic.getName(), topic.getCategory(), topic.getDifficulty(), topic.getCompleted(), topic.getTotal(), topic.getAccuracy(), topic.getIcon());
         }
     }
-    public record AnalyticsPoint(String topic, int accuracy) {}
-    public record SummaryResponse(int questionsAttempted, int averageAccuracy, int testsCompleted, int studyMinutes) {}
+    public record SummaryResponse(
+            long questionsAttempted,
+            Integer averageAccuracy,
+            Integer testsCompleted,
+            Integer studyMinutes
+    ) {}
 }

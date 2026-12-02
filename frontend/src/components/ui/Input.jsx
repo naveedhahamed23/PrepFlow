@@ -1,22 +1,25 @@
-import { forwardRef, useState } from "react";
+import { forwardRef, useId, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { cn } from "../../utils/cn";
 
 const Input = forwardRef(
   ({ label, error, icon: Icon, type = "text", className, containerClassName, ...props }, ref) => {
     const [showPassword, setShowPassword] = useState(false);
+    const generatedId = useId();
+    const inputId = props.id || generatedId;
     const isPassword = type === "password";
     const inputType = isPassword ? (showPassword ? "text" : "password") : type;
 
     return (
       <div className={cn("w-full", containerClassName)}>
-        {label && <label className="mb-1.5 block text-sm font-medium text-text-muted">{label}</label>}
+        {label && <label htmlFor={inputId} className="mb-1.5 block text-sm font-medium text-text-muted">{label}</label>}
         <div className="relative">
           {Icon && (
             <Icon size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-muted" />
           )}
           <input
             ref={ref}
+            id={inputId}
             type={inputType}
             className={cn(
               "w-full rounded-xl border border-bg-border bg-bg-card px-4 py-2.5 text-sm text-text placeholder:text-text-muted/60 transition-colors duration-200 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20",

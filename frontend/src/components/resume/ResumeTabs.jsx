@@ -6,7 +6,7 @@ const tabs = [
   { id: "build", label: "Build & Edit", icon: Wrench, active: true },
   { id: "analyze", label: "Analyze", icon: BarChart2 },
   { id: "templates", label: "Templates", icon: LayoutTemplate },
-  { id: "cover-letter", label: "Cover Letter", icon: Mail, badge: "New" },
+  { id: "cover-letter", label: "Cover Letter", icon: Mail },
   { id: "my-resumes", label: "My Resumes", icon: Folder },
 ];
 

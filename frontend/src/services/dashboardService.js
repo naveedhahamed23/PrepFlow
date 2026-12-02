@@ -48,13 +48,49 @@ function toViewModel(data) {
     };
   });
 
-  const recentActivity = (data.recentActivity || []).map((item) => ({
+ const recentActivity = (data.recentActivity || []).map((item) => {
+  let details = "";
+
+  if (item.metadata) {
+    try {
+      const metadata =
+        typeof item.metadata === "string"
+          ? JSON.parse(item.metadata)
+          : item.metadata;
+
+      details =
+        metadata.taskTitle ||
+        metadata.title ||
+        metadata.problemName ||
+        metadata.topic ||
+        "";
+    } catch {
+      details = "";
+    }
+  }
+
+  return {
     id: item.id,
-    title: `${activityLabels[item.type] || "Preparation activity"}${item.metadata ? `: ${item.metadata}` : ""}`,
+    title: `${activityLabels[item.type] || "Preparation activity"}${
+      details ? `: ${details}` : ""
+    }`,
     time: relativeTime(item.createdAt),
-    icon: item.type === "DSA_SOLVED" ? "Code2" : item.type === "APTITUDE_COMPLETED" ? "Calculator" : item.type === "MOCK_INTERVIEW_COMPLETED" ? "Mic" : "FileText",
-    color: item.type === "DSA_SOLVED" ? "success" : item.type === "APTITUDE_COMPLETED" ? "warning" : "primary",
-  }));
+    icon:
+      item.type === "DSA_SOLVED"
+        ? "Code2"
+        : item.type === "APTITUDE_COMPLETED"
+          ? "Calculator"
+          : item.type === "MOCK_INTERVIEW_COMPLETED"
+            ? "Mic"
+            : "FileText",
+    color:
+      item.type === "DSA_SOLVED"
+        ? "success"
+        : item.type === "APTITUDE_COMPLETED"
+          ? "warning"
+          : "primary",
+  };
+});
 
   return {
     userName: data.userName,

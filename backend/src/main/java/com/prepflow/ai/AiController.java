@@ -47,20 +47,31 @@ public class AiController {
             @Valid @RequestBody AiChatRequest request,
             @AuthenticationPrincipal String userId
     ) {
+        log.info("AI Assistant request reached controller; invoking service.");
         try {
             AiChatResponse response = aiService.chat(request, userId);
+            log.info("AI Assistant request completed successfully.");
             return ResponseEntity.ok(response);
         } catch (AiServiceException e) {
-            // Return a clean, user-friendly error — never a raw stack trace
-            log.warn("AI chat request failed for user={}: {}", userId, e.getMessage());
+            log.warn("AI Assistant request failed in service: exceptionType={} responseStatus={} message={}",
+                    e.getClass().getSimpleName(), e.getStatusCode(), e.getMessage());
             return ResponseEntity
-                    .status(503)
+                    .status(e.getStatusCode())
                     .body(new AiChatResponse(e.getMessage()));
         } catch (Exception e) {
-            log.error("Unexpected error in AI chat for user={}", userId, e);
+            log.error("AI Assistant request failed unexpectedly: exceptionType={} rootCauseType={}",
+                    e.getClass().getName(), rootCauseType(e));
             return ResponseEntity
                     .status(500)
                     .body(new AiChatResponse("PrepFlow AI encountered an unexpected error. Please try again."));
         }
+    }
+
+    private String rootCauseType(Throwable throwable) {
+        Throwable root = throwable;
+        while (root.getCause() != null && root.getCause() != root) {
+            root = root.getCause();
+        }
+        return root.getClass().getName();
     }
 }

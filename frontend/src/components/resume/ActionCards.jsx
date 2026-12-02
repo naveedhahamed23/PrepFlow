@@ -1,276 +1,54 @@
-import {
-  Upload,
-  FileText,
-  Sparkles,
-  ArrowRight,
-  Check,
-} from "lucide-react";
+import { ArrowRight, FileText, Upload } from "lucide-react";
 
-
-
-export function ActionCards({
-  onUpload,
-  isUploading,
-  onCreateNew,
-}) {
+export function ActionCards({ onUpload, isUploading, onCreateNew }) {
   return (
-    <div className="flex flex-col gap-3 w-full">
-
-      {/* ============================================================
-          UPLOAD EXISTING RESUME
-          ============================================================ */}
-      <div
-        className="
-          w-full min-w-0 h-[125px]
-          rounded-2xl
-          border border-blue-500/20
-          bg-gradient-to-br from-[#0d1a31] to-[#0a1222]
-          p-4
-          shadow-lg shadow-black/10
-        "
-      >
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <section className="rounded-xl border border-bg-border bg-bg-card p-5">
         <div className="flex items-start gap-3">
-
-          <div
-            className="
-              flex h-10 w-10 shrink-0
-              items-center justify-center
-              rounded-xl
-              border border-blue-500/25
-              bg-blue-500/10
-            "
-          >
-            <Upload
-              size={20}
-              className="text-blue-400"
-            />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-primary/25 bg-primary/10 text-primary">
+            <Upload size={19} />
           </div>
-
-          <div className="min-w-0 flex-1">
-            <h3 className="text-base font-semibold text-text">
-              Upload Existing Resume
-            </h3>
-
-            <p className="mt-1 text-sm text-text-muted">
-              Get AI analysis and improvement suggestions
+          <div>
+            <h2 className="text-base font-semibold text-text">Upload a resume PDF</h2>
+            <p className="mt-1 text-sm leading-5 text-text-muted">
+              Extract the text and continue editing. PDF, up to 10 MB.
             </p>
           </div>
-
         </div>
+        <label className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90">
+          <Upload size={16} />
+          {isUploading ? "Reading PDF…" : "Choose PDF"}
+          <input
+            type="file"
+            accept=".pdf,application/pdf"
+            className="sr-only"
+            onChange={onUpload}
+            disabled={isUploading}
+          />
+        </label>
+      </section>
 
-        <div className="mt-3 flex items-center gap-3">
-
-          <label
-            className="
-              inline-flex
-              cursor-pointer
-              items-center
-              gap-2
-              rounded-xl
-              bg-primary
-              px-4
-              py-2
-              text-sm
-              font-semibold
-              text-white
-              transition
-              hover:bg-primary/90
-              disabled:cursor-not-allowed
-            "
-          >
-            <Upload size={17} />
-
-            {isUploading ? "Uploading..." : "Upload PDF"}
-
-            <input
-              type="file"
-              accept=".pdf,application/pdf"
-              className="hidden"
-              onChange={onUpload}
-              disabled={isUploading}
-            />
-          </label>
-
-          <span className="text-xs text-text-muted">
-            PDF up to 10MB
-          </span>
-
-        </div>
-      </div>
-
-
-      {/* ============================================================
-          CREATE NEW RESUME
-          ============================================================ */}
-      <div
-        className="
-          w-full min-w-0 h-[125px]
-          rounded-2xl
-          border border-blue-500/20
-          bg-gradient-to-br from-[#0d1a31] to-[#0a1222]
-          p-4
-          shadow-lg shadow-black/10
-        "
-      >
+      <section className="rounded-xl border border-bg-border bg-bg-card p-5">
         <div className="flex items-start gap-3">
-
-          <div
-            className="
-              flex h-10 w-10 shrink-0
-              items-center justify-center
-              rounded-xl
-              border border-blue-500/25
-              bg-blue-500/10
-            "
-          >
-            <FileText
-              size={20}
-              className="text-blue-400"
-            />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-bg-border bg-bg-hover text-text">
+            <FileText size={19} />
           </div>
-
-          <div className="min-w-0 flex-1">
-
-            <h3 className="text-base font-semibold text-text">
-              Create New Resume
-            </h3>
-
-            <p className="mt-1 text-sm text-text-muted">
-              Build a professional resume from scratch
+          <div>
+            <h2 className="text-base font-semibold text-text">Start with a blank resume</h2>
+            <p className="mt-1 text-sm leading-5 text-text-muted">
+              Add your details section by section and preview as you go.
             </p>
-
           </div>
-
         </div>
-
         <button
           type="button"
           onClick={onCreateNew}
-          className="
-            mt-3
-            inline-flex
-            items-center
-            gap-2
-            rounded-xl
-            border border-border
-            bg-surface/60
-            px-4
-            py-2
-            text-sm
-            font-semibold
-            text-text
-            transition
-            hover:border-primary/50
-            hover:bg-primary/10
-          "
+          className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-bg-border px-4 py-2 text-sm font-medium text-text transition-colors hover:border-primary/50 hover:bg-bg-hover"
         >
-          Start Building
-          <ArrowRight size={17} />
+          Start building
+          <ArrowRight size={16} />
         </button>
-
-      </div>
-
-
-      {/* ============================================================
-          AI POWERED
-          ============================================================ */}
-      <div
-        className="
-          relative
-          w-full min-w-0 h-[145px]
-          overflow-hidden
-          rounded-2xl
-          border border-blue-500/25
-          bg-gradient-to-br from-[#111a2b] via-[#101827] to-[#0b1021]
-          p-4
-          shadow-lg shadow-black/10
-        "
-      >
-
-        {/* Decorative glow */}
-        <div
-          className="
-            pointer-events-none
-            absolute
-            -right-16
-            -top-16
-            h-40
-            w-40
-            rounded-full
-            bg-blue-500/10
-            blur-3xl
-          "
-        />
-
-        <div className="relative">
-
-          <div className="flex items-start gap-3">
-
-            <div
-              className="
-                flex h-10 w-10 shrink-0
-                items-center justify-center
-                rounded-xl
-                border border-blue-500/25
-                bg-blue-500/10
-              "
-            >
-              <Sparkles
-                size={20}
-                className="text-blue-400"
-              />
-            </div>
-
-            <div className="min-w-0">
-
-              <h3 className="text-base font-semibold text-text">
-                AI Powered
-              </h3>
-
-              <div className="mt-1 space-y-1 leading-4">
-
-                <div className="flex items-start gap-2 text-sm text-text-muted">
-                  <Check
-                    size={15}
-                    className="mt-0.5 shrink-0 text-blue-400"
-                  />
-                  <span>ATS score and detailed analysis</span>
-                </div>
-
-                <div className="flex items-start gap-2 text-sm text-text-muted">
-                  <Check
-                    size={15}
-                    className="mt-0.5 shrink-0 text-blue-400"
-                  />
-                  <span>Smart suggestions and improvements</span>
-                </div>
-
-                <div className="flex items-start gap-2 text-sm text-text-muted">
-                  <Check
-                    size={15}
-                    className="mt-0.5 shrink-0 text-blue-400"
-                  />
-                  <span>Professional templates</span>
-                </div>
-
-                <div className="flex items-start gap-2 text-sm text-text-muted">
-                  <Check
-                    size={15}
-                    className="mt-0.5 shrink-0 text-blue-400"
-                  />
-                  <span>Tailored for your target roles</span>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
+      </section>
     </div>
   );
 }

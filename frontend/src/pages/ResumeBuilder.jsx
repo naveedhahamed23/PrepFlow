@@ -1,290 +1,452 @@
-import { useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
+import { RefreshCw, Save } from "lucide-react";
 import resumeService from "../services/resumeService";
 import resumeAnalysisService from "../services/resumeAnalysisService";
+import aiAssistantService from "../services/aiAssistantService";
 import { useToast } from "../context/ToastContext";
 import ResumeTabs from "../components/resume/ResumeTabs";
 import { ActionCards } from "../components/resume/ActionCards";
 import { ResumeAnalysis } from "../components/resume/ResumeAnalysis";
-import { AISuggestions } from "../components/resume/AISuggestions";
 import { TemplateSelector } from "../components/resume/TemplateSelector";
 import { ResumePreview } from "../components/resume/ResumePreview";
 import { ResumeEditor } from "../components/resume/ResumeEditor";
 import { CoverLetter } from "../components/resume/CoverLetter";
 import { MyResumes } from "../components/resume/MyResumes";
-import { initialResumeState } from "../data/resumeData";
+import { normalizeSectionLayout } from "../components/resume/resumeSections";
 import Button from "../components/ui/Button";
-import { Save, RefreshCw } from "lucide-react";
 
-// Derive empty resume data shape
 const emptyResumeData = {
-  personalInfo: { name: "", title: "", email: "", phone: "", location: "", linkedin: "", github: "" },
+  personalInfo: {
+    name: "",
+    title: "",
+    email: "",
+    phone: "",
+    location: "",
+    linkedin: "",
+    github: "",
+    website: "",
+  },
   summary: "",
   education: [],
   skills: [],
   experience: [],
   projects: [],
+  certifications: [],
+  achievements: [],
+  unrecognizedContent: [],
+  sectionLayout: normalizeSectionLayout(),
 };
+
+function normalizeResume(data = {}) {
+  return {
+    ...emptyResumeData,
+    ...data,
+    personalInfo: { ...emptyResumeData.personalInfo, ...(data.personalInfo || {}) },
+    education: Array.isArray(data.education) ? data.education : [],
+    skills: Array.isArray(data.skills) ? data.skills : [],
+    experience: Array.isArray(data.experience) ? data.experience : [],
+    projects: Array.isArray(data.projects) ? data.projects : [],
+    certifications: Array.isArray(data.certifications) ? data.certifications : [],
+    achievements: Array.isArray(data.achievements) ? data.achievements : [],
+    unrecognizedContent: Array.isArray(data.unrecognizedContent) ? data.unrecognizedContent : [],
+    sectionLayout: normalizeSectionLayout(data.sectionLayout),
+  };
+}
+
+function errorMessage(error, fallback) {
+  return error.response?.data?.message || error.message || fallback;
+}
+
+function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export default function ResumeBuilder() {
   const toast = useToast();
-
-  // Active tab
+  const toastRef = useRef(toast);
+  toastRef.current = toast;
   const [activeTab, setActiveTab] = useState("build");
-
-  // Resume state
   const [resumeData, setResumeData] = useState(emptyResumeData);
+  const [resumeName, setResumeName] = useState("My Resume");
   const [hasResume, setHasResume] = useState(false);
   const [resumeId, setResumeId] = useState(null);
-  const [fileName, setFileName] = useState(null);
-
-  // UI states
+  const [selectedTemplate, setSelectedTemplate] = useState("modern");
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [selectedTemplate, setSelectedTemplate] = useState("modern");
-
-  // Analysis state (lazy — only loaded on Analyze tab)
+  const [downloading, setDownloading] = useState(false);
+  const [rewritingSummary, setRewritingSummary] = useState(false);
+  const [resumes, setResumes] = useState([]);
+  const [loadingResumes, setLoadingResumes] = useState(true);
+  const [extractionWarnings, setExtractionWarnings] = useState([]);
+  const [extractionReport, setExtractionReport] = useState(null);
   const [analysis, setAnalysis] = useState(null);
-  const [suggestions, setSuggestions] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
+  const [targetRole, setTargetRole] = useState("");
+  const [jobDescription, setJobDescription] = useState("");
 
-  // My Resumes list
-  const [myResumes, setMyResumes] = useState([
-    {
-      id: "r_1",
-      name: "Software Engineer Resume",
-      template: "modern",
-      lastUpdated: "2026-09-10",
-      status: "Active",
-      data: initialResumeState.data,
-    },
-  ]);
+  const upsertResume = (resume) => {
+    setResumes((current) => [resume, ...current.filter((item) => item.id !== resume.id)]);
+  };
 
-  // ── Handlers ────────────────────────────────────────────────────────────────
+  useEffect(() => {
+    let active = true;
+    resumeService.getMyResumes()
+      .then(({ data }) => {
+        if (active) setResumes(Array.isArray(data) ? data : []);
+      })
+      .catch((error) => {
+        if (active) toastRef.current.error(errorMessage(error, "Could not load your saved resumes."));
+      })
+      .finally(() => {
+        if (active) setLoadingResumes(false);
+      });
+    return () => { active = false; };
+  }, []);
 
-  const handleUpload = async (e) => {
-    const file = e.target.files?.[0];
+  const handleResumeChange = (data) => {
+    setResumeData(normalizeResume(data));
+    setAnalysis(null);
+  };
+
+  const persistCurrent = async () => {
+    const payload = { name: resumeName.trim() || "My Resume", template: selectedTemplate, data: resumeData };
+    const response = resumeId
+      ? await resumeService.updateResume(resumeId, payload)
+      : await resumeService.saveResume(resumeData, payload.name, selectedTemplate);
+    const saved = response.data;
+    setResumeId(saved.id);
+    setResumeName(saved.name);
+    setHasResume(true);
+    upsertResume(saved);
+    return saved.id;
+  };
+
+  const handleUpload = async (event) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
     if (!file) return;
-
-    // Validate
-    if (!file.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Only PDF files are accepted.");
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      toast.error("Choose a PDF file.");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      toast.error("File size must be under 10MB.");
+      toast.error("PDF files must be 10 MB or smaller.");
       return;
     }
 
     setUploading(true);
-    setFileName(file.name);
     try {
-      const res = await resumeService.uploadResume(file);
-      const { data, id } = res.data;
-      setResumeData(data || initialResumeState.data);
+      const { data } = await resumeService.uploadResume(file);
+      const uploaded = data.resume;
+      setResumeData(normalizeResume(uploaded.data));
+      setResumeName(uploaded.name || file.name.replace(/\.pdf$/i, ""));
+      setResumeId(uploaded.id);
       setHasResume(true);
-      if (id) setResumeId(id);
-      toast.success("Resume uploaded and analyzed!");
-      // Navigate to Build tab after upload
+      setSelectedTemplate(uploaded.template || "modern");
+      setAnalysis(uploaded.analysis || null);
+      setExtractionWarnings(data.warnings || []);
+      setExtractionReport({
+        extractedSections: data.extractedSections || [],
+        sectionsToReview: data.sectionsToReview || [],
+        extractedFields: data.extractedFields || [],
+        fieldsToReview: data.fieldsToReview || [],
+        ocrRequired: Boolean(data.ocrRequired),
+      });
       setActiveTab("build");
-    } catch {
-      toast.error("Upload failed. Please try again.");
-      setFileName(null);
+      upsertResume(uploaded);
+      if (data.extractionStatus === "incomplete") {
+        toast.warning("The PDF was saved, but some details were not extracted. Review the notes and complete the editor.");
+      } else {
+        toast.success("PDF text extracted. Review the populated resume before saving changes.");
+      }
+    } catch (error) {
+      toast.error(errorMessage(error, "The PDF could not be uploaded or parsed."));
     } finally {
       setUploading(false);
     }
   };
 
   const handleCreateNew = () => {
-    setResumeData(emptyResumeData);
-    setHasResume(true);
+    setResumeData(normalizeResume());
+    setResumeName("My Resume");
     setResumeId(null);
-    setFileName(null);
+    setHasResume(true);
+    setSelectedTemplate("modern");
     setAnalysis(null);
-    setSuggestions(null);
+    setExtractionWarnings([]);
+    setExtractionReport(null);
+    setTargetRole("");
+    setJobDescription("");
     setActiveTab("build");
-    toast.success("New resume started. Fill in your details.");
   };
 
   const handleSave = async () => {
     setSaving(true);
     try {
-      if (resumeId) {
-        await resumeService.updateResume(resumeId, { data: resumeData, template: selectedTemplate });
-      } else {
-        const res = await resumeService.saveResume(resumeData, fileName || "My Resume", selectedTemplate);
-        setResumeId(res.data.id);
-        // Add to myResumes list
-        setMyResumes((prev) => [
-          ...prev,
-          {
-            id: res.data.id,
-            name: fileName || "My Resume",
-            template: selectedTemplate,
-            lastUpdated: new Date().toISOString().split("T")[0],
-            status: "Active",
-            data: resumeData,
-          },
-        ]);
-      }
-      toast.success("Resume saved successfully!");
-    } catch {
-      toast.error("Save failed. Please try again.");
+      await persistCurrent();
+      toast.success("Resume saved to your library.");
+    } catch (error) {
+      toast.error(errorMessage(error, "Resume could not be saved."));
     } finally {
       setSaving(false);
     }
   };
 
-  const handleAnalyze = useCallback(async () => {
+  const handleDownload = async () => {
+    if (!hasResume) return;
+    setDownloading(true);
+    try {
+      await persistCurrent();
+      const { data } = await resumeService.exportPdf(resumeData, selectedTemplate, resumeName);
+      const filename = `${resumeName.trim().replace(/[^a-z0-9._-]+/gi, "-") || "resume"}.pdf`;
+      saveBlob(data, filename);
+      toast.success("Edited resume PDF downloaded.");
+    } catch (error) {
+      toast.error(errorMessage(error, "The edited resume PDF could not be generated."));
+    } finally {
+      setDownloading(false);
+    }
+  };
+
+  const handleDownloadSaved = async (resume) => {
+    try {
+      const { data } = await resumeService.exportPdf(resume.data, resume.template, resume.name);
+      saveBlob(data, `${resume.name.replace(/[^a-z0-9._-]+/gi, "-") || "resume"}.pdf`);
+    } catch (error) {
+      toast.error(errorMessage(error, "The saved resume PDF could not be generated."));
+    }
+  };
+
+  const handleDownloadOriginal = async (resume) => {
+    try {
+      const { data } = await resumeService.downloadOriginal(resume.id);
+      const filename = (resume.originalFileName || "original-resume.pdf").split(/[\\/]/).pop();
+      saveBlob(data, filename);
+    } catch (error) {
+      toast.error(errorMessage(error, "The original uploaded PDF could not be downloaded."));
+    }
+  };
+
+  const handleAnalyze = async () => {
     if (!hasResume) {
-      toast.error("Please upload or create a resume first.");
+      toast.error("Create or upload a resume before analyzing it.");
       return;
     }
     setAnalyzing(true);
     try {
-      const [analysisRes, suggestionsRes] = await Promise.all([
-        resumeAnalysisService.analyzeResume(resumeId, resumeData),
-        resumeAnalysisService.getSuggestions(resumeId, resumeData),
-      ]);
-      setAnalysis(analysisRes.data);
-      setSuggestions(suggestionsRes.data);
-    } catch {
-      toast.error("Analysis failed. Please try again.");
+      const id = await persistCurrent();
+      const { data } = await resumeAnalysisService.analyzeResume(id, targetRole, jobDescription);
+      setAnalysis(data);
+      setResumes((current) => current.map((resume) =>
+        resume.id === id ? { ...resume, analysis: data, updatedAt: new Date().toISOString() } : resume
+      ));
+    } catch (error) {
+      toast.error(errorMessage(error, "Resume analysis failed."));
     } finally {
       setAnalyzing(false);
     }
-  }, [hasResume, resumeId, resumeData, toast]);
+  };
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
-    // Auto-trigger analysis when switching to Analyze tab
-    if (tab === "analyze" && hasResume && !analysis && !analyzing) {
-      handleAnalyze();
-    }
-  };
-
-  const handleDeleteResume = (id) => {
-    setMyResumes((prev) => prev.filter((r) => r.id !== id));
-    toast.success("Resume deleted.");
-  };
-
-  const handleDuplicateResume = (resume) => {
-    const duplicate = {
-      ...resume,
-      id: `r_${Date.now()}`,
-      name: `${resume.name} (Copy)`,
-      lastUpdated: new Date().toISOString().split("T")[0],
-      status: "Draft",
-    };
-    setMyResumes((prev) => [...prev, duplicate]);
-    toast.success("Resume duplicated.");
+    if (tab === "analyze" && hasResume && !analysis && !analyzing) handleAnalyze();
   };
 
   const handleEditResume = (resume) => {
-    setResumeData(resume.data);
+    setResumeData(normalizeResume(resume.data));
+    setResumeName(resume.name);
     setResumeId(resume.id);
     setHasResume(true);
     setSelectedTemplate(resume.template || "modern");
-    setFileName(resume.name);
-    setAnalysis(null);
-    setSuggestions(null);
+    setAnalysis(resume.analysis || null);
+    setExtractionWarnings([]);
+    setExtractionReport(null);
     setActiveTab("build");
-    toast.success(`Editing "${resume.name}"`);
   };
 
-  // ── Tab content renderer ────────────────────────────────────────────────────
+  const handleDeleteResume = async (id) => {
+    try {
+      await resumeService.deleteResume(id);
+      setResumes((current) => current.filter((resume) => resume.id !== id));
+      if (resumeId === id) handleCreateNew();
+      toast.success("Resume deleted.");
+    } catch (error) {
+      toast.error(errorMessage(error, "Resume could not be deleted."));
+    }
+  };
+
+  const handleDuplicateResume = async (resume) => {
+    try {
+      const { data } = await resumeService.duplicateResume(resume.id);
+      upsertResume(data);
+      toast.success("A new resume version was created.");
+    } catch (error) {
+      toast.error(errorMessage(error, "Resume version could not be created."));
+    }
+  };
+
+  const handleRenameResume = async (id, name) => {
+    try {
+      const { data } = await resumeService.renameResume(id, name);
+      setResumes((current) => current.map((resume) => resume.id === id ? { ...resume, name: data.name, updatedAt: data.updatedAt } : resume));
+      if (resumeId === id) setResumeName(data.name);
+      toast.success("Resume renamed.");
+    } catch (error) {
+      toast.error(errorMessage(error, "Resume could not be renamed."));
+      throw error;
+    }
+  };
+
+  const handleRewriteSummary = async () => {
+    if (!resumeData.summary.trim()) return;
+    setRewritingSummary(true);
+    try {
+      const prompt = [
+        "Rewrite the professional summary below to be concise, clear, and specific to the candidate's actual background.",
+        "Do not invent accomplishments, years of experience, skills, credentials, or metrics. Return only the revised summary.",
+        `Target title: ${resumeData.personalInfo.title || "Not specified"}`,
+        `Skills: ${resumeData.skills.join(", ") || "Not specified"}`,
+        `Current summary: ${resumeData.summary}`,
+      ].join("\n");
+      const { data } = await aiAssistantService.sendMessage(prompt);
+      if (!data.content?.trim()) throw new Error("The AI service returned an empty summary.");
+      handleResumeChange({ ...resumeData, summary: data.content.trim() });
+      toast.success("Summary rewritten. Review it before using it.");
+    } catch (error) {
+      toast.error(errorMessage(error, "AI summary rewriting is unavailable."));
+    } finally {
+      setRewritingSummary(false);
+    }
+  };
 
   const renderTabContent = () => {
     switch (activeTab) {
       case "build":
         return (
-          <div className="flex flex-col gap-6">
+          <div className="space-y-5">
             <ActionCards onUpload={handleUpload} isUploading={uploading} onCreateNew={handleCreateNew} />
             {hasResume && (
               <>
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-text">
-                    {fileName || "Resume Details"}
-                  </h3>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    icon={Save}
-                    loading={saving}
-                    onClick={handleSave}
-                  >
-                    Save
+                {(extractionReport || extractionWarnings.length > 0) && (
+                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-4" role="status">
+                    <h2 className="mb-2 text-sm font-semibold text-amber-300">
+                      {extractionReport?.sectionsToReview?.length ? "Review PDF extraction" : "PDF extraction results"}
+                    </h2>
+                    {extractionReport?.ocrRequired && (
+                      <p className="mb-2 text-sm text-amber-100/90">This PDF has no selectable text. OCR has not been performed; enter the details manually.</p>
+                    )}
+                    {extractionReport?.extractedSections?.length > 0 && (
+                      <p className="mb-1 text-sm text-amber-100/90">
+                        Extracted: {extractionReport.extractedSections.join(", ")}.
+                      </p>
+                    )}
+                    {extractionReport?.extractedFields?.length > 0 && (
+                      <p className="mb-1 text-sm text-amber-100/90">
+                        Contact fields extracted: {extractionReport.extractedFields.join(", ")}.
+                      </p>
+                    )}
+                    {extractionReport?.sectionsToReview?.length > 0 && (
+                      <p className="mb-1 text-sm text-amber-100/90">
+                        Manual review: {extractionReport.sectionsToReview.join(", ")}.
+                      </p>
+                    )}
+                    {extractionReport?.fieldsToReview?.length > 0 && (
+                      <p className="mb-2 text-sm text-amber-100/90">
+                        Missing contact fields: {extractionReport.fieldsToReview.join(", ")}.
+                      </p>
+                    )}
+                    <ul className="list-disc space-y-1 pl-5 text-sm leading-5 text-amber-100/80">
+                      {extractionWarnings.map((warning) => <li key={warning}>{warning}</li>)}
+                    </ul>
+                    <p className="mt-2 text-xs text-amber-100/70">The uploaded PDF is preserved. Correct or add details in the editor below.</p>
+                  </div>
+                )}
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <input
+                    aria-label="Resume title"
+                    maxLength={160}
+                    value={resumeName}
+                    onChange={(event) => setResumeName(event.target.value)}
+                    className="min-h-10 min-w-0 flex-1 rounded-lg border border-bg-border bg-bg-card px-3 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/40"
+                  />
+                  <Button size="sm" variant="secondary" icon={Save} loading={saving} onClick={handleSave}>
+                    Save resume
                   </Button>
                 </div>
-                <ResumeEditor data={resumeData} onChange={setResumeData} />
+                <ResumeEditor
+                  data={resumeData}
+                  onChange={handleResumeChange}
+                  onRewriteSummary={handleRewriteSummary}
+                  rewritingSummary={rewritingSummary}
+                />
               </>
             )}
           </div>
         );
-
       case "analyze":
-        if (!hasResume) {
-          return (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
-              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                <RefreshCw size={28} className="text-primary" />
+        return !hasResume ? (
+          <div className="flex flex-col items-center justify-center py-16 text-center">
+            <RefreshCw size={28} className="mb-4 text-primary" />
+            <h2 className="mb-2 text-base font-semibold text-text">No resume to analyze</h2>
+            <p className="mb-4 text-sm text-text-muted">Upload a PDF or create a resume first.</p>
+            <Button onClick={() => setActiveTab("build")}>Open editor</Button>
+          </div>
+        ) : (
+          <div className="space-y-5">
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-bg-border bg-bg-card p-5 md:grid-cols-2">
+              <div>
+                <label htmlFor="analysis-target-role" className="mb-1.5 block text-sm font-medium text-text-muted">Target job title <span className="font-normal">(optional)</span></label>
+                <input id="analysis-target-role" value={targetRole} onChange={(event) => { setTargetRole(event.target.value); setAnalysis(null); }} placeholder="e.g. Backend engineer" className="min-h-11 w-full rounded-lg border border-bg-border bg-bg-card-2 px-3 text-sm text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/40" />
               </div>
-              <h3 className="text-base font-semibold text-text mb-2">No resume to analyze</h3>
-              <p className="text-sm text-text-muted mb-4">Upload or create a resume first.</p>
-              <Button onClick={() => setActiveTab("build")}>Go to Build & Edit</Button>
-            </div>
-          );
-        }
-        if (analyzing) {
-          return (
-            <div className="flex flex-col items-center justify-center py-20 gap-4">
-              <div className="relative w-14 h-14">
-                <div className="w-14 h-14 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <RefreshCw size={18} className="text-primary" />
-                </div>
+              <div>
+                <label htmlFor="analysis-job-description" className="mb-1.5 block text-sm font-medium text-text-muted">Job description <span className="font-normal">(optional)</span></label>
+                <textarea id="analysis-job-description" rows={3} value={jobDescription} onChange={(event) => { setJobDescription(event.target.value); setAnalysis(null); }} placeholder="Paste requirements to compare relevant and missing keywords." className="w-full resize-y rounded-lg border border-bg-border bg-bg-card-2 px-3 py-2.5 text-sm leading-5 text-text focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/40" />
               </div>
-              <p className="text-sm text-text-muted">Analyzing your resume…</p>
             </div>
-          );
-        }
-        return (
-          <div className="space-y-6">
-            {analysis ? (
-              <>
-                <ResumeAnalysis analysis={analysis} />
-                {suggestions && <AISuggestions suggestions={suggestions} onApplySuggestion={() => {}} />}
-              </>
+            {analyzing ? (
+              <div className="flex flex-col items-center justify-center gap-4 py-16" role="status">
+                <div className="h-12 w-12 animate-spin rounded-full border-2 border-primary/20 border-t-primary" />
+                <p className="text-sm text-text-muted">Scoring the current resume content…</p>
+              </div>
+            ) : analysis ? (
+              <ResumeAnalysis analysis={analysis} onAnalyze={handleAnalyze} analyzing={analyzing} />
             ) : (
-              <div className="flex flex-col items-center justify-center py-16 text-center">
-                <Button icon={RefreshCw} onClick={handleAnalyze}>Analyze My Resume</Button>
+              <div className="flex justify-center py-8">
+                <Button icon={RefreshCw} onClick={handleAnalyze}>Analyze this resume</Button>
               </div>
             )}
           </div>
         );
-
       case "templates":
         return (
-          <div>
+          <div className="space-y-5">
             <TemplateSelector selectedTemplate={selectedTemplate} setSelectedTemplate={setSelectedTemplate} />
+            {hasResume && <Button size="sm" icon={Save} loading={saving} onClick={handleSave}>Save selected template</Button>}
           </div>
         );
-
       case "cover-letter":
-        return (
-          <CoverLetter resumeData={resumeData} resumeId={resumeId} />
-        );
-
+        return <CoverLetter resumeData={hasResume ? resumeData : null} />;
       case "my-resumes":
         return (
           <MyResumes
-            resumes={myResumes}
+            resumes={resumes}
+            loading={loadingResumes}
             onCreateNew={handleCreateNew}
             onEdit={handleEditResume}
             onDelete={handleDeleteResume}
             onDuplicate={handleDuplicateResume}
+            onRename={handleRenameResume}
+            onDownload={handleDownloadSaved}
+            onDownloadOriginal={handleDownloadOriginal}
           />
         );
-
       default:
         return null;
     }
@@ -292,48 +454,40 @@ export default function ResumeBuilder() {
 
   const showPreview = ["build", "templates"].includes(activeTab);
 
-return (
-  <div className="mx-auto flex min-h-[calc(100vh-7rem)] w-full max-w-[1440px] min-w-0 flex-col">
-    <header className="pf-page-header mb-6 shrink-0">
-      <div>
-        <p className="pf-eyebrow">Career workspace / Documents</p>
-        <h1 className="pf-page-title">Resume workspace</h1>
-        <p className="pf-page-lead">Create a resume, manage saved versions, and review analysis when available.</p>
+  return (
+    <div className="mx-auto flex min-h-[calc(100vh-7rem)] w-full max-w-[1440px] min-w-0 flex-col">
+      <header className="pf-page-header mb-6 shrink-0">
+        <div>
+          <p className="pf-eyebrow">Career workspace / Documents</p>
+          <h1 className="pf-page-title">Resume workspace</h1>
+          <p className="pf-page-lead">Build and edit resumes, keep versions in your library, and review transparent content-based analysis.</p>
+        </div>
+      </header>
+
+      <div className="shrink-0">
+        <ResumeTabs activeTab={activeTab} setActiveTab={handleTabChange} />
       </div>
-    </header>
 
-    <div className="shrink-0">
-      <ResumeTabs
-        activeTab={activeTab}
-        setActiveTab={handleTabChange}
-      />
-    </div>
-
-    <div className="min-h-0 flex-1 overflow-y-auto scrollbar-hide">
-
-      {showPreview ? (
-        <div className="w-full max-w-[1180px] mx-auto pb-8">
-          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(340px,0.8fr)]">
-            <div className="w-full min-w-0">
-              {renderTabContent()}
-            </div>
-
-            <div className="w-full min-w-0">
-              <ResumePreview
-                data={resumeData}
-                hasResume={hasResume}
-                template={selectedTemplate}
-              />
+      <div className="min-h-0 flex-1 overflow-y-auto scrollbar-hide">
+        {showPreview ? (
+          <div className="mx-auto w-full max-w-[1180px] pb-8">
+            <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(340px,0.9fr)]">
+              <div className="w-full min-w-0">{renderTabContent()}</div>
+              <div className="w-full min-w-0">
+                <ResumePreview
+                  data={resumeData}
+                  hasResume={hasResume}
+                  template={selectedTemplate}
+                  onDownload={handleDownload}
+                  downloading={downloading}
+                />
+              </div>
             </div>
           </div>
-        </div>
-      ) : (
-        <div className="w-full max-w-[1100px] mx-auto pb-8">
-          {renderTabContent()}
-        </div>
-      )}
-
+        ) : (
+          <div className="mx-auto w-full max-w-[1100px] pb-8">{renderTabContent()}</div>
+        )}
+      </div>
     </div>
-  </div>
-);
+  );
 }

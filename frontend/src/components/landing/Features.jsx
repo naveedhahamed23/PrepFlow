@@ -7,7 +7,7 @@ const features = [
   { icon: TrendingUp, title: "Analytics", desc: "Review trends based on DSA practice and study activity in your account." },
   { icon: Trophy, title: "Leaderboard", desc: "See learner rankings and profiles alongside your preparation progress." },
   { icon: FileText, title: "Resume Workspace", desc: "Organize resume sections and review a structured preview." },
-  { icon: MessagesSquare, title: "Interview Practice", desc: "Draft interview answers; scoring and saved history aren't connected." },
+  { icon: MessagesSquare, title: "Interview Practice", desc: "Run tailored mock interviews, review AI feedback, and pick up where you left off." },
   { icon: Bot, title: "AI Assistant", desc: "Ask study and technical questions in a focused conversation." },
 ];
 

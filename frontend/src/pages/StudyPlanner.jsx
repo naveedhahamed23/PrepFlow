@@ -28,6 +28,7 @@ export default function StudyPlanner() {
   const [error, setError] = useState("");
   const [addTaskModalOpen, setAddTaskModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
+  const [taskInitialDate, setTaskInitialDate] = useState(() => localDate());
 
   const loadTasks = useCallback(async () => {
     setLoading(true);
@@ -84,13 +85,27 @@ export default function StudyPlanner() {
     }
   };
 
-  const openNewTask = () => { setEditingTask(null); setAddTaskModalOpen(true); };
+  const openNewTask = (date = selectedDate) => {
+    setEditingTask(null);
+    setTaskInitialDate(date);
+    setSelectedDate(date);
+    setAddTaskModalOpen(true);
+  };
+  const openEditTask = (task) => {
+    const date = task.date || selectedDate;
+    setEditingTask(task);
+    setTaskInitialDate(date);
+    setSelectedDate(date);
+    setAddTaskModalOpen(true);
+  };
   const upcomingTasks = tasks.filter((task) => task.date && task.date > localDate() && !task.completed)
     .sort((a, b) => a.date.localeCompare(b.date));
 
   return (
-    <div className="pf-page">
-      <PlannerHeader />
+    <div className="pf-page pb-20 sm:pb-24">
+      <PlannerHeader>
+        <StudyTipCard />
+      </PlannerHeader>
       {error && (
         <div role="alert" className="flex items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-sm text-rose-200">
           <span>{error}</span>
@@ -109,9 +124,25 @@ export default function StudyPlanner() {
       {loading ? (
         <div className="rounded-xl border border-[#1E2D45] bg-[#0D1424] p-10 text-center text-sm text-text-muted">Loading your study tasks…</div>
       ) : viewMode === "week" ? (
-        <WeekView tasks={tasks} selectedDate={selectedDate} onOpenAddTask={openNewTask} onSelectDate={setSelectedDate} />
+        <WeekView
+          tasks={tasks}
+          selectedDate={selectedDate}
+          onOpenAddTask={openNewTask}
+          onSelectDate={setSelectedDate}
+          onToggleComplete={(id) => {
+            const task = tasks.find((item) => item.id === id);
+            if (task) toggleTaskComplete(task);
+          }}
+          onEditTask={openEditTask}
+          onDeleteTask={deleteTask}
+        />
       ) : viewMode === "month" ? (
-        <MonthView selectedDate={selectedDate} onSelectDate={setSelectedDate} tasks={tasks} />
+        <MonthView
+          selectedDate={selectedDate}
+          onSelectDate={setSelectedDate}
+          tasks={tasks}
+          onEditTask={openEditTask}
+        />
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 min-w-0">
           <div className="lg:col-span-5 space-y-4 min-w-0">
@@ -124,7 +155,7 @@ export default function StudyPlanner() {
                   const task = tasks.find((item) => item.id === id);
                   if (task) toggleTaskComplete(task);
                 }}
-                onEditTask={(task) => { setEditingTask(task); setAddTaskModalOpen(true); }}
+                onEditTask={openEditTask}
                 onDeleteTask={deleteTask}
                 onOpenAddTask={openNewTask}
               />
@@ -136,7 +167,6 @@ export default function StudyPlanner() {
           </div>
           <div className="lg:col-span-3 space-y-6 min-w-0">
             <MiniCalendar selectedDate={selectedDate} onSelectDate={setSelectedDate} tasks={tasks} />
-            <StudyTipCard />
           </div>
         </div>
       )}
@@ -147,7 +177,7 @@ export default function StudyPlanner() {
         onSaveTask={saveTask}
         saving={saving}
         editingTask={editingTask}
-        initialDate={selectedDate}
+        initialDate={taskInitialDate}
       />
     </div>
   );

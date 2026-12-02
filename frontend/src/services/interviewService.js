@@ -1,61 +1,53 @@
-import api, { mockResponse } from "./api";
-import { interviewTypes, interviewHistory, interviewPerformance } from "../data/interviews";
+import api from "./api";
 
-const USE_MOCK = true;
+const requestOptions = { timeout: 120000 };
+const generationRequestOptions = { ...requestOptions, timeout: 240_000 };
+const transcriptionRequestOptions = { ...requestOptions, timeout: 240_000 };
 
 const interviewService = {
-  /** GET /api/interviews/types */
-  getInterviewTypes: async () => {
-    if (USE_MOCK) return mockResponse(interviewTypes);
-    return api.get("/interviews/types");
+  getHistory: () => api.get("/interviews/history", requestOptions),
+  getPerformanceTrend: () => api.get("/interviews/performance", requestOptions),
+  startInterview: (config) => api.post("/interviews", config, generationRequestOptions),
+  createSession: (config) => api.post("/interviews", config, generationRequestOptions),
+  getSession: (id) => api.get(`/interviews/${id}`, requestOptions),
+  submitAnswer: (id, text, requestId) =>
+    api.post(`/interviews/${id}/turns`, { text, requestId }, generationRequestOptions),
+  submitVoiceAnswer: (id, audio, requestId) => {
+    const formData = new FormData();
+    formData.append("audio", audio, audioFileName(audio));
+    formData.append("requestId", requestId);
+    return api.post(`/interviews/${id}/voice-turns`, formData, {
+      ...requestOptions,
+      headers: { "Content-Type": "multipart/form-data" },
+    });
   },
-
-  /** GET /api/interviews/history */
-  getHistory: async () => {
-    if (USE_MOCK) return mockResponse(interviewHistory);
-    return api.get("/interviews/history");
+  transcribeAudio: (id, audio) => {
+    const formData = new FormData();
+    formData.append("audio", audio, audioFileName(audio));
+    return api.post(`/interviews/${id}/transcription`, formData, {
+      ...transcriptionRequestOptions,
+      headers: { "Content-Type": "multipart/form-data" },
+    });
   },
-
-  /** GET /api/interviews/performance */
-  getPerformanceTrend: async () => {
-    if (USE_MOCK) return mockResponse(interviewPerformance);
-    return api.get("/interviews/performance");
-  },
-
-  /** POST /api/interviews/start */
-  startInterview: async (typeId) => {
-    if (USE_MOCK) return mockResponse({ sessionId: `sess_${Date.now()}`, typeId, status: "in_progress" }, 400);
-    return api.post("/interviews/start", { typeId });
-  },
-
-  // ---- NEW METHODS FOR AI INTERVIEW PROTOTYPE ----
-  
-  createSession: async (config) => {
-    if (USE_MOCK) {
-      const session = { id: `int_${Date.now()}`, config, status: "created" };
-      // Normally we'd save to DB here
-      return mockResponse(session, 200);
-    }
-    return api.post("/interviews", { config });
-  },
-
-  saveSession: async (session) => {
-    if (USE_MOCK) {
-      // In a real app this would update the backend record
-      return mockResponse({ success: true }, 500);
-    }
-    return api.put(`/interviews/${session.id}`, session);
-  },
-
-  getSession: async (id) => {
-    if (USE_MOCK) {
-      // For prototype, session state is primarily held in memory by the Room component.
-      // If we needed to fetch a past one, we'd look it up in mockHistory.
-      const historyItem = interviewHistory.find(h => h.id === id);
-      return mockResponse(historyItem || null, 300);
-    }
-    return api.get(`/interviews/${id}`);
-  }
+  generateSpeech: (id, text) =>
+    api.post(`/interviews/${id}/speech`, { text }, { ...requestOptions, responseType: "blob" }),
+  pause: (id) => api.patch(`/interviews/${id}/pause`, {}, requestOptions),
+  resume: (id) => api.patch(`/interviews/${id}/resume`, {}, requestOptions),
+  completeInterview: (id) => api.post(`/interviews/${id}/complete`, {}, generationRequestOptions),
+  deleteInterview: (id) => api.delete(`/interviews/${id}`, requestOptions),
 };
+
+function audioFileName(audio) {
+  const mimeType = audio?.type?.toLowerCase().split(";", 1)[0];
+  const extensionByMimeType = {
+    "audio/aac": "aac",
+    "audio/mp3": "mp3",
+    "audio/mpeg": "mp3",
+    "audio/ogg": "ogg",
+    "audio/wav": "wav",
+    "audio/webm": "webm",
+  };
+  return `interview-answer.${extensionByMimeType[mimeType] || "wav"}`;
+}
 
 export default interviewService;

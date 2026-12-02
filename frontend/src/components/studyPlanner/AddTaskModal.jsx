@@ -62,10 +62,11 @@ export default function AddTaskModal({
       <form onSubmit={handleSubmit} className="space-y-4 text-xs text-text">
         {/* Title */}
         <div>
-          <label className="mb-1 block font-semibold text-text-muted">
+          <label htmlFor="planner-task-title" className="mb-1 block font-semibold text-text-muted">
             Task Title *
           </label>
           <input
+            id="planner-task-title"
             type="text"
             required
             value={title}
@@ -77,10 +78,11 @@ export default function AddTaskModal({
 
         {/* Description */}
         <div>
-          <label className="mb-1 block font-semibold text-text-muted">
+          <label htmlFor="planner-task-description" className="mb-1 block font-semibold text-text-muted">
             Description / Notes
           </label>
           <input
+            id="planner-task-description"
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
@@ -92,10 +94,11 @@ export default function AddTaskModal({
         {/* Date & Start Time & Duration */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
-            <label className="mb-1 block font-semibold text-text-muted">
+            <label htmlFor="planner-task-date" className="mb-1 block font-semibold text-text-muted">
               Date
             </label>
             <input
+              id="planner-task-date"
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
@@ -104,10 +107,11 @@ export default function AddTaskModal({
           </div>
 
           <div>
-            <label className="mb-1 block font-semibold text-text-muted">
+            <label htmlFor="planner-task-duration" className="mb-1 block font-semibold text-text-muted">
               Duration
             </label>
             <select
+              id="planner-task-duration"
               value={duration}
               onChange={(e) => setDuration(e.target.value)}
               className="w-full rounded-xl border border-[#1E2D45] bg-[#070C16] px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
@@ -126,10 +130,11 @@ export default function AddTaskModal({
         {/* Category & Priority */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block font-semibold text-text-muted">
+            <label htmlFor="planner-task-category" className="mb-1 block font-semibold text-text-muted">
               Category
             </label>
             <select
+              id="planner-task-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="w-full rounded-xl border border-[#1E2D45] bg-[#070C16] px-3 py-2 text-white focus:border-blue-500 focus:outline-none"
@@ -143,10 +148,11 @@ export default function AddTaskModal({
           </div>
 
           <div>
-            <label className="mb-1 block font-semibold text-text-muted">
+            <label htmlFor="planner-task-priority" className="mb-1 block font-semibold text-text-muted">
               Priority
             </label>
             <select
+              id="planner-task-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
               className="w-full rounded-xl border border-[#1E2D45] bg-[#070C16] px-3 py-2 text-white focus:border-blue-500 focus:outline-none"

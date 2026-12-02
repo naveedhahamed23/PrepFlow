@@ -1,9 +1,18 @@
-import { CATEGORIES } from "../../data/studyPlannerData";
-import { Plus } from "lucide-react";
+import { CalendarDays, ChevronRight, Plus } from "lucide-react";
+import TaskCard from "./TaskCard";
 
 const dateString = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const todayString = () => dateString(new Date());
 
-export default function WeekView({ tasks = [], selectedDate, onOpenAddTask, onSelectDate }) {
+export default function WeekView({
+  tasks = [],
+  selectedDate,
+  onOpenAddTask,
+  onSelectDate,
+  onToggleComplete,
+  onEditTask,
+  onDeleteTask,
+}) {
   const anchor = new Date(`${selectedDate}T00:00:00`);
   const mondayOffset = (anchor.getDay() + 6) % 7;
   const monday = new Date(anchor);
@@ -11,65 +20,93 @@ export default function WeekView({ tasks = [], selectedDate, onOpenAddTask, onSe
   const days = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(monday);
     date.setDate(monday.getDate() + index);
-    return { key: dateString(date), label: date.toLocaleDateString("en-US", { weekday: "long" }), date: dateString(date) };
+    return {
+      key: dateString(date),
+      label: date.toLocaleDateString("en-US", { weekday: "short" }),
+      date: dateString(date),
+      dayNumber: date.getDate(),
+    };
   });
+  const today = todayString();
+
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 min-w-0">
-      {days.map((dayObj) => {
-        const dayTasks = tasks.filter((t) => t.date === dayObj.date);
+    <section aria-label="Week schedule" className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+      {days.map((day) => {
+        const dayTasks = tasks.filter((task) => task.date === day.date);
+        const isSelected = selectedDate === day.date;
+        const isToday = today === day.date;
+
         return (
-          <div
-            key={dayObj.key}
-            className="flex min-h-[260px] flex-col rounded-xl border border-[#1E2D45] bg-[#0D1424] p-3 transition-colors hover:border-blue-500/30 min-w-0"
+          <section
+            key={day.key}
+            aria-label={`${day.label}, ${day.date}`}
+            className={`flex h-[340px] min-w-0 flex-col overflow-hidden rounded-xl border bg-[#0D1424] transition-colors ${
+              isSelected ? "border-blue-400/50 shadow-[0_0_0_1px_rgba(96,165,250,0.12)]" : "border-[#1E2D45] hover:border-blue-500/30"
+            }`}
           >
-            <div className="mb-3 flex items-center justify-between border-b border-[#1E2D45]/60 pb-2">
-              <span className="text-xs font-bold text-white">{dayObj.label}</span>
+            <div className="flex items-center justify-between gap-2 border-b border-[#1E2D45]/70 px-3 py-2.5">
               <button
-                onClick={() => {
-                  onSelectDate(dayObj.date);
-                  onOpenAddTask();
-                }}
-                className="text-text-muted hover:text-blue-400"
-                title="Add task to day"
+                type="button"
+                onClick={() => onSelectDate(day.date)}
+                aria-pressed={isSelected}
+                className="flex min-w-0 items-center gap-2 rounded-md text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
               >
-                <Plus size={14} />
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums ${
+                  isSelected ? "bg-blue-500 text-white" : isToday ? "border border-blue-400/50 text-blue-300" : "bg-[#101A2B] text-slate-300"
+                }`}>
+                  {day.dayNumber}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs font-bold text-white">{day.label}</span>
+                  {isToday && <span className="block text-[10px] font-medium text-blue-300">Today</span>}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenAddTask(day.date)}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-blue-500/10 hover:text-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300"
+                title={`Add a task on ${day.date}`}
+                aria-label={`Add a task on ${day.date}`}
+              >
+                <Plus size={16} />
               </button>
             </div>
 
-            <div className="flex-1 space-y-2 overflow-y-auto max-h-[300px] pr-0.5">
+            <div className="planner-scrollbar min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
               {dayTasks.length === 0 ? (
-                <p className="py-4 text-center text-[11px] text-text-muted italic">No tasks</p>
+                <div className="flex min-h-28 flex-col items-center justify-center gap-2 text-center">
+                  <CalendarDays size={18} className="text-slate-600" />
+                  <p className="text-[11px] text-text-muted">Nothing scheduled</p>
+                  <button
+                    type="button"
+                    onClick={() => onOpenAddTask(day.date)}
+                    className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-[11px] font-semibold text-blue-300 transition-colors hover:bg-blue-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300"
+                  >
+                    Add task <ChevronRight size={13} />
+                  </button>
+                </div>
               ) : (
-                dayTasks.map((t) => {
-                  const categoryConfig = CATEGORIES[t.category] || CATEGORIES.Other;
-                  return (
-                    <div
-                      key={t.id}
-                      className="rounded-lg border border-[#1E2D45] bg-[#070C16] p-2 text-xs transition-all hover:border-blue-500/40"
-                    >
-                      <div className="flex items-center justify-between gap-1 mb-1">
-                        <span
-                          className="rounded px-1.5 py-0.5 text-[10px] font-bold"
-                          style={{
-                            backgroundColor: categoryConfig.bg,
-                            color: categoryConfig.color,
-                          }}
-                        >
-                          {t.category}
-                        </span>
-                        <span className="text-[10px] text-text-muted">{t.duration}</span>
-                      </div>
-                      <p className={`font-semibold truncate ${t.completed ? "line-through text-text-muted" : "text-white"}`}>
-                        {t.title}
-                      </p>
-                    </div>
-                  );
-                })
+                dayTasks.map((task) => (
+                  <TaskCard
+                    key={task.id}
+                    task={task}
+                    compact
+                    onToggleComplete={onToggleComplete}
+                    onEditTask={onEditTask}
+                    onDeleteTask={onDeleteTask}
+                  />
+                ))
               )}
             </div>
-          </div>
+
+            {dayTasks.length > 0 && (
+              <p className="border-t border-[#1E2D45]/70 px-3 py-2 text-[10px] text-text-muted">
+                {dayTasks.length} {dayTasks.length === 1 ? "task" : "tasks"}
+              </p>
+            )}
+          </section>
         );
       })}
-    </div>
+    </section>
   );
 }

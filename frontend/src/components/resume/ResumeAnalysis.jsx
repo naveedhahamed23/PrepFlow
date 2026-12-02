@@ -32,18 +32,17 @@ function CircularProgress({ score, status }) {
             <span className="text-3xl font-bold text-text">{score}</span>
             <span className="text-sm text-text-muted">/100</span>
           </div>
-          <span className="text-[10px] text-text-muted mt-1 uppercase tracking-wider">ATS Score</span>
+          <span className="mt-1 text-[10px] text-text-muted">Resume score</span>
         </div>
       </div>
-      <div className="mt-4 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-1.5 shadow-[0_0_10px_rgba(16,185,129,0.1)]">
-        <CheckCircle2 size={12} className="text-emerald-500" />
-        <span className="text-xs font-medium text-emerald-500">{status}</span>
+      <div className="mt-4 rounded-full border border-bg-border/70 bg-bg-card px-3 py-1 text-center">
+        <span className="text-xs font-medium text-text-muted">{status}</span>
       </div>
     </div>
   );
 }
 
-function CategoryBar({ label, score }) {
+function CategoryBar({ label, score, explanation }) {
   const getColors = (val) => {
     if (val >= 90) return "bg-emerald-500 border-emerald-500/30 text-emerald-400";
     if (val >= 80) return "bg-primary border-primary/30 text-primary";
@@ -54,25 +53,28 @@ function CategoryBar({ label, score }) {
   const colors = getColors(score);
   
   return (
-    <div className="flex items-center gap-3">
-      <div className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 border bg-bg-card ${colors.split(' ')[2] === 'text-emerald-400' || colors.split(' ')[2] === 'text-primary' ? 'border-blue-500/30' : 'border-bg-border/60'}`}>
-        <Check size={10} className={colors.split(' ')[2]} />
+    <div className="space-y-1.5">
+      <div className="flex items-center gap-3">
+        <div className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border bg-bg-card ${colors.split(' ')[2] === 'text-emerald-400' || colors.split(' ')[2] === 'text-primary' ? 'border-blue-500/30' : 'border-bg-border/60'}`}>
+          <Check size={10} className={colors.split(' ')[2]} />
+        </div>
+        <div className="w-32 shrink-0 text-xs text-text-muted">{label}</div>
+        <div className="h-2 flex-1 overflow-hidden rounded-full border border-bg-border/60 bg-bg-card">
+          <motion.div
+            className={`h-full rounded-full ${colors.split(' ')[0]}`}
+            initial={{ width: 0 }}
+            animate={{ width: `${score}%` }}
+            transition={{ duration: 1, delay: 0.2 }}
+          />
+        </div>
+        <div className="w-7 text-right text-xs font-medium text-text">{score}</div>
       </div>
-      <div className="w-24 text-xs text-text-muted shrink-0">{label}</div>
-      <div className="flex-1 h-2 rounded-full bg-bg-card border border-bg-border/60 overflow-hidden">
-        <motion.div
-          className={`h-full rounded-full ${colors.split(' ')[0]}`}
-          initial={{ width: 0 }}
-          animate={{ width: `${score}%` }}
-          transition={{ duration: 1, delay: 0.2 }}
-        />
-      </div>
-      <div className="w-6 text-right text-xs font-medium text-text">{score}</div>
+      {explanation && <p className="pl-7 text-[11px] leading-4 text-text-muted">{explanation}</p>}
     </div>
   );
 }
 
-export function ResumeAnalysis({ analysis }) {
+export function ResumeAnalysis({ analysis, onAnalyze, analyzing = false }) {
   if (!analysis) return null;
 
   return (
@@ -82,7 +84,7 @@ export function ResumeAnalysis({ analysis }) {
           <h2 className="text-lg font-bold text-text">Resume Analysis</h2>
           <p className="text-sm text-text-muted mt-1">Here&apos;s how your resume performs and where you can improve.</p>
         </div>
-        <Button size="sm" variant="secondary" icon={RefreshCw}>
+        <Button size="sm" variant="secondary" icon={RefreshCw} onClick={onAnalyze} loading={analyzing}>
           Re-analyze
         </Button>
       </div>
@@ -95,8 +97,8 @@ export function ResumeAnalysis({ analysis }) {
 
         {/* Category Scores */}
         <div className="space-y-3 border-t md:border-t-0 md:border-l border-bg-border/50 pt-6 md:pt-0 md:pl-8">
-          {Object.entries(analysis.categoryScores).map(([key, value]) => (
-            <CategoryBar key={key} label={key} score={value} />
+          {Object.entries(analysis.categoryScores || {}).map(([key, value]) => (
+            <CategoryBar key={key} label={key} score={value} explanation={analysis.categoryDetails?.[key]?.explanation} />
           ))}
         </div>
 
@@ -110,7 +112,7 @@ export function ResumeAnalysis({ analysis }) {
               <h4 className="font-semibold text-emerald-500 text-sm">Strengths</h4>
             </div>
             <ul className="space-y-2 text-xs text-emerald-200/70">
-              {analysis.strengths.map((item, i) => (
+              {(analysis.strengths || []).map((item, i) => (
                 <li key={i} className="flex gap-2">
                   <span className="text-emerald-500/50 mt-0.5 shrink-0">•</span>
                   <span>{item}</span>
@@ -127,7 +129,7 @@ export function ResumeAnalysis({ analysis }) {
               <h4 className="font-semibold text-rose-500 text-sm">Areas to Improve</h4>
             </div>
             <ul className="space-y-2 text-xs text-rose-200/70">
-              {analysis.improvements.map((item, i) => (
+              {(analysis.improvements || []).map((item, i) => (
                 <li key={i} className="flex gap-2">
                   <AlertTriangle size={10} className="text-rose-500/50 mt-0.5 shrink-0" />
                   <span>{item}</span>
@@ -137,6 +139,28 @@ export function ResumeAnalysis({ analysis }) {
           </div>
         </div>
       </div>
+
+      {analysis.targetRole && (
+        <p className="mt-5 text-xs text-text-muted">Target role: {analysis.targetRole}</p>
+      )}
+      <p className="mt-3 text-xs leading-5 text-text-muted">
+        {analysis.scoreExplanation || "The overall score is the average of the displayed category scores."}
+      </p>
+      {((analysis.relevantKeywords || []).length > 0 || (analysis.missingKeywords || []).length > 0) && (
+        <div className="mt-4 grid grid-cols-1 gap-4 border-t border-bg-border/60 pt-4 sm:grid-cols-2">
+          <div>
+            <h3 className="mb-2 text-sm font-semibold text-text">Relevant job keywords</h3>
+            <p className="text-sm leading-6 text-text-muted">{(analysis.relevantKeywords || []).join(", ") || "No matching keywords found."}</p>
+          </div>
+          <div>
+            <h3 className="mb-2 text-sm font-semibold text-text">Missing job keywords</h3>
+            <p className="text-sm leading-6 text-text-muted">{(analysis.missingKeywords || []).join(", ") || "No missing keywords detected."}</p>
+          </div>
+        </div>
+      )}
+      <p className="mt-4 border-t border-bg-border/60 pt-3 text-xs leading-5 text-text-muted">
+        {analysis.disclaimer || "Rule-based guidance from your resume content; this is not a score from or guarantee of any ATS platform."}
+      </p>
     </Card>
   );
 }

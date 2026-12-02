@@ -1,244 +1,230 @@
-import { Download, MoreVertical, Mail, Phone, MapPin, Linkedin, Github } from "lucide-react";
+import { Fragment } from "react";
+import { Download, Mail, MapPin, Phone } from "lucide-react";
 import Button from "../ui/Button";
 import Card from "../ui/Card";
+import { normalizeSectionLayout } from "./resumeSections";
 
-// Template style definitions
-const templateStyles = {
+const templates = {
   modern: {
-    header: "bg-gradient-to-r from-blue-600 to-blue-700 text-white",
-    accent: "bg-blue-600",
-    accentText: "text-blue-700",
-    sectionBorder: "border-blue-200",
-    sectionTitle: "text-blue-700 border-b-2 border-blue-600",
-    badge: "bg-blue-50 text-blue-700 border border-blue-200",
+    header: "border-l-4 border-blue-600 bg-slate-50 px-5 py-4",
+    heading: "border-b border-blue-200 text-blue-800",
+    title: "text-left",
+    font: "font-sans",
   },
   minimal: {
-    header: "border-b-2 border-slate-800 pb-4",
-    accent: "bg-slate-800",
-    accentText: "text-slate-800",
-    sectionBorder: "border-slate-200",
-    sectionTitle: "text-slate-800 border-b border-slate-300",
-    badge: "bg-slate-100 text-slate-700 border border-slate-200",
+    header: "border-b border-slate-300 pb-4 text-center",
+    heading: "border-b border-slate-300 text-slate-800",
+    title: "text-center",
+    font: "font-sans",
   },
   professional: {
-    header: "bg-slate-900 text-white",
-    accent: "bg-slate-700",
-    accentText: "text-slate-700",
-    sectionBorder: "border-slate-200",
-    sectionTitle: "text-slate-900 border-b border-slate-300",
-    badge: "bg-slate-100 text-slate-700 border border-slate-200",
+    header: "bg-slate-900 px-5 py-4 text-white",
+    heading: "border-b border-slate-300 text-slate-900",
+    title: "text-left",
+    font: "font-sans",
   },
   creative: {
-    header: "bg-gradient-to-r from-blue-600 to-blue-500 text-white",
-    accent: "bg-blue-600",
-    accentText: "text-blue-700",
-    sectionBorder: "border-blue-200",
-    sectionTitle: "text-blue-700 border-b-2 border-blue-500",
-    badge: "bg-blue-50 text-blue-700 border border-blue-200",
+    header: "border-b-4 border-blue-500 bg-blue-50 px-5 py-4",
+    heading: "border-b-2 border-blue-500 text-blue-700",
+    title: "text-left",
+    font: "font-sans",
   },
   tech: {
-    header: "bg-gradient-to-r from-blue-600 to-sky-600 text-white",
-    accent: "bg-blue-600",
-    accentText: "text-blue-700",
-    sectionBorder: "border-blue-200",
-    sectionTitle: "text-blue-700 border-b-2 border-blue-500",
-    badge: "bg-blue-50 text-blue-700 border border-blue-200",
+    header: "border-l-4 border-cyan-600 bg-slate-100 px-5 py-4",
+    heading: "border-b border-cyan-600 text-slate-900",
+    title: "text-left",
+    font: "font-mono",
   },
   elegant: {
-    header: "bg-gradient-to-r from-blue-700 to-blue-600 text-white",
-    accent: "bg-blue-600",
-    accentText: "text-blue-700",
-    sectionBorder: "border-blue-200",
-    sectionTitle: "text-blue-700 border-b-2 border-blue-500",
-    badge: "bg-blue-50 text-blue-700 border border-blue-200",
+    header: "border-b border-amber-700/40 pb-4 text-center",
+    heading: "border-b border-amber-700/40 text-amber-900",
+    title: "text-center",
+    font: "font-serif",
   },
 };
 
-function HeaderSection({ personalInfo, styles, template }) {
-  const isColored = ["modern", "professional", "creative", "tech", "elegant"].includes(template);
-  const isMinimal = template === "minimal";
+function value(object, key) {
+  return typeof object?.[key] === "string" ? object[key].trim() : "";
+}
 
-  if (isMinimal) {
-    return (
-      <div className={`${styles.header} mb-5`}>
-        <h1 className="text-3xl font-bold text-slate-900 mb-1">{personalInfo.name}</h1>
-        <p className="text-base text-slate-600 mb-3">{personalInfo.title}</p>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-600">
-          {personalInfo.email && <span className="flex items-center gap-1"><Mail size={11} />{personalInfo.email}</span>}
-          {personalInfo.phone && <span className="flex items-center gap-1"><Phone size={11} />{personalInfo.phone}</span>}
-          {personalInfo.location && <span className="flex items-center gap-1"><MapPin size={11} />{personalInfo.location}</span>}
-          {personalInfo.linkedin && <span className="flex items-center gap-1"><Linkedin size={11} />{personalInfo.linkedin}</span>}
-          {personalInfo.github && <span className="flex items-center gap-1"><Github size={11} />{personalInfo.github}</span>}
-        </div>
-      </div>
-    );
-  }
-
-  if (isColored) {
-    return (
-      <div className={`${styles.header} rounded-lg px-6 py-5 mb-6`}>
-        <h1 className="text-2xl font-bold mb-0.5">{personalInfo.name}</h1>
-        <p className="text-sm opacity-90 mb-3">{personalInfo.title}</p>
-        <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs opacity-80">
-          {personalInfo.email && <span className="flex items-center gap-1"><Mail size={10} />{personalInfo.email}</span>}
-          {personalInfo.phone && <span className="flex items-center gap-1"><Phone size={10} />{personalInfo.phone}</span>}
-          {personalInfo.location && <span className="flex items-center gap-1"><MapPin size={10} />{personalInfo.location}</span>}
-          {personalInfo.linkedin && <span className="flex items-center gap-1"><Linkedin size={10} />{personalInfo.linkedin}</span>}
-          {personalInfo.github && <span className="flex items-center gap-1"><Github size={10} />{personalInfo.github}</span>}
-        </div>
-      </div>
-    );
-  }
-
-  // Fallback
+function Section({ title, styles, children }) {
   return (
-    <div className="border-b border-slate-200 pb-5 mb-5">
-      <h1 className="text-2xl font-bold text-slate-900">{personalInfo.name}</h1>
-      <p className="text-slate-600 mt-0.5">{personalInfo.title}</p>
-    </div>
+    <section className="mb-5 break-inside-avoid">
+      <h2 className={`mb-2 border-b pb-1 text-[11px] font-bold uppercase tracking-wider ${styles.heading}`}>
+        {title}
+      </h2>
+      {children}
+    </section>
   );
 }
 
-export function ResumePreview({ data, hasResume, template = "modern" }) {
+function Bullets({ items }) {
+  const bullets = (items || []).filter((item) => typeof item === "string" && item.trim());
+  if (!bullets.length) return null;
+  return (
+    <ul className="mt-1 list-disc space-y-1 pl-4 text-[12px] leading-relaxed text-slate-700">
+      {bullets.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}
+    </ul>
+  );
+}
+
+function renderResumeSection(section, data, styles, template) {
+  const { heading, type } = section;
+  const entries = Array.isArray(data[type]) ? data[type] : [];
+  if (type === "summary") {
+    return value(data, "summary") ? (
+      <Section title={heading} styles={styles}>
+        <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-slate-700">{data.summary}</p>
+      </Section>
+    ) : null;
+  }
+  if (type === "experience" && entries.length) {
+    return (
+      <Section title={heading} styles={styles}>
+        <div className="space-y-3">
+          {entries.map((item, index) => (
+            <div key={`${index}-${item.title || "experience"}`} className="break-inside-avoid">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <h3 className="font-bold text-slate-900">{item.title}</h3>
+                <span className="text-[11px] text-slate-500">{item.period}</span>
+              </div>
+              <p className="text-[12px] text-slate-700">{[item.company, item.location].filter(Boolean).join(" · ")}</p>
+              <Bullets items={item.bullets} />
+            </div>
+          ))}
+        </div>
+      </Section>
+    );
+  }
+  if (type === "education" && entries.length) {
+    return (
+      <Section title={heading} styles={styles}>
+        <div className="space-y-2">
+          {entries.map((item, index) => (
+            <div key={`${index}-${item.degree || "education"}`} className="flex flex-wrap justify-between gap-x-3">
+              <div>
+                <h3 className="font-bold text-slate-900">{item.degree}</h3>
+                <p className="text-[12px] text-slate-700">{item.institution}{item.score ? ` · ${item.score}` : ""}</p>
+              </div>
+              <span className="text-[11px] text-slate-500">{item.period}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+    );
+  }
+  if (type === "skills" && entries.length) {
+    const skills = entries.map((skill) => typeof skill === "string" ? skill : skill.name).filter(Boolean);
+    return skills.length ? (
+      <Section title={heading} styles={styles}>
+        <div className="flex flex-wrap gap-1.5">
+          {skills.map((skill, index) => (
+            <span key={`${index}-${skill}`} className={`rounded-full border px-2 py-0.5 text-[11px] ${template === "minimal" ? "border-slate-300 text-slate-700" : "border-slate-200 bg-slate-100 text-slate-700"}`}>
+              {skill}
+            </span>
+          ))}
+        </div>
+      </Section>
+    ) : null;
+  }
+  if (type === "projects" && entries.length) {
+    return (
+      <Section title={heading} styles={styles}>
+        <div className="space-y-3">
+          {entries.map((item, index) => (
+            <div key={`${index}-${item.title || "project"}`} className="break-inside-avoid">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <h3 className="font-bold text-slate-900">{item.title}</h3>
+                <span className="text-[11px] text-slate-500">{item.period}</span>
+              </div>
+              {item.description && <p className="text-[12px] text-slate-700">{item.description}</p>}
+              {Array.isArray(item.technologies) && item.technologies.length > 0 && <p className="text-[11px] text-slate-500">{item.technologies.join(", ")}</p>}
+              {item.link && <p className="break-all text-[11px] text-blue-700">{item.link}</p>}
+              <Bullets items={item.bullets} />
+            </div>
+          ))}
+        </div>
+      </Section>
+    );
+  }
+  if ((type === "certifications" || type === "achievements") && entries.length) {
+    return <Section title={heading} styles={styles}><Bullets items={entries} /></Section>;
+  }
+  if (type === "unrecognizedContent" && entries.length) {
+    return (
+      <Section title={heading} styles={styles}>
+        <Bullets items={entries} />
+      </Section>
+    );
+  }
+  if (type === "custom" && section.content?.some((item) => item.trim())) {
+    return <Section title={heading} styles={styles}><Bullets items={section.content} /></Section>;
+  }
+  return null;
+}
+
+export function ResumePreview({ data, hasResume, template = "modern", onDownload, downloading = false }) {
   if (!hasResume || !data) {
     return (
       <div className="w-full">
-        <div className="flex items-center justify-between mb-2">
-          <h2 className="text-lg font-bold text-text">Resume Preview</h2>
-        </div>
-          <Card className="flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-bg-border/60 bg-bg-card/30 aspect-[1/1.2]">
-            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
-              <svg className="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-            </div>
-            <h3 className="text-text font-medium mb-2">Your resume preview will appear here</h3>
-            <p className="text-sm text-text-muted">
-              Upload your resume to analyze and preview it.
-            </p>
-          </Card>
+        <h2 className="mb-2 text-lg font-bold text-text">Live preview</h2>
+        <Card className="flex aspect-[1/1.2] flex-col items-center justify-center border-2 border-dashed border-bg-border/60 bg-bg-card/30 p-8 text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <Download size={25} />
+          </div>
+          <h3 className="mb-2 font-medium text-text">Your resume preview will appear here</h3>
+          <p className="text-sm text-text-muted">Upload a PDF or start a new resume to begin.</p>
+        </Card>
       </div>
     );
   }
 
-  const { personalInfo, summary, education, skills, experience, projects } = data;
-  const styles = templateStyles[template] || templateStyles.modern;
+  const selectedStyle = templates[template] || templates.modern;
+  const info = data.personalInfo || {};
+  const isDarkHeader = template === "professional";
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4 px-1">
-        <h2 className="text-lg font-bold text-text">Resume Preview</h2>
-        <div className="flex items-center gap-2">
-          <Button size="sm" icon={Download}>Download PDF</Button>
-          <button className="w-8 h-8 rounded-lg border border-bg-border/60 bg-bg-card hover:bg-bg-hover flex items-center justify-center text-text-muted hover:text-text transition-colors">
-            <MoreVertical size={16} />
-          </button>
+    <div className="flex min-w-0 flex-col">
+      <div className="mb-3 flex items-center justify-between gap-3 px-1">
+        <div>
+          <h2 className="text-lg font-bold text-text">Live preview</h2>
+          <p className="text-xs capitalize text-text-muted">{template} template</p>
         </div>
+        <Button size="sm" icon={Download} loading={downloading} onClick={onDownload} disabled={!onDownload}>
+          Download PDF
+        </Button>
       </div>
 
-      {/* A4 Document Container */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar rounded-xl border border-bg-border/60 bg-white shadow-2xl">
-        <div className="p-7 text-slate-900 font-sans text-[13px] leading-relaxed">
-          <HeaderSection personalInfo={personalInfo} styles={styles} template={template} />
-
-          {/* Summary */}
-          {summary && (
-            <div className="mb-5">
-              <h2 className={`text-[11px] font-bold uppercase tracking-widest mb-2 pb-1 ${styles.sectionTitle}`}>
-                Summary
-              </h2>
-              <p className="text-slate-700 leading-relaxed">{summary}</p>
-            </div>
+      <article className={`min-h-[700px] overflow-hidden rounded-xl border border-bg-border/70 bg-white shadow-xl ${selectedStyle.font}`}>
+        <div className={`m-7 mb-5 ${selectedStyle.header}`}>
+          {value(info, "name") && (
+            <h1 className={`text-2xl font-bold ${selectedStyle.title} ${isDarkHeader ? "text-white" : "text-slate-900"}`}>
+              {info.name}
+            </h1>
           )}
-
-          {/* Education */}
-          {education?.length > 0 && (
-            <div className="mb-5">
-              <h2 className={`text-[11px] font-bold uppercase tracking-widest mb-3 pb-1 ${styles.sectionTitle}`}>
-                Education
-              </h2>
-              {education.map((edu, i) => (
-                <div key={i} className="mt-2.5">
-                  <div className="flex justify-between items-baseline mb-0.5">
-                    <h3 className="font-bold text-slate-900">{edu.degree}</h3>
-                    <span className="text-xs text-slate-500 font-medium shrink-0 ml-2">{edu.period}</span>
-                  </div>
-                  <div className="flex justify-between items-baseline">
-                    <p className="text-slate-700">{edu.institution}</p>
-                    <span className="text-xs text-slate-600 shrink-0 ml-2">{edu.score}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+          {value(info, "title") && (
+            <p className={`mt-1 text-sm ${selectedStyle.title} ${isDarkHeader ? "text-slate-200" : "text-slate-600"}`}>
+              {info.title}
+            </p>
           )}
-
-          {/* Skills */}
-          {skills?.length > 0 && (
-            <div className="mb-5">
-              <h2 className={`text-[11px] font-bold uppercase tracking-widest mb-3 pb-1 ${styles.sectionTitle}`}>
-                Skills
-              </h2>
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                {skills.map((skill) => (
-                  <span key={skill} className={`px-2.5 py-1 text-xs rounded-full ${styles.badge}`}>
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Experience */}
-          {experience?.length > 0 && (
-            <div className="mb-5">
-              <h2 className={`text-[11px] font-bold uppercase tracking-widest mb-3 pb-1 ${styles.sectionTitle}`}>
-                Experience
-              </h2>
-              {experience.map((exp, i) => (
-                <div key={i} className="mt-3">
-                  <div className="flex justify-between items-baseline mb-0.5">
-                    <h3 className="font-bold text-slate-900">{exp.title}</h3>
-                    <span className="text-xs text-slate-500 font-medium shrink-0 ml-2">{exp.period}</span>
-                  </div>
-                  <p className="text-slate-700 mb-1.5">{exp.company}</p>
-                  {exp.bullets?.length > 0 && (
-                    <ul className="list-disc list-inside text-slate-700 space-y-1 ml-1">
-                      {exp.bullets.filter(Boolean).map((bullet, j) => (
-                        <li key={j} className="leading-snug">{bullet}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Projects */}
-          {projects?.length > 0 && (
-            <div>
-              <h2 className={`text-[11px] font-bold uppercase tracking-widest mb-3 pb-1 ${styles.sectionTitle}`}>
-                Projects
-              </h2>
-              {projects.map((proj, i) => (
-                <div key={i} className="mt-3">
-                  <div className="flex justify-between items-baseline mb-1">
-                    <h3 className="font-bold text-slate-900">{proj.title}</h3>
-                    <span className="text-xs text-slate-500 font-medium shrink-0 ml-2">{proj.period}</span>
-                  </div>
-                  {proj.bullets?.length > 0 && (
-                    <ul className="list-disc list-inside text-slate-700 space-y-1 ml-1">
-                      {proj.bullets.filter(Boolean).map((bullet, j) => (
-                        <li key={j} className="leading-snug">{bullet}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
+          <div className={`mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] ${selectedStyle.title} ${isDarkHeader ? "text-slate-200" : "text-slate-600"}`}>
+            {value(info, "email") && <span className="inline-flex items-center gap-1"><Mail size={11} />{info.email}</span>}
+            {value(info, "phone") && <span className="inline-flex items-center gap-1"><Phone size={11} />{info.phone}</span>}
+            {value(info, "location") && <span className="inline-flex items-center gap-1"><MapPin size={11} />{info.location}</span>}
+            {value(info, "linkedin") && <span>{info.linkedin}</span>}
+            {value(info, "github") && <span>{info.github}</span>}
+            {value(info, "website") && <span>{info.website}</span>}
+          </div>
         </div>
-      </div>
+
+        <div className="px-7 pb-7 text-[13px] leading-relaxed text-slate-900">
+          {normalizeSectionLayout(data.sectionLayout).map((section) => (
+            <Fragment key={section.id}>
+              {!section.hidden && renderResumeSection(section, data, selectedStyle, template)}
+            </Fragment>
+          ))}
+        </div>
+      </article>
     </div>
   );
 }

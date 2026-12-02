@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class LeaderboardService {
     private static final int XP_PER_LEVEL = 1000;
+    private static final ZoneId APP_ZONE = ZoneId.of("Asia/Kolkata");
     private final UserRepository users;
     private final DsaProblemRepository dsaProblems;
     private final StudyTaskRepository studyTasks;
@@ -65,7 +66,7 @@ public class LeaderboardService {
         studyTasks.sumCompletedMinutesByUser().forEach(row -> completedMinutes.put(row.getUserId(), row.getMinutes()));
 
         Instant now = Instant.now();
-        Instant periodStart = periodStart(period);
+        Instant periodStart = periodStart(period, now);
         Map<String, Long> periodXp = period.equals("all-time") ? Map.of() : xpEvents
                 .sumXpByUserBetween(periodStart, now).stream()
                 .collect(java.util.stream.Collectors.toMap(
@@ -126,38 +127,37 @@ public class LeaderboardService {
                 : toEntry(currentCandidate, currentRank, currentUserId, followedIds);
 
         return new LeaderboardResponse(podium, entries, ranked.size(), page, pageSize, totalPages,
-                currentRank, currentUser, scope, period, collegeScope, weeklyProgress(currentUserId),
-                "10 XP per DSA solve and 2 XP per completed study task; level increases every 1,000 lifetime XP.");
+                currentRank, currentUser, scope, period, collegeScope, weeklyProgress(currentUserId, now),
+                "10 XP per DSA solve and 2 XP per study task, awarded once per record. XP remains earned if a task is later reopened. Legacy lifetime XP is preserved; levels increase every 1,000 lifetime XP.");
     }
 
-    private Instant periodStart(String period) {
+    private Instant periodStart(String period, Instant now) {
         if (period.equals("all-time")) return Instant.EPOCH;
-        ZoneId zone = ZoneId.systemDefault();
-        LocalDate today = LocalDate.now(zone);
+        LocalDate today = now.atZone(APP_ZONE).toLocalDate();
         LocalDate start = period.equals("weekly")
                 ? today.with(TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))
                 : today.withDayOfMonth(1);
-        return start.atStartOfDay(zone).toInstant();
+        return start.atStartOfDay(APP_ZONE).toInstant();
     }
 
-    private List<LeaderboardResponse.WeeklyPoint> weeklyProgress(String userId) {
-        ZoneId zone = ZoneId.systemDefault();
-        LocalDate today = LocalDate.now(zone);
+    private List<LeaderboardResponse.WeeklyPoint> weeklyProgress(String userId, Instant now) {
+        LocalDate today = now.atZone(APP_ZONE).toLocalDate();
         LocalDate monday = today.with(TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
-        Instant start = monday.atStartOfDay(zone).toInstant();
-        Instant end = monday.plusDays(7).atStartOfDay(zone).toInstant();
+        Instant start = monday.atStartOfDay(APP_ZONE).toInstant();
+        Instant weekEnd = monday.plusDays(7).atStartOfDay(APP_ZONE).toInstant();
+        Instant end = now.isBefore(weekEnd) ? now : weekEnd;
         Map<LocalDate, Long> xpByDate = new HashMap<>();
         for (XpEvent event : xpEvents.findByUser_IdAndCreatedAtGreaterThanEqualAndCreatedAtLessThanOrderByCreatedAtAsc(
                 userId, start, end)) {
             if (event.getCreatedAt() != null) {
-                LocalDate date = event.getCreatedAt().atZone(zone).toLocalDate();
+                LocalDate date = event.getCreatedAt().atZone(APP_ZONE).toLocalDate();
                 xpByDate.merge(date, (long) event.getPoints(), Long::sum);
             }
         }
         List<LeaderboardResponse.WeeklyPoint> points = new ArrayList<>();
         for (int offset = 0; offset < 7; offset++) {
             LocalDate date = monday.plusDays(offset);
-            if (!date.isAfter(today)) points.add(new LeaderboardResponse.WeeklyPoint(date, xpByDate.getOrDefault(date, 0L)));
+            points.add(new LeaderboardResponse.WeeklyPoint(date, xpByDate.getOrDefault(date, 0L)));
         }
         return points;
     }

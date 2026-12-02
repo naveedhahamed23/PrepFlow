@@ -83,7 +83,10 @@ public class PlannerService {
         Activity activity = new Activity();
         activity.setUser(task.getUser());
         activity.setType(ActivityType.STUDY_TASK_COMPLETED);
-        activity.setMetadata("taskId=" + task.getId());
+        activity.setMetadata(
+    "{\"taskId\":\"" + task.getId() +
+    "\",\"taskTitle\":\"" + task.getTitle().replace("\\", "\\\\").replace("\"", "\\\"") + "\"}"
+);
         activities.save(activity);
         xpService.awardCompletedStudyTask(task.getUser().getId(), task.getId());
     }

@@ -9,6 +9,8 @@
 
 import api, { mockResponse } from "./api";
 
+const AI_REQUEST_OPTIONS = { timeout: 240_000 };
+
 // ============================================================
 // PrepFlow Context — boundaries for future integration
 // ============================================================
@@ -25,10 +27,10 @@ const aiAssistantService = {
   /**
    * Send a message and receive a reply from Gemini via Spring Boot.
    */
-  sendMessage: async (message, _conversationId, _context = {}) => {
+  sendMessage: async (message) => {
     // The backend endpoint is POST /api/ai/chat
     // We expect the response to be { message: "..." }
-    const { data } = await api.post("/ai/chat", { message });
+    const { data } = await api.post("/ai/chat", { message }, AI_REQUEST_OPTIONS);
     return { data: { content: data.message } };
   },
 
@@ -37,7 +39,7 @@ const aiAssistantService = {
    */
   reviewCode: async (code, language, problem = "") => {
     const userContent = `Review my ${language} code:\n\`\`\`${language}\n${code}\n\`\`\`${problem ? `\n\nContext: ${problem}` : ""}`;
-    const { data } = await api.post("/ai/chat", { message: userContent });
+    const { data } = await api.post("/ai/chat", { message: userContent }, AI_REQUEST_OPTIONS);
     return { data: { content: data.message } };
   },
 

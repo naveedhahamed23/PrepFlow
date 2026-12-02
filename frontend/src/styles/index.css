@@ -320,6 +320,28 @@ pre,
   background: #475569;
 }
 
+.planner-scrollbar {
+  scrollbar-color: #3b4c66 transparent;
+  scrollbar-width: thin;
+}
+
+.planner-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.planner-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.planner-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #3b4c66;
+}
+
+.planner-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #60738f;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

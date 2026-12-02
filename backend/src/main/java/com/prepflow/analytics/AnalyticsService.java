@@ -1,5 +1,8 @@
 package com.prepflow.analytics;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.prepflow.activity.Activity;
 import com.prepflow.activity.ActivityRepository;
 import com.prepflow.activity.ActivityType;
@@ -9,7 +12,7 @@ import com.prepflow.planner.StudyTask;
 import com.prepflow.planner.StudyTaskRepository;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -20,19 +23,23 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class AnalyticsService {
+    private static final ZoneId APP_ZONE = ZoneId.of("Asia/Kolkata");
+
     private final DsaProblemRepository dsaProblems;
     private final StudyTaskRepository studyTasks;
     private final ActivityRepository activities;
+    private final ObjectMapper mapper;
 
     public AnalyticsService(DsaProblemRepository dsaProblems, StudyTaskRepository studyTasks,
-            ActivityRepository activities) {
+            ActivityRepository activities, ObjectMapper mapper) {
         this.dsaProblems = dsaProblems;
         this.studyTasks = studyTasks;
         this.activities = activities;
+        this.mapper = mapper;
     }
 
     public AnalyticsResponse getAnalytics(String userId, String requestedRange) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(APP_ZONE);
         List<DsaProblem> problems = dsaProblems.findAllByUser_IdOrderByTitleAsc(userId);
         List<StudyTask> tasks = studyTasks.findAllByUser_Id(userId);
         List<Activity> userActivities = activities.findByUser_IdOrderByCreatedAtDesc(userId);
@@ -71,6 +78,7 @@ public class AnalyticsService {
         List<Activity> relevantActivity = userActivities.stream()
                 .filter(activity -> activity.getType() == ActivityType.DSA_SOLVED
                         || activity.getType() == ActivityType.STUDY_TASK_COMPLETED)
+                .filter(activity -> inRange(activityDate(activity), start, today))
                 .toList();
         List<AnalyticsResponse.ActivityPoint> activityTrend = trend(start, today, userActivities);
         List<AnalyticsResponse.ActivityItem> recent = relevantActivity.stream().limit(12)
@@ -114,7 +122,7 @@ public class AnalyticsService {
 
     private LocalDate activityDate(Activity activity) {
         Instant createdAt = activity.getCreatedAt();
-        return createdAt == null ? null : createdAt.atZone(ZoneOffset.UTC).toLocalDate();
+        return createdAt == null ? null : createdAt.atZone(APP_ZONE).toLocalDate();
     }
 
     private List<AnalyticsResponse.ActivityPoint> trend(LocalDate start, LocalDate end, List<Activity> events) {
@@ -152,9 +160,36 @@ public class AnalyticsService {
     }
 
     private AnalyticsResponse.ActivityItem mapActivity(Activity activity) {
-        String title = activity.getType() == ActivityType.DSA_SOLVED ? "Solved a DSA problem" : "Completed a study task";
+        String title;
+        if (activity.getType() == ActivityType.DSA_SOLVED) {
+            String problemTitle = metadataText(activity.getMetadata(), "problemName", "title", "taskTitle");
+            if (problemTitle == null && activity.getMetadata() != null
+                    && !activity.getMetadata().isBlank()
+                    && !activity.getMetadata().trim().startsWith("{")) {
+                problemTitle = activity.getMetadata().trim();
+            }
+            title = problemTitle == null ? "Solved a DSA problem" : "Solved " + problemTitle;
+        } else {
+            String taskTitle = metadataText(activity.getMetadata(), "taskTitle", "title");
+            title = taskTitle == null ? "Completed a study task" : "Completed " + taskTitle;
+        }
         return new AnalyticsResponse.ActivityItem(activity.getId(), activity.getType().name(), title,
                 activity.getCreatedAt() == null ? null : activity.getCreatedAt().toString());
+    }
+
+    private String metadataText(String metadata, String... fields) {
+        if (metadata == null || metadata.isBlank()) return null;
+        try {
+            JsonNode root = mapper.readTree(metadata);
+            if (root.isTextual() && !root.asText().isBlank()) return root.asText().trim();
+            for (String field : fields) {
+                JsonNode value = root.path(field);
+                if (value.isTextual() && !value.asText().isBlank()) return value.asText().trim();
+            }
+        } catch (JsonProcessingException ignored) {
+            return null;
+        }
+        return null;
     }
 
     private String label(String value) {

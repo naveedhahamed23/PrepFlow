@@ -22,7 +22,6 @@ public class Activity {
     @Column(nullable = false)
     private Instant createdAt = Instant.now();
 
-    @Lob
     @Column(columnDefinition = "TEXT")
     private String metadata;
 

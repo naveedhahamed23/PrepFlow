@@ -19,11 +19,14 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import java.time.ZoneId;
+import java.util.HashSet;
+import java.util.Set;
 
 @Service
 public class DashboardService {
     private static final Pattern SCORE_PATTERN = Pattern.compile("(?:\\\"score\\\"|score)\\s*[:=]\\s*(\\d+(?:\\.\\d+)?)", Pattern.CASE_INSENSITIVE);
-
+    private static final ZoneId APP_ZONE = ZoneId.of("Asia/Kolkata");
     private final UserRepository users;
     private final ActivityRepository activities;
     private final StudyTaskRepository tasks;
@@ -43,6 +46,33 @@ public class DashboardService {
         this.tasks = tasks;
         this.dsaProblems = dsaProblems;
     }
+    private int calculateStreak(List<Activity> userActivities, LocalDate today) {
+
+    Set<LocalDate> activeDates = new HashSet<>();
+
+    for (Activity activity : userActivities) {
+        if (activity.getCreatedAt() != null) {
+            LocalDate activityDate = activity.getCreatedAt()
+                    .atZone(APP_ZONE)
+                    .toLocalDate();
+
+            activeDates.add(activityDate);
+        }
+    }
+
+    LocalDate currentDate = activeDates.contains(today)
+            ? today
+            : today.minusDays(1);
+
+    int streak = 0;
+
+    while (activeDates.contains(currentDate)) {
+        streak++;
+        currentDate = currentDate.minusDays(1);
+    }
+
+    return streak;
+}
 
     public DashboardResponse buildDashboard(String userId) {
         User user = users.findById(userId).orElseThrow(() -> new IllegalArgumentException("User not found."));
@@ -65,7 +95,7 @@ public class DashboardService {
                 : (int) Math.round(todayTasks.stream().filter(StudyTask::isDone).count() * 100.0 / todayTasks.size());
 
         return new DashboardResponse(
-                user.getName(), dsaSolved, studyMinutes, Math.max(0, user.getStreak()), user.getXp() == null ? 0 : user.getXp(),
+                user.getName(), dsaSolved, studyMinutes, calculateStreak(userActivities, today), user.getXp() == null ? 0 : user.getXp(),
                 interviews, averageScore(userActivities), taskProgress, sectionProgress(userActivities, dsaSolved),
                 activityPoints(userActivities, today.minusDays(6), today), activityPoints(userActivities, today.minusDays(29), today),
                 todayTasks.stream().map(this::mapTask).toList(),
@@ -78,7 +108,7 @@ public class DashboardService {
     }
 
     public DashboardResponse buildDashboard(User user, List<Activity> userActivities, List<StudyTask> userTasks) {
-        LocalDate today = LocalDate.now();
+        LocalDate today = LocalDate.now(APP_ZONE);
         List<StudyTask> todayTasks = userTasks.stream().filter(task -> today.equals(task.getDueDate())).toList();
         long dsaSolved = count(userActivities, ActivityType.DSA_SOLVED);
         long interviews = count(userActivities, ActivityType.MOCK_INTERVIEW_COMPLETED);

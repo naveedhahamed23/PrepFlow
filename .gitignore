@@ -1,16 +1,26 @@
-# VS Code
-.vscode/
-
-# OS files
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# Logs
-*.log
-
-# Environment files
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
-.fake
+*.secret
+.jwt-secret
+
+# Frontend dependencies and builds
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Backend builds
+backend/target/
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

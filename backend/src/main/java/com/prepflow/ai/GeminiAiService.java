@@ -13,7 +13,16 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.net.http.HttpTimeoutException;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 
 /**
  * GeminiAiService — communicates with the Google Gemini REST API.
@@ -35,17 +44,26 @@ import java.time.Duration;
 public class GeminiAiService {
 
     private static final Logger log = LoggerFactory.getLogger(GeminiAiService.class);
+    private static final int MAX_RETRIES = 2;
+    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(50);
+    private static final Duration BASE_RETRY_DELAY = Duration.ofMillis(250);
+    private static final Duration MAX_RETRY_DELAY = Duration.ofSeconds(10);
 
     private final GeminiProperties props;
     private final ObjectMapper mapper;
     private final HttpClient httpClient;
 
+    @Autowired
     public GeminiAiService(GeminiProperties props) {
-        this.props = props;
-        this.mapper = new ObjectMapper();
-        this.httpClient = HttpClient.newBuilder()
+        this(props, new ObjectMapper(), HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(15))
-                .build();
+                .build());
+    }
+
+    GeminiAiService(GeminiProperties props, ObjectMapper mapper, HttpClient httpClient) {
+        this.props = props;
+        this.mapper = mapper;
+        this.httpClient = httpClient;
     }
 
     /**
@@ -60,30 +78,122 @@ public class GeminiAiService {
         validateApiKey();
 
         String requestBody = buildRequestJson(systemInstruction, userMessage);
-        String url = buildUrl();
+        HttpResponse<String> response = sendWithRetries(props.getModel(), requestBody);
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
-                .timeout(Duration.ofSeconds(60))
-                .build();
-
-        HttpResponse<String> response;
-        try {
-            response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-        } catch (IOException e) {
-            log.error("Network error calling Gemini API: {}", e.getMessage());
-            throw new AiServiceException("PrepFlow AI is temporarily unavailable. Please try again.");
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new AiServiceException("PrepFlow AI request was interrupted. Please try again.");
+        String fallbackModel = props.getFallbackModel();
+        if (isRetryableStatus(response.statusCode())
+                && fallbackModel != null
+                && !fallbackModel.isBlank()
+                && !fallbackModel.equals(props.getModel())) {
+            log.warn("Gemini primary model exhausted transient retries; attempting configured fallback: primary={} fallback={}",
+                    props.getModel(), fallbackModel);
+            response = sendOnce(fallbackModel, requestBody);
+            log.info("Gemini fallback request completed: HTTP {} model={}", response.statusCode(), fallbackModel);
         }
 
         return parseResponse(response);
     }
 
     // ── Private helpers ───────────────────────────────────────────────────────
+
+    private HttpResponse<String> sendWithRetries(String model, String requestBody) {
+        for (int retry = 0; ; retry++) {
+            HttpResponse<String> response = sendOnce(model, requestBody);
+            log.info("Gemini API request completed: HTTP {} model={} attempt={}",
+                    response.statusCode(), model, retry + 1);
+            if (!isRetryableStatus(response.statusCode()) || retry >= MAX_RETRIES) {
+                return response;
+            }
+
+            Duration delay = retryDelay(response, retry);
+            if (delay.compareTo(MAX_RETRY_DELAY) > 0) {
+                log.warn("Gemini Retry-After exceeds retry budget; skipping another primary attempt: model={}", model);
+                return response;
+            }
+            log.warn("Retrying transient Gemini response: HTTP {} model={} nextAttempt={} delayMs={}",
+                    response.statusCode(), model, retry + 2, delay.toMillis());
+            sleepBeforeRetry(delay);
+        }
+    }
+
+    private HttpResponse<String> sendOnce(String model, String requestBody) {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(buildUrl(model)))
+                .header("Content-Type", "application/json")
+                .header("x-goog-api-key", props.getKey())
+                .POST(HttpRequest.BodyPublishers.ofString(requestBody))
+                .timeout(REQUEST_TIMEOUT)
+                .build();
+
+        log.info("Gemini outbound request initiated: model={}", model);
+        try {
+            return httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        } catch (HttpTimeoutException e) {
+            log.error("Gemini outbound request timed out: {}", safeLogValue(e.getMessage(), 300));
+            throw new AiServiceException("PrepFlow AI is temporarily unavailable. Please try again.");
+        } catch (IOException e) {
+            log.error("Gemini outbound request failed: exceptionType={} message={}",
+                    e.getClass().getSimpleName(), safeLogValue(e.getMessage(), 300));
+            throw new AiServiceException("PrepFlow AI is temporarily unavailable. Please try again.");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.error("Gemini outbound request interrupted: {}", safeLogValue(e.getMessage(), 300));
+            throw new AiServiceException("PrepFlow AI request was interrupted. Please try again.");
+        }
+    }
+
+    private boolean isRetryableStatus(int statusCode) {
+        return statusCode == HttpStatus.TOO_MANY_REQUESTS.value()
+                || statusCode == HttpStatus.SERVICE_UNAVAILABLE.value();
+    }
+
+    private Duration retryDelay(HttpResponse<?> response, int retry) {
+        long backoffMillis = BASE_RETRY_DELAY.toMillis() * (1L << retry);
+        long jitterMillis = ThreadLocalRandom.current().nextLong(backoffMillis + 1);
+        Duration exponentialDelay = Duration.ofMillis(backoffMillis + jitterMillis);
+
+        Optional<String> retryAfter = response.headers().firstValue("Retry-After");
+        if (retryAfter.isEmpty()) return exponentialDelay;
+
+        Optional<Duration> providerDelay = parseRetryAfter(retryAfter.get());
+        if (providerDelay.isEmpty()) return exponentialDelay;
+
+        Duration delay = providerDelay.get().compareTo(exponentialDelay) > 0
+                ? providerDelay.get()
+                : exponentialDelay;
+        return delay;
+    }
+
+    private Optional<Duration> parseRetryAfter(String value) {
+        try {
+            long seconds = Long.parseLong(value.trim());
+            if (seconds < 0) return Optional.empty();
+            if (seconds > MAX_RETRY_DELAY.getSeconds()) return Optional.of(MAX_RETRY_DELAY.plusMillis(1));
+            return Optional.of(Duration.ofSeconds(seconds));
+        } catch (NumberFormatException ignored) {
+            if (value.trim().matches("\\d+")) {
+                return Optional.of(MAX_RETRY_DELAY.plusMillis(1));
+            }
+            try {
+                Instant retryAt = ZonedDateTime.parse(value, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant();
+                Duration delay = Duration.between(Instant.now(), retryAt);
+                if (delay.isNegative()) return Optional.of(Duration.ZERO);
+                if (delay.compareTo(MAX_RETRY_DELAY) > 0) return Optional.of(MAX_RETRY_DELAY.plusMillis(1));
+                return Optional.of(delay);
+            } catch (DateTimeParseException e) {
+                return Optional.empty();
+            }
+        }
+    }
+
+    private void sleepBeforeRetry(Duration delay) {
+        try {
+            Thread.sleep(delay.toMillis());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new AiServiceException("PrepFlow AI request was interrupted. Please try again.");
+        }
+    }
 
     private void validateApiKey() {
         if (props.getKey() == null || props.getKey().isBlank()) {
@@ -93,10 +203,9 @@ public class GeminiAiService {
         }
     }
 
-    private String buildUrl() {
-        // POST https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={apiKey}
-        return String.format("%s/models/%s:generateContent?key=%s",
-                props.getBaseUrl(), props.getModel(), props.getKey());
+    private String buildUrl(String model) {
+        return String.format("%s/models/%s:generateContent",
+                props.getBaseUrl().replaceAll("/+$", ""), model);
     }
 
     /**
@@ -104,7 +213,7 @@ public class GeminiAiService {
      *
      * Structure:
      * {
-     *   "system_instruction": { "parts": [{ "text": "..." }] },
+     *   "systemInstruction": { "parts": [{ "text": "..." }] },
      *   "contents": [{ "role": "user", "parts": [{ "text": "..." }] }],
      *   "generationConfig": { "temperature": 0.7, "maxOutputTokens": 8192 }
      * }
@@ -119,7 +228,7 @@ public class GeminiAiService {
                 ArrayNode sysParts = mapper.createArrayNode();
                 sysParts.add(mapper.createObjectNode().put("text", systemInstruction));
                 sysNode.set("parts", sysParts);
-                root.set("system_instruction", sysNode);
+                root.set("systemInstruction", sysNode);
             }
 
             // User message
@@ -157,49 +266,90 @@ public class GeminiAiService {
     private String parseResponse(HttpResponse<String> response) {
         int statusCode = response.statusCode();
 
-        if (statusCode == 400) {
-            log.warn("Gemini API returned 400 Bad Request. Check model name or request format.");
-            throw new AiServiceException("PrepFlow AI could not process the request. Please rephrase and try again.");
-        }
-        if (statusCode == 401 || statusCode == 403) {
-            // Do NOT log the key — just log that auth failed
-            log.error("Gemini API authentication failed (HTTP {}). Check GEMINI_API_KEY validity.", statusCode);
-            throw new AiServiceException("PrepFlow AI authentication failed. Please contact the administrator.");
-        }
-        if (statusCode == 429) {
-            log.warn("Gemini API rate limit hit.");
-            throw new AiServiceException("PrepFlow AI is temporarily busy. Please try again in a moment.");
-        }
-        if (statusCode == 503 || statusCode == 504) {
-            log.error("Gemini API is unavailable (HTTP {}).", statusCode);
-            throw new AiServiceException("PrepFlow AI is temporarily unavailable. Please try again.");
-        }
-        if (statusCode != 200) {
-            log.error("Gemini API returned unexpected HTTP status: {}", statusCode);
+        if (statusCode < 200 || statusCode >= 300) {
+            ProviderError providerError = providerError(response.body());
+            log.error("Gemini API request failed: HTTP {} category={} providerStatus={} providerMessage={}",
+                    statusCode, errorCategory(statusCode), providerError.status(), providerError.message());
+            if (statusCode == 401 || statusCode == 403) {
+                throw new AiServiceException("PrepFlow AI authentication failed. Please contact the administrator.");
+            }
+            if (statusCode == 429) {
+                throw new AiServiceException(
+                        "PrepFlow AI is temporarily busy. Please try again in a moment.",
+                        HttpStatus.TOO_MANY_REQUESTS.value());
+            }
+            if (statusCode == 400) {
+                throw new AiServiceException(
+                        "PrepFlow AI could not process the request. Please rephrase and try again.",
+                        HttpStatus.BAD_REQUEST.value());
+            }
+            if (statusCode == 404) {
+                throw new AiServiceException("PrepFlow AI could not process the request. Please rephrase and try again.");
+            }
+            if (statusCode >= 500) {
+                throw new AiServiceException("PrepFlow AI is temporarily unavailable. Please try again.");
+            }
             throw new AiServiceException("PrepFlow AI returned an unexpected error. Please try again.");
         }
 
         try {
             JsonNode root = mapper.readTree(response.body());
-            JsonNode text = root
-                    .path("candidates").get(0)
-                    .path("content")
-                    .path("parts").get(0)
-                    .path("text");
-
-            if (text == null || text.isMissingNode() || text.asText().isBlank()) {
-                // Could be a safety block or empty candidate
-                JsonNode finishReason = root.path("candidates").get(0).path("finishReason");
-                log.warn("Gemini returned empty text. finishReason={}", finishReason.asText());
-                throw new AiServiceException("PrepFlow AI could not generate a response for that message. Please try rephrasing.");
+            JsonNode candidates = root.path("candidates");
+            if (candidates.isArray() && !candidates.isEmpty()) {
+                JsonNode candidate = candidates.get(0);
+                JsonNode parts = candidate.path("content").path("parts");
+                if (parts.isArray()) {
+                    for (JsonNode part : parts) {
+                        String text = part.path("text").asText();
+                        if (!text.isBlank()) return text;
+                    }
+                }
+                String finishReason = candidate.path("finishReason").asText("unknown");
+                String blockReason = root.path("promptFeedback").path("blockReason").asText("none");
+                log.warn("Gemini response contained no text. finishReason={} blockReason={}", finishReason, blockReason);
+            } else {
+                log.warn("Gemini response contained no candidates.");
             }
-
-            return text.asText();
+            throw new AiServiceException("PrepFlow AI could not generate a response for that message. Please try rephrasing.");
         } catch (AiServiceException e) {
             throw e;
         } catch (Exception e) {
-            log.error("Failed to parse Gemini API response: {}", e.getMessage());
+            log.error("Failed to parse Gemini API response ({}).", e.getClass().getSimpleName());
             throw new AiServiceException("PrepFlow AI returned an unreadable response. Please try again.");
         }
     }
+
+    private ProviderError providerError(String body) {
+        try {
+            JsonNode error = mapper.readTree(body).path("error");
+            String status = safeLogValue(error.path("status").asText("unknown"), 80);
+            String message = safeLogValue(error.path("message").asText("No provider error message."), 500);
+            return new ProviderError(status, message);
+        } catch (Exception e) {
+            return new ProviderError("unavailable", "Non-JSON provider error body omitted.");
+        }
+    }
+
+    private String errorCategory(int statusCode) {
+        if (statusCode == 401 || statusCode == 403) return "authentication";
+        if (statusCode == 429) return "quota-or-rate-limit";
+        if (statusCode == 400) return "invalid-request-or-model";
+        if (statusCode == 404) return "model-or-endpoint-not-found";
+        if (statusCode >= 500) return "provider-server-error";
+        return "unexpected-http-error";
+    }
+
+    private String safeLogValue(String value, int maxLength) {
+        String sanitized = (value == null ? "No diagnostic message." : value)
+                .replace(props.getKey(), "[REDACTED]")
+                .replaceAll("(?i)AIza[0-9A-Za-z_-]{20,}", "[REDACTED]")
+                .replaceAll("(?i)([?&]key=)[^&\\s\"']+", "$1[REDACTED]")
+                .replaceAll("(?i)(x-goog-api-key\\s*[:=]\\s*)[^,;\\s]+", "$1[REDACTED]")
+                .replaceAll("(?i)\\bBearer\\s+[^\\s,;]+", "Bearer [REDACTED]")
+                .replaceAll("\\s+", " ")
+                .trim();
+        return sanitized.length() <= maxLength ? sanitized : sanitized.substring(0, maxLength);
+    }
+
+    private record ProviderError(String status, String message) {}
 }

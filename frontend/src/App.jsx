@@ -13,6 +13,8 @@ import ResetPassword from "./pages/auth/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import DSATracker from "./pages/DSATracker";
 import Aptitude from "./pages/Aptitude";
+import AptitudePractice from "./pages/AptitudePractice";
+import AptitudeAttempt from "./pages/AptitudeAttempt";
 import ResumeBuilder from "./pages/ResumeBuilder";
 import MockInterview from "./pages/MockInterview";
 import AIAssistant from "./pages/AIAssistant";
@@ -46,6 +48,9 @@ export default function App() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="dsa" element={<DSATracker />} />
           <Route path="aptitude" element={<Aptitude />} />
+          <Route path="aptitude/topics/:topicId" element={<AptitudePractice />} />
+          <Route path="aptitude/attempts/:attemptId" element={<AptitudeAttempt />} />
+          <Route path="aptitude/:categorySlug" element={<Aptitude />} />
           <Route path="resume" element={<ResumeBuilder />} />
           <Route path="interview" element={<MockInterview />} />
           <Route path="assistant" element={<AIAssistant />} />

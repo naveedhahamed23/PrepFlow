@@ -29,7 +29,7 @@ export default function ConversationTranscript({ conversation }) {
     >
       <div className="max-w-3xl mx-auto space-y-6">
         {conversation.map((msg, index) => {
-          const isAI = msg.role === "ai";
+          const isAI = msg.role === "assistant" || msg.role === "ai";
           return (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -55,7 +55,7 @@ export default function ConversationTranscript({ conversation }) {
                     : "bg-primary-dark text-white rounded-tr-sm"
                 )}
               >
-                {msg.text}
+                {msg.text || msg.content}
               </div>
 
               {!isAI && (

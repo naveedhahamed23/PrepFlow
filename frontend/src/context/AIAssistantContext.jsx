@@ -6,6 +6,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import aiAssistantService from "../services/aiAssistantService";
+import { getAiErrorMessage } from "../utils/aiErrorMessage";
 
 const STORAGE_KEY = "prepflow_ai_conversations";
 const ACTIVE_KEY = "prepflow_ai_active";
@@ -185,7 +186,7 @@ export function AIAssistantProvider({ children }) {
           : c
       ));
     } catch (err) {
-      setError("Something went wrong. Please try again.");
+      setError(getAiErrorMessage(err));
     } finally {
       setIsTyping(false);
     }
@@ -206,8 +207,8 @@ export function AIAssistantProvider({ children }) {
       setConversations(prev => prev.map(c =>
         c.id === activeId ? { ...c, messages: [...c.messages, aiMsg] } : c
       ));
-    } catch {
-      setError("Code review failed. Please try again.");
+    } catch (err) {
+      setError(getAiErrorMessage(err));
     } finally {
       setIsTyping(false);
     }
