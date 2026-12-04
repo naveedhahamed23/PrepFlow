@@ -11,7 +11,9 @@ public class User {
     @Column(nullable = false) private String name;
     @Column(length = 20) private String username;
     @Column(nullable = false, unique = true) private String email;
-    @Column(nullable = false) private String password;
+    @Column private String password;
+    @Column(name = "email_verified", nullable = false, columnDefinition = "boolean default false")
+    private boolean emailVerified = false;
     private String role = "Student";
     @Column(length = 120) private String college;
     private String branch;
@@ -30,6 +32,8 @@ public class User {
     public void setEmail(String email) { this.email = email.toLowerCase().trim(); }
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+    public boolean isEmailVerified() { return emailVerified; }
+    public void setEmailVerified(boolean emailVerified) { this.emailVerified = emailVerified; }
     public String getRole() { return role; }
     public String getCollege() { return college; }
     public void setCollege(String college) {

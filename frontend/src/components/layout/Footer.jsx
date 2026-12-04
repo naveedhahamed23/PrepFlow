@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Zap } from "lucide-react";
+import BrandWordmark from "../BrandWordmark";
 
 const columns = [
   {
@@ -38,10 +38,8 @@ export default function Footer() {
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
           <div>
             <Link to="/" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent">
-                <Zap size={16} className="text-white" />
-              </div>
-              <span className="text-lg font-bold text-text">PrepFlow</span>
+              <img src="/brand/PrepFlow-icon.png" alt="" className="h-8 w-8 rounded-lg object-contain" />
+              <BrandWordmark className="text-lg font-bold" />
             </Link>
             <p className="mt-4 max-w-xs text-sm text-text-muted">
               The AI-powered placement prep platform that turns scattered revision into a clear daily plan.

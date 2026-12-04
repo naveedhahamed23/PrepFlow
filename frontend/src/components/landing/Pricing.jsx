@@ -11,6 +11,7 @@ const plans = [
     features: ["DSA tracker (150 problems)", "Basic aptitude sets", "Weekly planner", "Community leaderboard"],
     cta: "Start Free",
     highlighted: false,
+    action: "register",
   },
   {
     name: "Pro",
@@ -24,8 +25,11 @@ const plans = [
       "Resume ATS scoring",
       "Advanced analytics & heatmaps",
     ],
-    cta: "Start Pro Trial",
+    cta: "Coming Soon",
     highlighted: true,
+    badge: "Coming Soon",
+    pricingNote: "Planned price",
+    unavailable: true,
   },
   {
     name: "Campus",
@@ -33,8 +37,9 @@ const plans = [
     period: "per college",
     desc: "For training & placement cells managing entire batches.",
     features: ["Batch-wide dashboards", "Custom company-wise sheets", "Dedicated support", "Placement readiness reports"],
-    cta: "Contact Sales",
+    cta: "Coming Soon",
     highlighted: false,
+    unavailable: true,
   },
 ];
 
@@ -60,17 +65,20 @@ export default function Pricing() {
                   : "border-bg-border bg-bg-card"
               )}
             >
-              {plan.highlighted && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-700 to-blue-600 px-3 py-1 text-xs font-semibold text-white">
-                  Most Popular
-                </span>
-              )}
-              <h3 className="text-lg font-semibold text-text">{plan.name}</h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-lg font-semibold text-text">{plan.name}</h3>
+                {plan.badge && (
+                  <span className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary-light">
+                    {plan.badge}
+                  </span>
+                )}
+              </div>
               <p className="mt-1 text-sm text-text-muted">{plan.desc}</p>
               <div className="mt-5 flex items-baseline gap-1">
                 <span className="text-4xl font-extrabold text-text">{plan.price}</span>
                 <span className="text-sm text-text-muted">{plan.period}</span>
               </div>
+              {plan.pricingNote && <p className="mt-1 text-xs text-text-subtle">{plan.pricingNote}</p>}
               <ul className="mt-6 space-y-3">
                 {plan.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm text-text-muted">
@@ -80,12 +88,16 @@ export default function Pricing() {
                 ))}
               </ul>
               <button
-                onClick={() => navigate("/register")}
+                type="button"
+                disabled={plan.unavailable}
+                onClick={plan.action === "register" ? () => navigate("/register") : undefined}
                 className={cn(
-                  "mt-8 w-full rounded-xl py-3 text-sm font-semibold transition-transform hover:scale-[1.02]",
-                  plan.highlighted
-                    ? "bg-gradient-to-r from-blue-700 to-blue-600 text-white shadow-glow"
-                    : "border border-bg-border text-text hover:bg-bg-hover"
+                  "mt-8 w-full rounded-xl py-3 text-sm font-semibold",
+                  plan.unavailable
+                    ? "cursor-not-allowed border border-primary/30 bg-primary/10 text-primary-light"
+                    : plan.highlighted
+                      ? "bg-gradient-to-r from-blue-700 to-blue-600 text-white shadow-glow transition-transform hover:scale-[1.02]"
+                      : "border border-bg-border text-text transition-transform hover:scale-[1.02] hover:bg-bg-hover"
                 )}
               >
                 {plan.cta}

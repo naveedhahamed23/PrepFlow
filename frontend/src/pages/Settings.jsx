@@ -17,6 +17,7 @@ import Modal from "../components/ui/Modal";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import userService from "../services/userService";
+import SocialLoginButtons from "../components/auth/SocialLoginButtons";
 import { cn } from "../utils/cn";
 
 const tabs = [
@@ -157,6 +158,11 @@ export default function Settings() {
     }
   };
 
+  const linkGoogleAccount = async (idToken) => {
+    await userService.linkGoogle(idToken);
+    toast.success("Google account linked.");
+  };
+
   const deleteAccount = async () => {
     setDeleting(true);
     try {
@@ -273,7 +279,7 @@ export default function Settings() {
           )}
 
           {active === "security" && (
-            <Card className="p-5 sm:p-6" hover={false}>
+            <Card className="space-y-8 p-5 sm:p-6" hover={false}>
               <form onSubmit={savePassword} className="max-w-xl space-y-5">
                 <div>
                   <h2 className="text-base font-semibold text-text">Password and security</h2>
@@ -309,6 +315,16 @@ export default function Settings() {
                 />
                 <Button type="submit" loading={saving}>Update password</Button>
               </form>
+              <div className="max-w-xl border-t border-bg-border pt-6">
+                <h2 className="text-base font-semibold text-text">Linked accounts</h2>
+                <p className="mt-1 mb-4 text-sm text-text-muted">
+                  Link Google after signing in to PrepFlow. For account safety, the Google email must match this account.
+                </p>
+                <SocialLoginButtons
+                  onCredential={linkGoogleAccount}
+                  onError={(error) => toast.error(error?.response?.data?.message || error?.message || "Could not link Google account.")}
+                />
+              </div>
             </Card>
           )}
 

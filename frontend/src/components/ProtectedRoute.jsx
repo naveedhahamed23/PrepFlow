@@ -13,7 +13,7 @@ export default function ProtectedRoute() {
     );
   }
 
-  if (!isAuthenticated) {
+  if (!isAuthenticated || !localStorage.getItem("prepflow_token")) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 

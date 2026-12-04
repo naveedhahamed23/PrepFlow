@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Zap, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import BrandWordmark from "../BrandWordmark";
 import { cn } from "../../utils/cn";
 
 const links = [
@@ -34,10 +35,8 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent shadow-glow">
-            <Zap size={16} className="text-white" />
-          </div>
-          <span className="text-lg font-bold text-text">PrepFlow</span>
+          <img src="/brand/PrepFlow-icon.png" alt="" className="h-10 w-10 rounded-lg object-contain" />
+          <BrandWordmark className="text-xl font-bold" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">

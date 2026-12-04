@@ -1,6 +1,7 @@
 package com.prepflow.common;
 import com.prepflow.ai.AiServiceException;
 import com.prepflow.auth.AuthController.UnauthorizedException;
+import com.prepflow.auth.GoogleAuthenticationException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import org.slf4j.Logger;
@@ -14,6 +15,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 @RestControllerAdvice public class ApiExceptionHandler {
  private static final Logger log=LoggerFactory.getLogger(ApiExceptionHandler.class);
  @ExceptionHandler(UnauthorizedException.class) ResponseEntity<ApiError> unauthorized(UnauthorizedException e,HttpServletRequest r){return response(HttpStatus.UNAUTHORIZED,e.getMessage(),r);}
+ @ExceptionHandler(GoogleAuthenticationException.class) ResponseEntity<ApiError> googleAuthentication(GoogleAuthenticationException e,HttpServletRequest r){return response(e.getStatus(),e.getMessage(),r);}
  @ExceptionHandler(ResourceNotFoundException.class) ResponseEntity<ApiError> notFound(ResourceNotFoundException e,HttpServletRequest r){return response(HttpStatus.NOT_FOUND,e.getMessage(),r);}
  @ExceptionHandler(ResourceConflictException.class) ResponseEntity<ApiError> resourceConflict(ResourceConflictException e,HttpServletRequest r){return response(HttpStatus.CONFLICT,e.getMessage(),r);}
  @ExceptionHandler(DataIntegrityViolationException.class) ResponseEntity<ApiError> conflict(DataIntegrityViolationException e,HttpServletRequest r){return response(HttpStatus.CONFLICT,"A record with one of these unique values already exists.",r);}

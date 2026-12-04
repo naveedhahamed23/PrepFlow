@@ -29,6 +29,9 @@ const userService = {
     return api.put("/users/me/password", payload);
   },
 
+  /** POST /api/users/me/google */
+  linkGoogle: async (idToken) => api.post("/users/me/google", { idToken }),
+
   /** DELETE /api/users/me */
   deleteAccount: async () => {
     if (USE_MOCK) return mockResponse({ message: "Account deleted." });

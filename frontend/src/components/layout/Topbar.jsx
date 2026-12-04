@@ -1,14 +1,46 @@
-import { useState } from "react";
-import { Menu, Search, Bell, Command, Flame } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Menu, Search, Bell, Command, Flame, ChevronDown, UserRound, Settings, LogOut } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useCommandPalette } from "../../context/CommandPaletteContext";
 import Avatar from "../ui/Avatar";
 import NotificationCenter from "./NotificationCenter";
 
 export default function Topbar({ onMenuClick }) {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const { setOpen } = useCommandPalette();
+  const navigate = useNavigate();
   const [notifOpen, setNotifOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef(null);
+  const profileButtonRef = useRef(null);
+
+  useEffect(() => {
+    if (!profileOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (!profileRef.current?.contains(event.target)) setProfileOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setProfileOpen(false);
+        profileButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [profileOpen]);
+
+  const handleLogout = () => {
+    setProfileOpen(false);
+    logout();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-bg-border bg-bg/95 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
@@ -61,11 +93,59 @@ export default function Topbar({ onMenuClick }) {
           </div>
         )}
 
-        <div className="flex items-center gap-2 border-l border-bg-border pl-3">
-          <Avatar src={user?.avatar} name={user?.name || "Your account"} size="sm" />
-          <span className="hidden max-w-32 truncate text-[13px] font-medium text-text sm:block">
-            {user?.name?.split(" ")[0] || "Your account"}
-          </span>
+        <div ref={profileRef} className="relative border-l border-bg-border pl-3">
+          <button
+            ref={profileButtonRef}
+            type="button"
+            onClick={() => setProfileOpen((open) => !open)}
+            aria-label="Open account menu"
+            aria-expanded={profileOpen}
+            aria-controls="account-menu"
+            className="flex min-h-10 items-center gap-2 rounded-md px-1.5 text-left transition-colors hover:bg-bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <Avatar src={user?.avatar} name={user?.name || "Your account"} size="sm" />
+            <span className="hidden max-w-32 truncate text-[13px] font-medium text-text sm:block">
+              {user?.name?.split(" ")[0] || "Your account"}
+            </span>
+            <ChevronDown size={14} className="text-text-muted" aria-hidden="true" />
+          </button>
+
+          {profileOpen && (
+            <div
+              id="account-menu"
+              className="absolute right-0 top-full z-50 mt-2 w-60 rounded-lg border border-bg-border bg-bg-card p-1.5 shadow-xl"
+            >
+              <div className="border-b border-bg-border px-3 py-2.5">
+                <p className="truncate text-sm font-semibold text-text">{user?.name || "Your account"}</p>
+                {user?.email && <p className="mt-0.5 truncate text-xs text-text-muted">{user.email}</p>}
+              </div>
+              <Link
+                to="/app/profile"
+                onClick={() => setProfileOpen(false)}
+                className="flex min-h-10 items-center gap-2.5 rounded-md px-3 text-sm text-text-muted transition-colors hover:bg-bg-hover hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <UserRound size={16} aria-hidden="true" />
+                Profile
+              </Link>
+              <Link
+                to="/app/settings"
+                onClick={() => setProfileOpen(false)}
+                className="flex min-h-10 items-center gap-2.5 rounded-md px-3 text-sm text-text-muted transition-colors hover:bg-bg-hover hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <Settings size={16} aria-hidden="true" />
+                Settings
+              </Link>
+              <div className="my-1 border-t border-bg-border" />
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex min-h-10 w-full items-center gap-2.5 rounded-md px-3 text-left text-sm font-medium text-danger transition-colors hover:bg-danger/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <LogOut size={16} aria-hidden="true" />
+                Log out
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </header>

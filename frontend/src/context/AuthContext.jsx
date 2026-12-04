@@ -2,6 +2,29 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 import authService from "../services/authService";
 
 const AuthContext = createContext(null);
+const SESSION_STORAGE_KEYS = [
+  "prepflow_token",
+  "prepflow_user",
+  "prepflow_ai_conversations",
+  "prepflow_ai_active",
+  "prepflow.study-planner.focus-session.v1",
+];
+const EXTENSION_ID = "mimopmmkbmcjdpobamkkbbpbgcapnegf";
+
+function clearStoredSession() {
+  SESSION_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+}
+
+function clearExtensionSession() {
+  const chromeRuntime = globalThis.chrome?.runtime;
+  if (!chromeRuntime?.sendMessage) return;
+
+  chromeRuntime.sendMessage(EXTENSION_ID, { type: "PREPFLOW_LOGOUT" }, (response) => {
+    if (chromeRuntime.lastError || !response?.success) {
+      console.warn("Could not clear the PrepFlow extension session during logout.");
+    }
+  });
+}
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -10,13 +33,29 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let active = true;
     const token = localStorage.getItem("prepflow_token");
-    const handleUnauthorized = () => {
+    const clearSessionState = () => {
+      clearStoredSession();
       if (active) {
         setUser(null);
         setLoading(false);
       }
     };
+    const handleUnauthorized = () => {
+      clearSessionState();
+      clearExtensionSession();
+    };
+    const handleStorage = (event) => {
+      if (event.key === "prepflow_token" && !event.newValue) clearSessionState();
+    };
+    const handlePageShow = (event) => {
+      if (event.persisted && !localStorage.getItem("prepflow_token")) {
+        clearSessionState();
+      }
+    };
+
     window.addEventListener("prepflow:unauthorized", handleUnauthorized);
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener("pageshow", handlePageShow);
 
     if (!token) {
       localStorage.removeItem("prepflow_user");
@@ -39,11 +78,21 @@ export function AuthProvider({ children }) {
     return () => {
       active = false;
       window.removeEventListener("prepflow:unauthorized", handleUnauthorized);
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("pageshow", handlePageShow);
     };
   }, []);
 
   const login = useCallback(async (credentials) => {
     const { data } = await authService.login(credentials);
+    localStorage.setItem("prepflow_token", data.token);
+    localStorage.setItem("prepflow_user", JSON.stringify(data.user));
+    setUser(data.user);
+    return data;
+  }, []);
+
+  const loginWithGoogle = useCallback(async (idToken) => {
+    const { data } = await authService.loginWithGoogle(idToken);
     localStorage.setItem("prepflow_token", data.token);
     localStorage.setItem("prepflow_user", JSON.stringify(data.user));
     setUser(data.user);
@@ -59,10 +108,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(() => {
-    authService.logout();
-    localStorage.removeItem("prepflow_token");
-    localStorage.removeItem("prepflow_user");
+    clearStoredSession();
     setUser(null);
+    clearExtensionSession();
   }, []);
   const updateUser = useCallback((updatedUser) => {
     localStorage.setItem("prepflow_user", JSON.stringify(updatedUser));
@@ -82,7 +130,7 @@ export function AuthProvider({ children }) {
 
     return new Promise((resolve, reject) => {
         chromeRuntime.sendMessage(
-            "mimopmmkbmcjdpobamkkbbpbgcapnegf",
+            EXTENSION_ID,
             {
                 type: "PREPFLOW_CONNECT",
                 token
@@ -120,6 +168,7 @@ export function AuthProvider({ children }) {
     loading,
     isAuthenticated: !!user,
     login,
+    loginWithGoogle,
     register,
     logout,
     updateUser,

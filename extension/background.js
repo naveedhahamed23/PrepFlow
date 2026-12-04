@@ -5,6 +5,19 @@ const API_BASE_URL = "http://localhost:8081";
 chrome.runtime.onMessageExternal.addListener(
     (message, sender, sendResponse) => {
 
+        if (message.type === "PREPFLOW_LOGOUT") {
+            chrome.storage.local.remove("prepflowToken").then(() => {
+                sendResponse({ success: true });
+            }).catch((error) => {
+                console.error("PrepFlow: failed to clear the authentication token:", error);
+                sendResponse({
+                    success: false,
+                    error: "Could not clear the authentication token."
+                });
+            });
+            return true;
+        }
+
         if (message.type !== "PREPFLOW_CONNECT") {
             return;
         }

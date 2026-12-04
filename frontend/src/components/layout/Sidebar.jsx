@@ -2,8 +2,9 @@ import { NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   LayoutDashboard, Code2, Calculator, FileText, Mic, Bot,
-  CalendarDays, User, Settings, Trophy, BarChart3, Zap, ChevronsLeft, ChevronsRight,
+  CalendarDays, User, Settings, Trophy, BarChart3, ChevronsLeft, ChevronsRight,
 } from "lucide-react";
+import BrandWordmark from "../BrandWordmark";
 import { cn } from "../../utils/cn";
 
 const navItems = [
@@ -42,11 +43,18 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
           mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         )}
       >
-        <div className="flex h-16 shrink-0 items-center gap-3 border-b border-bg-border px-4">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-bg">
-            <Zap size={16} className="text-bg" />
-          </div>
-          {!collapsed && <span className="text-sm font-semibold tracking-tight text-text">PrepFlow</span>}
+        <div
+          className={cn(
+            "flex h-16 shrink-0 items-center border-b border-bg-border",
+            collapsed ? "justify-center px-2" : "gap-3 px-4"
+          )}
+        >
+          <img
+            src="/brand/PrepFlow-icon.png"
+            alt=""
+            className="h-10 w-10 shrink-0 rounded-md object-contain"
+          />
+          {!collapsed && <BrandWordmark className="text-lg font-semibold tracking-tight" />}
         </div>
 
         <nav aria-label="Main navigation" className="flex-1 space-y-1 overflow-y-auto px-2 py-4">

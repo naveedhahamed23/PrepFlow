@@ -1,0 +1,28 @@
+CREATE TABLE IF NOT EXISTS app_users (
+    id VARCHAR(36) PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    username VARCHAR(20),
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255),
+    role VARCHAR(255),
+    college VARCHAR(120),
+    branch VARCHAR(255),
+    study_year VARCHAR(255),
+    xp INTEGER,
+    level INTEGER,
+    streak INTEGER,
+    joined_on TIMESTAMP WITH TIME ZONE
+);
+
+ALTER TABLE app_users
+    ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE app_users
+    ALTER COLUMN password DROP NOT NULL;
+
+CREATE TABLE IF NOT EXISTS google_identities (
+    id VARCHAR(36) PRIMARY KEY,
+    user_id VARCHAR(36) NOT NULL UNIQUE REFERENCES app_users(id) ON DELETE CASCADE,
+    subject VARCHAR(255) NOT NULL UNIQUE,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

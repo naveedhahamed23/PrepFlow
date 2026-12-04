@@ -8,6 +8,7 @@ import Button from "../../components/ui/Button";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import leaderboardService from "../../services/leaderboardService";
+import SocialLoginButtons from "../../components/auth/SocialLoginButtons";
 
 export default function Register() {
   const {
@@ -17,8 +18,9 @@ export default function Register() {
     formState: { errors },
   } = useForm();
   const [loading, setLoading] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState(false);
   const [usernameCheck, setUsernameCheck] = useState({ state: "idle", message: "" });
-  const { register: registerUser } = useAuth();
+  const { register: registerUser, loginWithGoogle } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const username = watch("username", "");
@@ -64,6 +66,12 @@ export default function Register() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const onGoogleCredential = async (idToken) => {
+    await loginWithGoogle(idToken);
+    toast.success("Account created. Let's get you set up!");
+    navigate("/app/dashboard");
   };
 
   return (
@@ -131,7 +139,13 @@ export default function Register() {
         />
 
         <label className="flex items-start gap-2 text-xs text-text-muted">
-          <input type="checkbox" required className="mt-0.5 rounded border-bg-border accent-primary" />
+          <input
+            type="checkbox"
+            required
+            checked={termsAccepted}
+            onChange={(event) => setTermsAccepted(event.target.checked)}
+            className="mt-0.5 rounded border-bg-border accent-primary"
+          />
           I agree to the Terms of Service and Privacy Policy.
         </label>
 
@@ -139,6 +153,18 @@ export default function Register() {
           Create account
         </Button>
       </form>
+
+      <div className="my-6 flex items-center gap-3 text-xs text-text-subtle">
+        <span className="h-px flex-1 bg-bg-border" />
+        <span>or continue with</span>
+        <span className="h-px flex-1 bg-bg-border" />
+      </div>
+      <SocialLoginButtons onCredential={onGoogleCredential} disabled={!termsAccepted} />
+      {!termsAccepted && (
+        <p className="mt-2 text-center text-xs text-text-muted">
+          Agree to the Terms of Service and Privacy Policy to continue with Google.
+        </p>
+      )}
 
       <p className="mt-8 text-center text-sm text-text-muted">
         Already have an account?{" "}

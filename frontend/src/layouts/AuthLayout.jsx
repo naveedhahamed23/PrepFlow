@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Zap, ShieldCheck, TrendingUp, Users } from "lucide-react";
+import { ShieldCheck, TrendingUp, Users } from "lucide-react";
+import BrandWordmark from "../components/BrandWordmark";
 
 const highlights = [
   { icon: TrendingUp, text: "Track DSA and study activity in one workspace" },
@@ -14,10 +15,12 @@ export default function AuthLayout({ children, title, subtitle }) {
       {/* Left: form */}
       <div className="flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20">
         <Link to="/" className="mb-10 flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent shadow-glow">
-            <Zap size={16} className="text-white" />
-          </div>
-          <span className="text-lg font-bold text-text">PrepFlow</span>
+          <img
+            src="/brand/PrepFlow-icon.png"
+            alt=""
+            className="h-11 w-11 shrink-0 rounded-lg object-contain"
+          />
+          <BrandWordmark className="text-2xl font-bold" />
         </Link>
 
         <motion.div

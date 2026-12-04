@@ -11,7 +11,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController @RequestMapping("/api/auth")
 public class AuthController {
     private final UserRepository users; private final PasswordEncoder encoder; private final JwtService jwt;
-    public AuthController(UserRepository users, PasswordEncoder encoder, JwtService jwt) { this.users = users; this.encoder = encoder; this.jwt = jwt; }
+    private final GoogleAuthenticationService googleAuthentication;
+    public AuthController(UserRepository users, PasswordEncoder encoder, JwtService jwt, GoogleAuthenticationService googleAuthentication) {
+        this.users = users; this.encoder = encoder; this.jwt = jwt; this.googleAuthentication = googleAuthentication;
+    }
     @PostMapping("/register") public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
         if (users.existsByEmailIgnoreCase(request.email().trim())) throw new IllegalArgumentException("An account with this email already exists.");
         String username = UsernamePolicy.normalize(request.username());
@@ -25,8 +28,11 @@ public class AuthController {
         return new UsernameAvailability(valid && !users.existsByUsernameIgnoreCase(normalized), valid);
     }
     @PostMapping("/login") public AuthResponse login(@Valid @RequestBody LoginRequest request) {
-        User user = users.findByEmailIgnoreCase(request.email().trim()).filter(u -> encoder.matches(request.password(), u.getPassword())).orElseThrow(() -> new UnauthorizedException("Invalid email or password."));
+        User user = users.findByEmailIgnoreCase(request.email().trim()).filter(u -> u.getPassword() != null && encoder.matches(request.password(), u.getPassword())).orElseThrow(() -> new UnauthorizedException("Invalid email or password."));
         return response(user);
+    }
+    @PostMapping("/google") public AuthResponse google(@Valid @RequestBody GoogleCredentialRequest request) {
+        return response(googleAuthentication.authenticate(request.idToken()));
     }
     @PostMapping("/logout") public MessageResponse logout() { return new MessageResponse("Logged out"); }
     private AuthResponse response(User user) { return new AuthResponse(jwt.generateToken(user.getId(), user.getEmail()), UserResponse.from(user)); }

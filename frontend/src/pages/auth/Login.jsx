@@ -7,6 +7,7 @@ import Input from "../../components/ui/Input";
 import Button from "../../components/ui/Button";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
+import SocialLoginButtons from "../../components/auth/SocialLoginButtons";
 
 export default function Login() {
   const {
@@ -15,7 +16,7 @@ export default function Login() {
     formState: { errors },
   } = useForm();
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const location = useLocation();
@@ -38,6 +39,12 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const onGoogleCredential = async (idToken) => {
+    await loginWithGoogle(idToken);
+    toast.success("Welcome back!");
+    navigate(location.state?.from?.pathname || "/app/dashboard");
   };
 
   return (
@@ -72,6 +79,13 @@ export default function Login() {
           Log in
         </Button>
       </form>
+
+      <div className="my-6 flex items-center gap-3 text-xs text-text-subtle">
+        <span className="h-px flex-1 bg-bg-border" />
+        <span>or continue with</span>
+        <span className="h-px flex-1 bg-bg-border" />
+      </div>
+      <SocialLoginButtons onCredential={onGoogleCredential} />
 
       <p className="mt-8 text-center text-sm text-text-muted">
         Don&apos;t have an account?{" "}
